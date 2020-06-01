@@ -4,18 +4,23 @@ You can do manual testing via Swagger, which will help you understand how to imp
 Swagger is relatively easy to use.
 
 Log in by clicking here:
+
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Pic2.jpg)
 
 Then here:
+
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Pic3.jpg)
 
 Insert username and password here:
+
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Pic4.jpg)
 
 Close the dialog:
+
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Pic5.jpg)
 
 Choose a method and click “Try it out”:
+
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Pic6.jpg)
 
 For the above method, insert a valid object, e.g. paste in this:
