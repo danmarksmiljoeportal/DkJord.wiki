@@ -1,6 +1,6 @@
 You can do manual testing via Swagger, which will help you understand how to implement up against the the REST API.
 
-
+![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Pic1.jpg)
 
 Swagger is relatively easy to use.
 
