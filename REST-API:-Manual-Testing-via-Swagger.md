@@ -25,7 +25,8 @@ Choose a method and click “Try it out”:
 
 For the above method, insert a valid object, e.g. paste in this:
 
-`{
+`
+ {
   "locationReference": "329-20700",
   "locationName": "Jordforurening - Sjællandsgade 21-35, 4100 Ringst",
   "regionCode": "1083",
