@@ -1,4 +1,6 @@
-# 1. 
+# 1. Introduction
+
+DKJord is .....
 
 # 2. The code
 
