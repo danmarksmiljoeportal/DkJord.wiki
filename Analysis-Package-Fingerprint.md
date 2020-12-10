@@ -1,1 +1,1 @@
-x
+MIR: Not sure what this is but pls look at https://github.com/danmarksmiljoeportal/stanlab/wiki/Analysis-Package-Fingerprint and copy if we have same thing in Jord
