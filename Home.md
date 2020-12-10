@@ -16,7 +16,7 @@ https://github.com/danmarksmiljoeportal/DKJord/tree/master/Dmp.Examples.xxxxxxxx
 - After installing, using `xxxxxxxxxxxxxxxxxClient.nswag` file in `Dmp.Examples.xxxxxxxxxxxxxxIntegration` folder and generate API Client
 - There is issue with `Required = Newtonsoft.Json.Required.DisallowNull` when generate the code (https://github.com/RicoSuter/NSwag/issues/1991 ). So, we need to add custom json settings for API Client
 ```csharp
-public partial class GrundriskClient
+public partial class xxxxxxxxxxxxxxxClient
 {
     partial void UpdateJsonSerializerSettings(JsonSerializerSettings settings)
     {
@@ -43,11 +43,11 @@ The code consist of a SPA using Angular which shows how to fetch data and a .net
 
 # 2. Security and access to the endpoint
 
-In order to communicate with the endpoint `/screenings/preliminary` the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
+In order to communicate with the endpoint `/xxxxxxxxxxxxx` the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
 
-You will need the role miljoe_grundrisk_foreloebigscreening in order to acces the endpoint. 
+You will need the role xxxxxxxxxxxxxx in order to access the endpoint. 
 
-Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
+Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
 
 ## API urls
 
