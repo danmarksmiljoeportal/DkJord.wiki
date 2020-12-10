@@ -1,1 +1,1 @@
-x
+https://github.com/danmarksmiljoeportal/stanlab/wiki/OpenAPI-Docs
