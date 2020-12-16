@@ -1,9 +1,7 @@
 # 1. Introduction
-
 DKJord is .....
 
 # 2. The code
-
 ## .net core client with security
 Dmp.Jord.Integration.Sample is the .net core client located in the folder of the same name.
 
@@ -17,7 +15,6 @@ Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 - If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991 ).
 
 # 3. Security and access to the endpoint
-
 In order to communicate with the api, the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
 
 You will need the role `DKJordlaes, dkjordvedligehold, DKJordSlet` in order to access the endpoint. 
@@ -25,7 +22,6 @@ You will need the role `DKJordlaes, dkjordvedligehold, DKJordSlet` in order to a
 Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
 
 ## API urls
-
 | Environment | Url |Swagger | API Document|
 | ----------- | ---------------- |----|---|
 | TEST        |  https://dkjord-api.test.miljoeportal.dk/ | https://dkjord-api.test.miljoeportal.dk/swagger/ |https://dkjord-api.test.miljoeportal.dk/openapi |
