@@ -14,8 +14,7 @@ Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 ## How to generate C# API Client from swagger via NSwagStudio
 - Download NSwagStudio and document at here: https://github.com/RicoSuter/NSwag/wiki/NSwagStudio
 - After installing, using `config.nswag` file in `Dmp.Jord.Integration.Sample.Rest` folder and generate API Client
-- If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991 ). So, we need to add custom json settings for API Client.
-
+- If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991 ).
 
 # 3. Security and access to the endpoint
 
