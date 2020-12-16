@@ -11,7 +11,7 @@ Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 
 ## How to generate C# API Client from swagger via NSwagStudio
 - Download NSwagStudio and document at here: https://github.com/RicoSuter/NSwag/wiki/NSwagStudio
-- After installing, using `config.nswag` file in `Dmp.Jord.Integration.Sample.Rest` folder and generate API Client
+- After installing, using `config.nswag` file in `Dmp.Jord.Integration.Sample.Rest` folder and generate API Client. If the config.nswag file is not latest, you can go to openapi document page (eg. https://dkjord-api.test.miljoeportal.dk/openapi) and download the latest config file.
 - If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when trying to generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991 ).
 
 # 3. Security and access to the endpoint
