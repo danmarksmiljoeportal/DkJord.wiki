@@ -7,7 +7,7 @@ DKJord is .....
 ## .net core client with security
 Dmp.Jord.Integration.Sample is the .net core client located in the folder of the same name.
 
-It does a full codeflow login (OAuth2) and then calls the dkjord api. Remember to look into "2. Security and access to the endpoint" as you would need the client id and secret.
+It does a full authorization flow (OAuth2) and then calls the api. Remember to look into "2. Security and access to the endpoint" as you would need the client id and secret.
 
 Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 
