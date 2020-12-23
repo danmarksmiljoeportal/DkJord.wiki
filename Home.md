@@ -1,5 +1,5 @@
 # 1. Introduction
-DKJord is .....
+DKJord collects and distributes information about soil contamination in Denmark. The information is retrieved from Denmark's 5 regions, who collect the original data, and is distributed both via individual parcel reports as well as by exposing a REST endpoint, where stakeholders can retrieve data.
 
 # 2. The code
 ## .net core client with security
