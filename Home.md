@@ -1,7 +1,7 @@
 # 1. Introduction
 DKJord collects and distributes information about soil contamination in Denmark. The information is retrieved from Denmark's 5 regions, who collect the original data, and is distributed both via individual parcel reports as well as by exposing a REST endpoint, where stakeholders can retrieve data.
 
-# 2. The code
+# 2. The code (Delete when chapter moved to Getting Started wiki page)
 ## .net core client with security
 Dmp.Jord.Integration.Sample is the .net core client located in the folder of the same name.
 
@@ -14,7 +14,7 @@ Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 - After installing, using `config.nswag` file in `Dmp.Jord.Integration.Sample.Rest` folder and generate API Client. If the config.nswag file is not latest, you can go to openapi document page (eg. https://dkjord-api.test.miljoeportal.dk/openapi) and download the latest config file.
 - If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when trying to generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991 ).
 
-# 3. Security and access to the endpoint
+# 2. Security and access to the endpoint
 In order to communicate with the api, the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
 
 You will need the role `DKJordlaes, dkjordvedligehold, DKJordSlet` in order to access the endpoint. 
