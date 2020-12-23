@@ -29,9 +29,3 @@ The identity provider supports the OAuth 2.0 / OpenID Connect flow ``Authorizati
 The Authorization Code grant type is used by confidential and public clients to exchange an authorization code for an access token.
 
 After the user returns to the client via the redirect URL, the application will get the authorization code from the URL and use it to request an access token.
-
-## 4. Manual Testing via Swagger
-
-You can do manual testing via Swagger, which will help you understand how to implement up against the the REST API.
-
-Check out this wiki page to learn more: https://github.com/danmarksmiljoeportal/DkJord/wiki/REST-API:-Manual-Testing-via-Swagger
