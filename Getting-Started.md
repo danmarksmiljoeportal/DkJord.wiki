@@ -5,7 +5,7 @@ Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 The sample app does a full authorization flow (OAuth2) and then makes a request to [DKJord API (dev)](https://jorddev-api.azurewebsites.net/). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get client id and client secret for the authorization.
 
 ## How to generate C# API Client from swagger via NSwagStudio
-- With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
+With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
 - Download NSwagStudio and document at here: https://github.com/RicoSuter/NSwag/wiki/NSwagStudio
 - After installing, use the `config.nswag` file in `Dmp.Jord.Integration.Sample.Rest` folder to generate API Client. If the config.nswag file is not latest, you can go to the openapi document page (eg. https://dkjord-api.test.miljoeportal.dk/openapi) and download the latest config file.
 - If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when trying to generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991).
