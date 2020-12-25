@@ -1,5 +1,3 @@
-The DKJord API is organized around REST. The API has predictable resource-oriented URLs, accepts form-encoded request bodies, returns JSON-encoded responses, and uses standard HTTP response codes, authentication, and verbs.
-
 The DKJord API is user specific, i.e. the scope of commands and queries are determined by the user's organization specified in the attached access token.
 
 ## Security and Authorization 
