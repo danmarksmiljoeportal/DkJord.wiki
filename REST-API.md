@@ -5,6 +5,12 @@ The DKJord API is user specific, i.e. the scope of commands and queries are dete
 ## Security and Authorization 
 The DKJord REST API is secured using Danmarks Miljøportal's identity provider, that requires a set of client credentials. Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
 
+In order to communicate with the api, the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
+
+You will need the role DKJordlaes, dkjordvedligehold, DKJordSlet in order to access the endpoint.
+
+Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
+
 ## Authorization
 
 Danmarks Miljøportal's identity provider supports OpenID Connect, a simple identity layer on top of the OAuth 2.0 protocol, which allows computing clients to verify the identity of an end-user based on the authentication performed by an authorization server, as well as to obtain basic profile information about the end-user in an interoperable and REST-like manner. In technical terms, OpenID Connect specifies a RESTful HTTP API, using JSON as a data format.
