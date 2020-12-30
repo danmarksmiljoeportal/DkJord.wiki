@@ -17,5 +17,20 @@ Hardcoded information with description of what data the report shows and how it 
 ### Section: Der er søgt på følgende matrikel
 ?? Uses the elav and matrnr values of URL to look up in MKS (endpoint: x) the kommune (municipality), region and ....
 
+### Section: Kort
+The text above the map is hardcoded, The map itself is generated through contacting various services:
+- The background map is from ....
+- The parcel border is extracted from .... based on elav and matrnr values of URL
+- The pollution areas shown on the map in the vicinity of the parcel are from ....
 
+### Section: Forureningsstatus
+?
 
+### Section: Oplysninger of lokalitet(er)
+?
+
+### Section: Forureningskomponenter
+?
+
+### Section: Brancheliste
+?
