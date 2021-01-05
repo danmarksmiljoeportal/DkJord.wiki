@@ -156,3 +156,20 @@ Or look like the one below if the parcel location is not having any branches:
     </tbody>
 </table>
 
+### Section: Baggrund for status
+
+Shows when the pollution status code is STD00159_UFK (16) or STD00159_UEK (17).
+
+The text above a detail table will be "Matriklen blev vurderet til ikke at være omfattet af kortlægningen da:" if the pollution status code is STD00159_UFK (16) else will be "Matriklen blev vurderet til ikke længere at være omfattet af kortlægningen da:".
+
+The table will look like the one below if the parcel location is having classifications:
+
+|Baggrund for status for forurenede|
+|:---------------------------------|
+|<li>Classification text 1</li> <li>Classification text 2</li><li>Classification text 3</li><li>...</li>|
+
+Or look like the one below if the parcel location is not having any classifications:
+
+|Baggrund for status for forurenede|
+|:---------------------------------|
+|Ingen baggrund for status fundet|
