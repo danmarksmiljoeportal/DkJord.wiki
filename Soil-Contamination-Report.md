@@ -55,8 +55,15 @@ The last sentence will show "Jordflytninger fra områdeklassificerede og kortlag
 ### Section: Oplysninger of lokalitet(er)
 Show the parcel's location information as a table:
 - Lokalitetsnummer (Location reference).
-- LokalitetsnavnWolfking (Location name).
-- Other parcels belong to the location and their pollution status.
+- Lokalitetsnavn (Location name).
+- Other parcels belong to the location and their pollution status if having any.
+The table will look like the one below:
+|Lokalitetsnummer                  |333-0025                                 |
+|Lokalitetsnavn                    |Wolfking, Brdr. Westrup, Sorø Hegn, fyldp|
+|Yderligere matrikler på lokalitet:|                                         |
+|Matrikel A, 123ab                 |kortlagt på vidensniveau 2 efter jordforureningsloven.|
+|Matrikel B, 123ac                 |kortlagt på vidensniveau 1 efter jordforureningsloven.|
+|...                               |...                                                   |
 
 ### Section: Forureningskomponenter
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V2 (8).
