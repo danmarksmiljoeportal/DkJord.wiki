@@ -59,7 +59,14 @@ Show the parcel's location information as a table:
 - Other parcels belong to the location and their pollution status.
 
 ### Section: Forureningskomponenter
-?
+Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V2 (8).
+The hardcoded text above a detail table will be "Der er på lokaliteten fundet følgende stoffer der har givet anledning til kortlægningen som forurenet:".
+The detail table will look like the one below:
+|Konstateret stof|Jord|Grundvand|Recipient|Poreluft|Udeluft|Indeklima|Andet|
+|----------------|----|---------|---------|--------|-------|---------|-----|
+|Stof A          |Jar |    -    |Jar      |    -   |   -   |     -   |  -  |
+|Stof A          |Nej |    -    |Jar      |    -   |   -   |     -   |  -  |
+|Stof ...        | -  |    -    |    -    |    -   |   -   |     -   |  -  |
 
 ### Section: Brancheliste
 ?
