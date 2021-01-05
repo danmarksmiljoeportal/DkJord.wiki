@@ -15,7 +15,7 @@ The report consists of several sections that dra upon information from the Parce
 Hardcoded information with description of what data the report shows and how it was generated.
 
 ### Section: Der er søgt på følgende matrikel
-Shows the parcel's information found with the elav and matrnr values of URL: 
+Shows the parcel's information based on the elav and matrnr values of URL: 
 - Ejerlavsnavn (Cadastral district name)
 - Matrikelnumme (Land parcel identifier)
 - Region (Region name)
