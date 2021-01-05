@@ -26,7 +26,7 @@ Shows the parcel's information found with the elav and matrnr values of URL:
 The text above the map is hardcoded. The map itself is generated through contacting various services:
 - The background map is from [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms).
 - The parcel border is extracted from [Dataforsyningen](https://api.dataforsyningen.dk/service) based on elav and matrnr values of URL
-- The pollution areas shown on the map in the vicinity of the parcel are from the parcel's status declarations and from [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer) with any status declarations having theme name of "Aktivt påbud" or "Kun længerevarende krav".
+- The pollution areas shown on the map in the vicinity of the parcel are from the parcel's internal status declarations and from external status declarations having theme name of "Aktivt påbud" or "Kun længerevarende krav" on [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
 ### Section: Forureningsstatus
 This section's first sentence looks at data in the database to find out what the pollution status is of the Parcel:
