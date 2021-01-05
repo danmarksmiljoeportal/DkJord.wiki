@@ -16,11 +16,11 @@ Hardcoded information with description of what data the report shows and how it 
 
 ### Section: Der er søgt på følgende matrikel
 Shows the parcel's information based on the elav and matrnr values of URL: 
-- Ejerlavsnavn (Cadastral district name)
-- Matrikelnumme (Land parcel identifier)
-- Region (Region name)
-- Kommune (Municipality name)
-- Analysedato (Recalculation date - dd/mm/yyyy)
+- Ejerlavsnavn (Cadastral district name).
+- Matrikelnumme (Land parcel identifier).
+- Region (Region name).
+- Kommune (Municipality name).
+- Analysedato (Recalculation date - dd/mm/yyyy).
 
 ### Section: Kort
 The text above the map is hardcoded. The map itself is generated through contacting various services:
@@ -53,7 +53,10 @@ The third sentence will specify whether injunctions are ongoing on the Parcel:
 The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2 (13) or STD00159_V2 (8).
 
 ### Section: Oplysninger of lokalitet(er)
-?
+Show the parcel's location information as a table:
+- Lokalitetsnummer (Location reference).
+- LokalitetsnavnWolfking (Location name).
+- Other parcels belong to the location and their pollution status.
 
 ### Section: Forureningskomponenter
 ?
