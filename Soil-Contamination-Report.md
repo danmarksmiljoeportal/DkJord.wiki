@@ -41,7 +41,7 @@ The second sentence will show what the area classification status is of the parc
 * If the area classification status is TRUE and the parcel's area analysis code has other values, it will show "Matriklen er omfattet af områdeklassificering. Ukendt objekt kode: `area analysis code`."
 * If the area classification status is TRUE and the parcel's area analysis code has more than one value, it will show "Systemet modtager modstridende oplysninger vedrørende eventuel analysefritagelse på den aktuelle matrikel på grund af unøjagtigheder i kortmaterialet. Find kort over den aktuelle matrikel på http://kort.arealinfo.dk// for et overblik vedrørende områdeklassificering."
 
-The second sentence will specify whether injunctions are ongoing on the Parcel:
+The third sentence will specify whether injunctions are ongoing on the Parcel:
 * If the injunctions are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
 * If the injunctions are not found, it will show "Der på denne matrikel ikke igangværende påbud efter jordforureningsloven.".
 
