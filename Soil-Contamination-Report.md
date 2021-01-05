@@ -111,4 +111,47 @@ Or the detail table will look like the one below if  the parcel's location is no
 </table>
 
 ### Section: Brancheliste
-?
+Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V1 (7) or STD00159_V2 (8).
+
+The hardcoded text above a detail table will be "Der er registreret nuværende og/eller tidligere følgende erhverv på lokaliteten:".
+
+The branch list table will look like the one below if the parcel location is having branches:
+
+<table>
+    <thead>
+        <tr>
+            <th>Branche</th>
+            <th>Drift periode fra</th>
+            <th>Drift periode til</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Renovation, snerydning mv</td>
+            <td>1/1/1975</td>
+            <td>12/31/1983</td>
+        </tr>
+        <tr>
+            <td>---</td>
+            <td>---</td>
+            <td>---</td>
+        </tr>
+    </tbody>
+</table>
+
+Or look like the one below if the parcel location is not having any branches:
+
+<table>
+    <thead>
+        <tr>
+            <th>Branche</th>
+            <th>Drift periode fra</th>
+            <th>Drift periode til</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan=3>Ingen brancher fundet.</td>
+        </tr>
+    </tbody>
+</table>
