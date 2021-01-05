@@ -15,7 +15,12 @@ The report consists of several sections that dra upon information from the Parce
 Hardcoded information with description of what data the report shows and how it was generated.
 
 ### Section: Der er søgt på følgende matrikel
-?? Uses the elav and matrnr values of URL to look up in MKS (endpoint: x) the kommune (municipality), region and ....
+Shows the parcel's information matched with the elav and matrnr values of URL: 
+- Ejerlavsnavn (Cadastral district name)
+- Matrikelnumme (Land parcel identifier)
+- Region (Region name)
+- Kommune (Municipality name)
+- Analysedato (Recalculation date - dd/mm/yyyy)
 
 ### Section: Kort
 The text above the map is hardcoded, The map itself is generated through contacting various services:
