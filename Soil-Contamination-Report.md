@@ -142,7 +142,7 @@ The branch list table will look like the one below if the parcel location is hav
 Or look like the one below if the parcel location is not having any branches:
 
 <table>
-    <thead>
+    <thead style="text-align: left">
         <tr>
             <th>Branche</th>
             <th>Drift periode fra</th>
