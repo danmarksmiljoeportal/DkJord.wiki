@@ -45,7 +45,7 @@ The third sentence will specify whether injunctions are ongoing on the Parcel:
 * If the injunctions are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
 * If the injunctions are not found, it will show "Der på denne matrikel ikke igangværende påbud efter jordforureningsloven.".
 
-The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2(13) or STD00159_V2(8).
+The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2 (13) or STD00159_V2 (8).
 
 ### Section: Oplysninger of lokalitet(er)
 ?
