@@ -58,7 +58,7 @@ Show the parcel's location information as a table:
 - Lokalitetsnavn (Location name).
 - Other parcels belong to the location and their pollution status if having any.
 
-The table will look like the one below:
+The table will look like the one below if the location is having other parcels:
 
 |Lokalitetsnummer                  |333-0025                                 |
 |:---------------------------------|:----------------------------------------|
@@ -68,15 +68,47 @@ The table will look like the one below:
 |Matrikel B, 123ac                 |kortlagt på vidensniveau 1 efter jordforureningsloven.|
 |...                               |...                                                   |
 
+Or the detail table will look like the one below if the location is not having any other parcels:
+
+|Lokalitetsnummer                  |333-0025                                 |
+|:---------------------------------|:----------------------------------------|
+|Lokalitetsnavn                    |Wolfking, Brdr. Westrup, Sorø Hegn, fyldp|
+|Ingen yderligere matrikler på lokalitet                                     |
+
 ### Section: Forureningskomponenter
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V2 (8).
+
 The hardcoded text above a detail table will be "Der er på lokaliteten fundet følgende stoffer der har givet anledning til kortlægningen som forurenet:".
-The detail table will look like the one below:
+
+The detail table will look like the one below if the parcel's location is having pollutant components:
+
 |Konstateret stof|Jord|Grundvand|Recipient|Poreluft|Udeluft|Indeklima|Andet|
 |----------------|----|---------|---------|--------|-------|---------|-----|
 |Stof A          |Jar |    -    |Jar      |    -   |   -   |     -   |  -  |
 |Stof A          |Nej |    -    |Jar      |    -   |   -   |     -   |  -  |
 |Stof ...        | -  |    -    |    -    |    -   |   -   |     -   |  -  |
+
+Or the detail table will look like the one below if  the parcel's location is not having any pollutant components:
+
+<table>
+    <thead>
+        <tr>
+            <th>Konstateret stof</th>
+            <th>Jord</th>
+            <th>Grundvand</th>
+            <th>Recipient</th>
+            <th>Poreluft</th>
+            <th>Udeluft</th>
+            <th>Indeklima</th>
+            <th>Andet</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan=8>Ingen yderligere matrikler på lokalitet</td>
+        </tr>
+    </tbody>
+</table>
 
 ### Section: Brancheliste
 ?
