@@ -26,12 +26,12 @@ The text above the map is hardcoded, The map itself is generated through contact
 ### Section: Forureningsstatus
 This section's first sentence looks at data in the database to find out what the pollution status is of the Parcel:
 * If the parcel is not found in the database it will show the text "Matriklen er ikke kortlagt.".
-* If the pollution status code of the pacel is "STD00159_V0" (15), it will show the text "Lokaliseret (uafklaret).".
-* If the pollution status code of the pacel is "STD00159_V1" (7), it will show the text "Kortlagt på vidensniveau 1 efter Jordforureningsloven.".
-* If the pollution status code of the pacel is "STD00159_V2" (8), it will show the text "Kortlagt på vidensniveau 2 efter Jordforureningsloven.".
-* If the pollution status code of the pacel is "STD00159_V1V2" (13), it will show the text "Kortlagt på vidensniveau 1 og vidensniveau 2 efter Jordforureningsloven.".
-* If the pollution status code of the pacel is "STD00159_UFK" (16), it will show the text "udgået før kortlægning.".
-* If the pollution status code of the pacel is "STD00159_UEK" (17), it will show the text "udgået efter kortlægning.".
+* If the pollution status code of the pacel is STD00159_V0 (15), it will show the text "Lokaliseret (uafklaret).".
+* If the pollution status code of the pacel is STD00159_V1 (7), it will show the text "Kortlagt på vidensniveau 1 efter Jordforureningsloven.".
+* If the pollution status code of the pacel is STD00159_V2 (8), it will show the text "Kortlagt på vidensniveau 2 efter Jordforureningsloven.".
+* If the pollution status code of the pacel is STD00159_V1V2 (13), it will show the text "Kortlagt på vidensniveau 1 og vidensniveau 2 efter Jordforureningsloven.".
+* If the pollution status code of the pacel is STD00159_UFK (16), it will show the text "udgået før kortlægning.".
+* If the pollution status code of the pacel is STD00159_UEK (17), it will show the text "udgået efter kortlægning.".
 
 The second sentence will show what the area classification status is of the parcel:
 * If the area classification status is FALSE, it will show "Matriklen er ikke omfattet af områdeklassificering".
