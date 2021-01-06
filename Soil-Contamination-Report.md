@@ -29,7 +29,7 @@ The text above the map is hardcoded. The map itself is generated through contact
 - The pollution areas shown on the map in the vicinity of the parcel are from the parcel's internal status declarations and from external status declarations having theme name of "Aktivt påbud" or "Kun længerevarende krav" on [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
 ## Section: Forureningsstatus
-This section's first sentence looks at data in the database to find out what the pollution status is of the Parcel:
+This section's first sentence looks at data in the database to find out what the pollution status of the Parcel is :
 * If the pollution status code of the parcel is not found in the database it will show the text "Matriklen er ikke kortlagt.".
 * If the pollution status code of the parcel is STD00159_V0 (15), it will show the text "Lokaliseret (uafklaret).".
 * If the pollution status code of the parcel is STD00159_V1 (7), it will show the text "Kortlagt på vidensniveau 1 efter Jordforureningsloven.".
@@ -38,7 +38,7 @@ This section's first sentence looks at data in the database to find out what the
 * If the pollution status code of the parcel is STD00159_UFK (16), it will show the text "Udgået før kortlægning.".
 * If the pollution status code of the parcel is STD00159_UEK (17), it will show the text "Udgået efter kortlægning.".
 
-The second sentence will show what the area classification status is of the parcel:
+The second sentence will show the area classification status of the parcel:
 * If the area classification status is FALSE, it will show "Matriklen er ikke omfattet af områdeklassificering".
 * If the area classification status is TRUE and the parcel's area analysis code is 7080, it will show "Matriklen er omfattet af områdeklassificering. Matriklen er ikke fritaget for analysepligt ved jordflytning."
 * If the area classification status is TRUE and the parcel's area analysis code is 7082 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som uforurenet (kategori 1)."
