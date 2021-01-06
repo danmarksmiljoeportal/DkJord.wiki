@@ -11,10 +11,10 @@ In order to generate a report, you need to insert parcel information into a fixe
 
 The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a parcel's pollution status. We will go through each section below to explain how the information of the report was derived.
 
-### Section: Indledning
+## Section: Indledning
 Hardcoded information with description of what data the report shows and how it was generated.
 
-### Section: Der er søgt på følgende matrikel
+## Section: Der er søgt på følgende matrikel
 Shows the parcel's information found with the provided elav and matrnr values of URL: 
 - Ejerlavsnavn (Cadastral district name).
 - Matrikelnumme (Land parcel identifier).
@@ -22,13 +22,13 @@ Shows the parcel's information found with the provided elav and matrnr values of
 - Kommune (Municipality name).
 - Analysedato (Recalculation date - dd/mm/yyyy).
 
-### Section: Kort
+## Section: Kort
 The text above the map is hardcoded. The map itself is generated through contacting various services:
 - The background map is from [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms).
 - The parcel border is extracted from [Dataforsyningen](https://api.dataforsyningen.dk/service) based on elav and matrnr values of URL
 - The pollution areas shown on the map in the vicinity of the parcel are from the parcel's internal status declarations and from external status declarations having theme name of "Aktivt påbud" or "Kun længerevarende krav" on [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
-### Section: Forureningsstatus
+## Section: Forureningsstatus
 This section's first sentence looks at data in the database to find out what the pollution status is of the Parcel:
 * If the pollution status code of the parcel is not found in the database it will show the text "Matriklen er ikke kortlagt.".
 * If the pollution status code of the parcel is STD00159_V0 (15), it will show the text "Lokaliseret (uafklaret).".
@@ -52,8 +52,20 @@ The third sentence will specify whether injunctions are ongoing on the Parcel:
 
 The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2 (13) or STD00159_V2 (8).
 
-### Section: Oplysninger of lokalitet(er)
-Show the parcel's location information as a table:
+## Section: Nuancering
+Shows when the locations is having status declarations.
+
+The hardcoded text above the detail table will be "Vi gør opmærksom på, at oplysninger om en nuancering kan være fejlbehæftet. Via regionens hjemmeside er der mulighed for at hente en attest med korrekte nuanceringsoplysninger. Se yderligere under Kontaktoplysninger nederst i denne attest. Matriklen er nuanceret i forureningsklasse(r):".
+
+The detail table will show the locations' status declarations like the one below:
+
+|Matrikel                          |Forureningsklasse                        |
+|:---------------------------------|:----------------------------------------|
+|SlagelseMarkjorder, 69bi          |F0: Jordforurening, som ikke har nogen sundhedsmæssigbetydning for brug af hus og ha|
+|...                               |...                                      |
+
+## Section: Oplysninger of lokalitet(er)
+Shows the parcel's location information as a table:
 - Lokalitetsnummer (Location reference).
 - Lokalitetsnavn (Location name).
 - Other parcels belong to the location and their pollution status if having any.
@@ -75,7 +87,7 @@ Or the detail table will look like the one below if the location is not having a
 |Lokalitetsnavn                    |Wolfking, Brdr. Westrup, Sorø Hegn, fyldp|
 |Ingen yderligere matrikler på lokalitet                                     |
 
-### Section: Forureningskomponenter
+## Section: Forureningskomponenter
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V2 (8).
 
 The hardcoded text above a detail table will be "Der er på lokaliteten fundet følgende stoffer der har givet anledning til kortlægningen som forurenet:".
@@ -85,7 +97,7 @@ The detail table will look like the one below if the parcel's location is having
 |Konstateret stof|Jord|Grundvand|Recipient|Poreluft|Udeluft|Indeklima|Andet|
 |----------------|----|---------|---------|--------|-------|---------|-----|
 |Stof A          |Jar |    -    |Jar      |    -   |   -   |     -   |  -  |
-|Stof A          |Nej |    -    |Jar      |    -   |   -   |     -   |  -  |
+|Stof B          |Nej |    -    |Jar      |    -   |   -   |     -   |  -  |
 |Stof ...        | -  |    -    |    -    |    -   |   -   |     -   |  -  |
 
 Or the detail table will look like the one below if  the parcel's location is not having any pollutant components:
@@ -110,7 +122,7 @@ Or the detail table will look like the one below if  the parcel's location is no
     </tbody>
 </table>
 
-### Section: Brancheliste
+## Section: Brancheliste
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V1 (7) or STD00159_V2 (8).
 
 The hardcoded text above a detail table will be "Der er registreret nuværende og/eller tidligere følgende erhverv på lokaliteten:".
@@ -118,7 +130,7 @@ The hardcoded text above a detail table will be "Der er registreret nuværende o
 The branch list table will look like the one below if the parcel location is having branches:
 
 <table>
-    <thead>
+    <thead style="text-align: left">
         <tr>
             <th>Branche</th>
             <th>Drift periode fra</th>
@@ -156,7 +168,7 @@ Or look like the one below if the parcel location is not having any branches:
     </tbody>
 </table>
 
-### Section: Baggrund for status
+## Section: Baggrund for status
 
 Shows when the pollution status code is STD00159_UFK (16) or STD00159_UEK (17).
 
@@ -173,3 +185,67 @@ Or look like the one below if the parcel location is not having any classificati
 |Baggrund for status for forurenede|
 |:---------------------------------|
 |Ingen baggrund for status fundet|
+
+## Section: Igangværende påbud – længerevarende vilkår
+Shows ongoing injunctions and long-term terms from DAI response if having any.
+
+The detail table will have many sub sections:
+
+### Sub-section: Hjemmel.
+
+Shows legal basis if having any:
+
+|Hjemmel                           |Påbud er meddelt af kommunen med hjemmel i jordforureningslovens {Hjemmel Value} |
+|:---------------------------------|:--------------------------------------------------------------------------------|
+
+### Sub-section: Indhold af længerevarende vilkår
+
+If ongoing injunctions and long-term terms is having status "Aktivt påbud".
+
+|Indhold af længerevarende vilkår  |Påbuddet er aktivt, der er endnu ikke fastsat længerevarende vilkår              |
+|:---------------------------------|:--------------------------------------------------------------------------------|
+
+If ongoing injunctions and long-term terms is having status "Kun længerevarende krav". The detail content will include statements from the indoor climate, the content, the groundwater and other requirements.
+
+For example:
+
+|Indhold af længerevarende vilkår  |Påbuddet fastsætter længerevarende vilkår til beskyttelse af indeklima, der forsat skal efterleves...|
+|:---------------------------------|:----------------------------------------------------------------------------------------------------|
+
+### Sub-section: Kommunens journalnr. for sagen
+
+If the "Journalnr" attribute from the DAI response has a value, it will show its value in the detail table.
+
+For example:
+
+|Kommunens journalnr. for sagen    |{Journalnr value}|
+|:---------------------------------|:----------------|
+
+Else there will be a default text as ”Der er ikke oplyst et journalnummer” like the one below.
+
+|Kommunens journalnr. for sagen    |Der er ikke oplyst et journalnummer|
+|:---------------------------------|:----------------------------------|
+
+### Sub-section: Dato for påbud
+Shows the start date of the injunctions
+
+For example:
+
+|Dato for påbud                    |1/1/1984         |
+|:---------------------------------|:----------------|
+
+### Sub-section: Overgået til længerevarende vilkår
+
+Shows the date of being partially over.
+
+If there are a date, it will show its value in the detail table.
+
+For example: 
+
+|Overgået til længerevarende vilkår|1/1/1984         |
+|:---------------------------------|:----------------|
+
+Else there will be a default text as "ikke relevant" like the one below.
+
+|Overgået til længerevarende vilkår|ikke relevant    |
+|:---------------------------------|:----------------|
