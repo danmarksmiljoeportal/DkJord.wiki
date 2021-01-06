@@ -38,13 +38,13 @@ This section's first sentence looks at data in the database to find out what the
 * If the pollution status code of the parcel is STD00159_UFK (16), it will show the text "Udgået før kortlægning.".
 * If the pollution status code of the parcel is STD00159_UEK (17), it will show the text "Udgået efter kortlægning.".
 
-The second sentence will show the area classification status of the parcel:
-* If the area classification status is FALSE, it will show "Matriklen er ikke omfattet af områdeklassificering".
-* If the area classification status is TRUE and the parcel's area analysis code is 7080, it will show "Matriklen er omfattet af områdeklassificering. Matriklen er ikke fritaget for analysepligt ved jordflytning."
-* If the area classification status is TRUE and the parcel's area analysis code is 7082 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som uforurenet (kategori 1)."
-* If the area classification status is TRUE and the parcel's area analysis code is 7084 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som lettere forurenet (kategori 2)."
-* If the area classification status is TRUE and the parcel's area analysis code has other values, it will show "Matriklen er omfattet af områdeklassificering. Ukendt objekt kode: `area analysis code`."
-* If the area classification status is TRUE and the parcel's area analysis code has more than one value, it will show "Systemet modtager modstridende oplysninger vedrørende eventuel analysefritagelse på den aktuelle matrikel på grund af unøjagtigheder i kortmaterialet. Find kort over den aktuelle matrikel på http://kort.arealinfo.dk// for et overblik vedrørende områdeklassificering."
+The second sentence will show the area classification status of the parcel by calling the DAI WMS to check if the Parcel geometry has overlay with any objects in the OMR_KLASSIFICERING theme:
+* If there is no overlay, it will show "Matriklen er ikke omfattet af områdeklassificering".
+* If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7080, it will show "Matriklen er omfattet af områdeklassificering. Matriklen er ikke fritaget for analysepligt ved jordflytning."
+* If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7082 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som uforurenet (kategori 1)."
+* If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7084 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som lettere forurenet (kategori 2)."
+* If there is overlay and the analysis code of the OMR_KLASSIFICERING object has other values than the above, it will show "Matriklen er omfattet af områdeklassificering. Ukendt objekt kode: `analysis code`."
+* If there is overlay and the analysis code of the OMR_KLASSIFICERING object has more than one value, it will show "Systemet modtager modstridende oplysninger vedrørende eventuel analysefritagelse på den aktuelle matrikel på grund af unøjagtigheder i kortmaterialet. Find kort over den aktuelle matrikel på http://kort.arealinfo.dk// for et overblik vedrørende områdeklassificering."
 
 The third sentence will specify whether injunctions are ongoing on the Parcel:
 * If the injunctions are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
