@@ -60,18 +60,6 @@ The third sentence will show the injunction information of the parcel by calling
 
 The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2 (13) or STD00159_V2 (8).
 
-## Section: Nuancering
-Shows when the locations is having status declarations.
-
-The hardcoded text above the detail table will be "Vi gør opmærksom på, at oplysninger om en nuancering kan være fejlbehæftet. Via regionens hjemmeside er der mulighed for at hente en attest med korrekte nuanceringsoplysninger. Se yderligere under Kontaktoplysninger nederst i denne attest. Matriklen er nuanceret i forureningsklasse(r):".
-
-The detail table will show the locations' status declarations like the one below:
-
-|Matrikel                          |Forureningsklasse                        |
-|:---------------------------------|:----------------------------------------|
-|SlagelseMarkjorder, 69bi          |F0: Jordforurening, som ikke har nogen sundhedsmæssig betydning for brug af hus og have|
-|...                               |...                                      |
-
 ## Section: Oplysninger of lokalitet(er)
 Shows the parcel's location information as a table:
 - Lokalitetsnummer (Location reference).
