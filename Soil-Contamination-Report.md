@@ -78,6 +78,9 @@ Locations are shown by:
 - Lokalitetsnavn (Location name).
 
 It will also show all Parcels that !!!!!!!!!!!!!!!
+!!!! Each releated location will have its table, the table will show its parcels information. The logic behind the texts shown with the arrows is showing the parcel pollution status code
+!!!! They are texts following this format : {CadastralDistrictName}  ", "  {LandParcelIdentifier}
+
 - Other parcels belong to the location and their pollution status if having any.
 
 The table will look like the one below if the location is having other parcels:
