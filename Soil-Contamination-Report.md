@@ -34,7 +34,7 @@ Shows the parcel's information found with the provided elav and matrnr values of
 The text above the map is hardcoded. The map itself is generated through contacting various services:
 - The background map is from [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms).
 - The parcel border is extracted from [Dataforsyningen](https://api.dataforsyningen.dk/service) based on elav and matrnr values of URL
-- The pollution areas shown on the map in the vicinity of the parcel are from _All Status Declarations_ (meaning they are not only the ones specifically relevant to the Parcel) and from external status declarations????? having theme name of "Aktivt påbud" or "Kun længerevarende krav" on [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
+- The pollution areas shown on the map in the vicinity of the parcel are from _All Status Declarations_ (meaning they are **not only** the ones specifically relevant to the Parcel but also others close by) and from the theme OMR_PAABUD theme having status of "Aktivt påbud" or "Kun længerevarende krav" on [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
 ## Section: Forureningsstatus
 This section's first sentence looks at data in the database to find out what the pollution status of the Parcel is :
@@ -46,7 +46,7 @@ This section's first sentence looks at data in the database to find out what the
 * If the pollution status code of the parcel is STD00159_UFK (16), it will show the text "Udgået før kortlægning.".
 * If the pollution status code of the parcel is STD00159_UEK (17), it will show the text "Udgået efter kortlægning.".
 
-The second sentence will show the area classification status of the parcel by calling the DAI WMS to check if the Parcel geometry has overlay with any objects in the OMR_KLASSIFICERING theme (which is updated by municipalities directly via DAI):
+The second sentence will show the area classification status of the parcel by calling the DAI WFS to check if the Parcel geometry has overlay with any objects in the OMR_KLASSIFICERING theme (which is updated by municipalities directly via DAI):
 * If there is no overlay, it will show "Matriklen er ikke omfattet af områdeklassificering".
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7080, it will show "Matriklen er omfattet af områdeklassificering. Matriklen er ikke fritaget for analysepligt ved jordflytning."
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7082 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som uforurenet (kategori 1)."
@@ -54,7 +54,7 @@ The second sentence will show the area classification status of the parcel by ca
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object has other values than the above, it will show "Matriklen er omfattet af områdeklassificering. Ukendt objekt kode: `analysis code`."
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object has more than one value, it will show "Systemet modtager modstridende oplysninger vedrørende eventuel analysefritagelse på den aktuelle matrikel på grund af unøjagtigheder i kortmaterialet. Find kort over den aktuelle matrikel på http://kort.arealinfo.dk// for et overblik vedrørende områdeklassificering."
 
-The third sentence will show the injunction information of the parcel by calling the DAI WMS to check if the Parcel's _Relevant Status Declarations_ have overlay with any objects in the OMR_PAABUD theme, which have status "Aktivt påbud" or "Kun længerevarende krav":
+The third sentence will show the injunction information of the parcel by calling the DAI WFS to check if the Parcel's _Relevant Status Declarations_ have overlay with any objects in the OMR_PAABUD theme, which have status "Aktivt påbud" or "Kun længerevarende krav":
 * If one or more such objects are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
 * If no such objects are found, it will show "Der på denne matrikel ikke igangværende påbud efter jordforureningsloven.".
 
@@ -69,7 +69,7 @@ The detail table will show the locations' status declarations like the one below
 
 |Matrikel                          |Forureningsklasse                        |
 |:---------------------------------|:----------------------------------------|
-|SlagelseMarkjorder, 69bi          |F0: Jordforurening, som ikke har nogen sundhedsmæssigbetydning for brug af hus og ha|
+|SlagelseMarkjorder, 69bi          |F0: Jordforurening, som ikke har nogen sundhedsmæssig betydning for brug af hus og have|
 |...                               |...                                      |
 
 ## Section: Oplysninger of lokalitet(er)
@@ -80,9 +80,9 @@ Shows the parcel's location information as a table:
 
 The table will look like the one below if the location is having other parcels:
 
-|Lokalitetsnummer                  |333-0025                                 |
+|Lokalitetsnummer                  |333-0125                                 |
 |:---------------------------------|:----------------------------------------|
-|Lokalitetsnavn                    |Wolfking, Brdr. Westrup, Sorø Hegn, fyldp|
+|Lokalitetsnavn                    | Albion, Sorø Hegn |
 |Yderligere matrikler på lokalitet:                                          |
 |Matrikel A, 123ab                 |kortlagt på vidensniveau 2 efter jordforureningsloven.|
 |Matrikel B, 123ac                 |kortlagt på vidensniveau 1 efter jordforureningsloven.|
