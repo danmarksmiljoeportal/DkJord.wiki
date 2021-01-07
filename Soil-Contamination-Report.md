@@ -10,7 +10,9 @@ In order to generate a report, you need to insert parcel information into a fixe
 | PROD        | https://jordrapport.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jordrapport.miljoeportal.dk/?elav=2001452&matrnr=69ck |
 
 The report contacts several external services in order to create the final output. If any of the external services are down, the report will fail and show an error messages. The external services being contacted are:
-* s
+* https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms
+* https://api.dataforsyningen.dk/service
+* https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer
 
 The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a parcel's pollution status. We will go through each section below to explain how the information of the report was derived.
 
