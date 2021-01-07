@@ -14,7 +14,10 @@ The report contacts several external services in order to create the final outpu
 * https://api.dataforsyningen.dk/service
 * https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer
 
-The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a parcel's pollution status. We will go through each section below to explain how the information of the report was derived.
+The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a Parcel's pollution status. Status Declarations are extracted in two different ways in the report, depending on the context in which they are to be used:
+* _All Status Declarations_ refer to the total array of Status Declarations (and geometries thereof) which are supplied to DKJord from the Regions as part of the Location objects.
+* _Relevant Status Declarations_ are subsets of _All Status Declarations_ that Regions have specifically related to a Parcel as being the ones relevant for the final conclusion of the Parcel's Pollution and Nuance Status.
+We will go through each section below to explain how the information of the report was derived.
 
 ## Section: Indledning
 Hardcoded information with description of what data the report shows and how it was generated.
@@ -51,9 +54,9 @@ The second sentence will show the area classification status of the parcel by ca
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object has other values than the above, it will show "Matriklen er omfattet af områdeklassificering. Ukendt objekt kode: `analysis code`."
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object has more than one value, it will show "Systemet modtager modstridende oplysninger vedrørende eventuel analysefritagelse på den aktuelle matrikel på grund af unøjagtigheder i kortmaterialet. Find kort over den aktuelle matrikel på http://kort.arealinfo.dk// for et overblik vedrørende områdeklassificering."
 
-The third sentence will specify whether injunctions are ongoing on the Parcel:
-* If the injunctions are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
-* If the injunctions are not found, it will show "Der på denne matrikel ikke igangværende påbud efter jordforureningsloven.".
+The third sentence will show the injunction information of the parcel by calling the DAI WMS to check if the Parcel's Relevant Status Declarations have overlay with any objects in the OMR_PAABUD theme, which have status "Aktivt påbud" or "Kun længerevarende krav":
+* If one or more such objects are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
+* If no such objects are found, it will show "Der på denne matrikel ikke igangværende påbud efter jordforureningsloven.".
 
 The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2 (13) or STD00159_V2 (8).
 
