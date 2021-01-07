@@ -43,7 +43,7 @@ This section's first sentence looks at data in the database to find out what the
 * If the pollution status code of the parcel is STD00159_UFK (16), it will show the text "Udgået før kortlægning.".
 * If the pollution status code of the parcel is STD00159_UEK (17), it will show the text "Udgået efter kortlægning.".
 
-The second sentence will show the area classification status of the parcel by calling the DAI WMS to check if the Parcel geometry has overlay with any objects in the OMR_KLASSIFICERING theme:
+The second sentence will show the area classification status of the parcel by calling the DAI WMS to check if the Parcel geometry has overlay with any objects in the OMR_KLASSIFICERING theme (which is updated by municipalities directly via DAI):
 * If there is no overlay, it will show "Matriklen er ikke omfattet af områdeklassificering".
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7080, it will show "Matriklen er omfattet af områdeklassificering. Matriklen er ikke fritaget for analysepligt ved jordflytning."
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object is 7082 , it will show "Matriklen er omfattet af områdeklassificering. Matriklen er fritaget for analysepligt ved jordflytning, idet jorden kan kategoriseres som uforurenet (kategori 1)."
