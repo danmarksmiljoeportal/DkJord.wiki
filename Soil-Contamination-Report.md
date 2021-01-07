@@ -61,9 +61,12 @@ The third sentence will show the injunction information of the parcel by calling
 The last sentence will show "Jordflytninger fra områdeklassificerede og kortlagte arealer skal anmeldes til Kommunen." when the area classification status of the parcel is TRUE and the pollution status code of the parcel is STD00159_V1V2 (13) or STD00159_V2 (8).
 
 ## Section: Oplysninger of lokalitet(er)
-Shows the parcel's location information as a table:
+Takes the context Parcel's _Relevant Status Declarations_ and looks at what Locations these come from. Each Location gets its own table in the section.
+Locations are shown by:
 - Lokalitetsnummer (Location reference).
 - Lokalitetsnavn (Location name).
+
+It will also show all Parcels that 
 - Other parcels belong to the location and their pollution status if having any.
 
 The table will look like the one below if the location is having other parcels:
