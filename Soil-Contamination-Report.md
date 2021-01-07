@@ -33,8 +33,19 @@ Shows the parcel's information found with the provided elav and matrnr values of
 ## Section: Kort
 The text above the map is hardcoded. The map itself is generated through contacting various services:
 - The background map is from [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms).
-- The parcel border is extracted from [Dataforsyningen](https://api.dataforsyningen.dk/service) based on elav and matrnr values of URL
-- The pollution areas shown on the map in the vicinity of the parcel are from _All Status Declarations_ (meaning they are **not only** the ones specifically relevant to the Parcel but also others close by) and from the theme OMR_PAABUD theme having status of "Aktivt påbud" or "Kun længerevarende krav" on [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
+- The parcel shape is extracted from [Dataforsyningen](https://api.dataforsyningen.dk/service) based on elav and matrnr values of URL
+- The pollution areas shown on the map in the vicinity of the parcel are from _All Status Declarations_ (meaning they are **not only** the ones specifically relevant to the Parcel but also others close by) 
+- The two map shapes in UI called "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD in [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
+
+The map image is generated through several steps:
+1. The Parcel shape is collected from [Dataforsyningen](https://api.dataforsyningen.dk/service) using the elav and matrnr variables.
+2. Using the Shape, the system calculates a Bounding Box that covers an area around the Parcel area, with a little buffering.
+3. The Bounding Box is sent to [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms) to generate a background image.
+4. The Shape is converted to an overlay image (?).
+5. We will query the DKJord database to get shapes for all _All Status Declarations_ within the Bounding Box that are tagged to be one of the various relevant statuses ("Udgået Efter Kortlægning", "Udgået Før Kortlægning", "Jordforurening V2", "F0 Nuanceret", "F1 Nuanceret", "F2 Nuanceret", "Jordforurening V1", or "Lokaliseret (uafklaret)".
+6. We will query the [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer) service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD.
+7. We will convert the shapes from step 5 and 6 above into an image. 
+6. We then merge the images from step 3,4 and 7 into the final shown map.
 
 ## Section: Forureningsstatus
 This section's first sentence looks at data in the database to find out what the pollution status of the Parcel is :
@@ -54,7 +65,7 @@ The second sentence will show the area classification status of the parcel by ca
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object has other values than the above, it will show "Matriklen er omfattet af områdeklassificering. Ukendt objekt kode: `analysis code`."
 * If there is overlay and the analysis code of the OMR_KLASSIFICERING object has more than one value, it will show "Systemet modtager modstridende oplysninger vedrørende eventuel analysefritagelse på den aktuelle matrikel på grund af unøjagtigheder i kortmaterialet. Find kort over den aktuelle matrikel på http://kort.arealinfo.dk// for et overblik vedrørende områdeklassificering."
 
-The third sentence will show the injunction information of the parcel by calling the DAI WFS to check if the Parcel's _Relevant Status Declarations_ have overlay with any objects in the OMR_PAABUD theme, which have status "Aktivt påbud" or "Kun længerevarende krav":
+The third sentence will show the injunction information of the parcel by calling the DAI WFS to check if the Parcel's _Relevant Status Declarations_ have overlay with any objects in the OMR_PAABUD theme (which is updated by municipalities directly via DAI) and which have status on returned object which is "Aktivt påbud" or "Kun længerevarende krav":
 * If one or more such objects are found, it will show "Der er på denne matrikel igangværende påbud. Påbuddet er meddelt af kommunen med hjemmel i Jordforureningsloven.".
 * If no such objects are found, it will show "Der på denne matrikel ikke igangværende påbud efter jordforureningsloven.".
 
@@ -66,7 +77,7 @@ Locations are shown by:
 - Lokalitetsnummer (Location reference).
 - Lokalitetsnavn (Location name).
 
-It will also show all Parcels that 
+It will also show all Parcels that !!!!!!!!!!!!!!!
 - Other parcels belong to the location and their pollution status if having any.
 
 The table will look like the one below if the location is having other parcels:
