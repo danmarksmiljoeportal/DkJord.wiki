@@ -90,39 +90,19 @@ Column 2: Will show each Parcel's pollution status in the same way as context pa
 - Other parcels belong to the location and their pollution status if having any.
 
 ## Section: Forureningskomponenter
-Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V2 (8).
+This section is shown when the pollution status code of the Parcel is STD00159_V1V2 (13) or STD00159_V2 (8).It will then again find all related Locations of the Parcel and look into the information of these Locations regarding their Pollutant Components (found in the DKJord table:[dbo].[PollutantComponent]) 
 
-The hardcoded text above a detail table will be "Der er på lokaliteten fundet følgende stoffer der har givet anledning til kortlægningen som forurenet:".
+The hardcoded text above the table will show "Der er på lokaliteten fundet følgende stoffer der har givet anledning til kortlægningen som forurenet:".
 
-The detail table will look like the one below if the parcel's location is having pollutant components:
+The detailed table will in column headers show series of x and in row headers show series of y.
+
+ will look like the one below if the parcel's location is having pollutant components:
 
 |Konstateret stof|Jord|Grundvand|Recipient|Poreluft|Udeluft|Indeklima|Andet|
 |----------------|----|---------|---------|--------|-------|---------|-----|
-|Stof A          |Jar |    -    |Jar      |    -   |   -   |     -   |  -  |
+|Stof A          |Ja |    -    |Jar      |    -   |   -   |     -   |  -  |
 |Stof B          |Nej |    -    |Jar      |    -   |   -   |     -   |  -  |
 |Stof ...        | -  |    -    |    -    |    -   |   -   |     -   |  -  |
-
-Or the detail table will look like the one below if  the parcel's location is not having any pollutant components:
-
-<table>
-    <thead>
-        <tr>
-            <th>Konstateret stof</th>
-            <th>Jord</th>
-            <th>Grundvand</th>
-            <th>Recipient</th>
-            <th>Poreluft</th>
-            <th>Udeluft</th>
-            <th>Indeklima</th>
-            <th>Andet</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td colspan=8>Ingen yderligere matrikler på lokalitet</td>
-        </tr>
-    </tbody>
-</table>
 
 ## Section: Brancheliste
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V1 (7) or STD00159_V2 (8).
