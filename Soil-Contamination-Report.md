@@ -112,6 +112,9 @@ The table will look like the one below if the parcel location is having classifi
 
 
 ## Section: Igangværende påbud – længerevarende vilkår
+
+This section looks at the OMR_PAABUD and OMR_KLASSIFICERING objects that are returned earlier in this report.
+ 
 Shows ongoing injunctions and long-term terms from DAI response if having any.
 
 The detail table will have many sub sections:
@@ -124,8 +127,10 @@ Shows legal basis if having any:
 |:---------------------------------|:--------------------------------------------------------------------------------|
 
 ### Sub-section: Indhold af længerevarende vilkår
+Earlier we made overlay analysis against the themes 
 
 If ongoing injunctions and long-term terms is having status "Aktivt påbud".
+We will query the DAI WFS service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" from the theme OMR_PAABUD.
 
 |Indhold af længerevarende vilkår  |Påbuddet er aktivt, der er endnu ikke fastsat længerevarende vilkår              |
 |:---------------------------------|:--------------------------------------------------------------------------------|
