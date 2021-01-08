@@ -90,19 +90,14 @@ Column 2: Will show each Parcel's pollution status in the same way as context pa
 - Other parcels belong to the location and their pollution status if having any.
 
 ## Section: Forureningskomponenter
-This section is shown when the pollution status code of the Parcel is STD00159_V1V2 (13) or STD00159_V2 (8).It will then again find all related Locations of the Parcel and look into the information of these Locations regarding their Pollutant Components (found in the DKJord table:[dbo].[PollutantComponent]) 
+This section is shown when the pollution status code of the Parcel is STD00159_V1V2 (13) or STD00159_V2 (8).It will then again find all related Locations of the Parcel and look into the information of these Locations regarding their Pollutant Components (found in the DKJord table:[dbo].[PollutantComponent]).
 
 The hardcoded text above the table will show "Der er på lokaliteten fundet følgende stoffer der har givet anledning til kortlægningen som forurenet:".
 
-The detailed table will in column headers show series of x and in row headers show series of y.
+The detailed table will in column headers show series of "Pollutant Component Types" (STD00019 from [Standat](https://dce.au.dk/overvaagning/standat/standatbiblioteket/)) and in row headers show series of "Polluted Medium" (STD00158 from [Standat](https://dce.au.dk/overvaagning/standat/standatbiblioteket/)) .
 
  will look like the one below if the parcel's location is having pollutant components:
 
-|Konstateret stof|Jord|Grundvand|Recipient|Poreluft|Udeluft|Indeklima|Andet|
-|----------------|----|---------|---------|--------|-------|---------|-----|
-|Stof A          |Ja |    -    |Jar      |    -   |   -   |     -   |  -  |
-|Stof B          |Nej |    -    |Jar      |    -   |   -   |     -   |  -  |
-|Stof ...        | -  |    -    |    -    |    -   |   -   |     -   |  -  |
 
 ## Section: Brancheliste
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V1 (7) or STD00159_V2 (8).
