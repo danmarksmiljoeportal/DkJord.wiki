@@ -41,7 +41,7 @@ The map image is generated through several steps:
 1. The Parcel shape is collected from [Dataforsyningen](https://api.dataforsyningen.dk/service) using the elav and matrnr variables.
 2. Using the Shape, the system calculates a Bounding Box that covers an area around the Parcel area, with a little buffering.
 3. The Bounding Box is sent to [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms) to generate a background image.
-4. The Shape is converted to an overlay image (?).
+4. The Parcel shape (border lines) is converted to an overlay image.
 5. We will query the DKJord database to get shapes for all _All Status Declarations_ within the Bounding Box that are tagged to be one of the various relevant statuses ("Udgået Efter Kortlægning", "Udgået Før Kortlægning", "Jordforurening V2", "F0 Nuanceret", "F1 Nuanceret", "F2 Nuanceret", "Jordforurening V1", or "Lokaliseret (uafklaret)".
 6. We will query the [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer) service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD.
 7. We will convert the shapes from step 5 and 6 above into an image. 
