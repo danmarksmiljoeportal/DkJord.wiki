@@ -42,10 +42,12 @@ The map image is generated through several steps:
 2. Using the Shape, the system calculates a Bounding Box that covers an area around the Parcel area, with a little buffering.
 3. The Bounding Box is sent to [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms) to generate a background image.
 4. The Parcel shape (border lines) is converted to an overlay image.
-5. We will query the DKJord database to get shapes for all _All Status Declarations_ within the Bounding Box that are tagged to be one of the various relevant statuses ("Udgået Efter Kortlægning", "Udgået Før Kortlægning", "Jordforurening V2", "F0 Nuanceret", "F1 Nuanceret", "F2 Nuanceret", "Jordforurening V1", or "Lokaliseret (uafklaret)".
+5. We will query the DKJord database to get shapes for all _All Status Declarations_ within the Bounding Box that are tagged to be one of the various relevant statuses ("Udgået Efter Kortlægning", "Udgået Før Kortlægning", "Jordforurening V2", "F0 Nuanceret", "F1 Nuanceret", "F2 Nuanceret", "Jordforurening V1", or "Lokaliseret (uafklaret)". These correspond to the mapping you can find in the next Section: Forureningsstatus. They are mapped to _All Status Declarations_ in DKJord database table [dbo].[StatusDeclarationCode] where [CodeType]=1.
 6. We will query the [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer) service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD.
 7. We will convert the shapes from step 5 and 6 above into an image. 
 6. We then merge the images from step 3,4 and 7 into the final shown map.
+
+Next to the map image is inserted a hardcoded "Legend" image that will explain the shapes shown on the map.
 
 ## Section: Forureningsstatus
 This section's first sentence looks at data in the database to find out what the pollution status of the Parcel is :
@@ -56,6 +58,8 @@ This section's first sentence looks at data in the database to find out what the
 * If the pollution status code of the parcel is STD00159_V1V2 (13), it will show the text "Kortlagt på vidensniveau 1 og vidensniveau 2 efter Jordforureningsloven.".
 * If the pollution status code of the parcel is STD00159_UFK (16), it will show the text "Udgået før kortlægning.".
 * If the pollution status code of the parcel is STD00159_UEK (17), it will show the text "Udgået efter kortlægning.".
+
+The above mentioned status codes refer to Standat codes which can be found via this site: https://dce.au.dk/overvaagning/standat/standatbiblioteket/
 
 The second sentence will show the area classification status of the parcel by calling the DAI WFS to check if the Parcel geometry has overlay with any objects in the OMR_KLASSIFICERING theme (which is updated by municipalities directly via DAI):
 * If there is no overlay, it will show "Matriklen er ikke omfattet af områdeklassificering".
@@ -77,28 +81,13 @@ Locations are shown by:
 - Lokalitetsnummer (Location reference).
 - Lokalitetsnavn (Location name).
 
-It will also show all Parcels that !!!!!!!!!!!!!!!
-!!!! Each releated location will have its table, the table will show its parcels information. The logic behind the texts shown with the arrows is showing the parcel pollution status code
-!!!! They are texts following this format : {CadastralDistrictName}  ", "  {LandParcelIdentifier}
+It will also show all Parcels that have references (via [dbo].[ParcelXStatusDeclaration]) to any of the Status Declarations of the context Location, which basically means, that it will show all Parcels that were also analyzed with the context Parcel within the location.
+
+The Parcel table will display two columns:
+Column 1: Will show the Parcel information by format: {CadastralDistrictName}  ", "  {LandParcelIdentifier} (Ejerlav+Matrikelnummer)
+Column 2: Will show each Parcel's pollution status in the same way as context parcel's status in Section: Forureningsstatus
 
 - Other parcels belong to the location and their pollution status if having any.
-
-The table will look like the one below if the location is having other parcels:
-
-|Lokalitetsnummer                  |333-0125                                 |
-|:---------------------------------|:----------------------------------------|
-|Lokalitetsnavn                    | Albion, Sorø Hegn |
-|Yderligere matrikler på lokalitet:                                          |
-|Matrikel A, 123ab                 |kortlagt på vidensniveau 2 efter jordforureningsloven.|
-|Matrikel B, 123ac                 |kortlagt på vidensniveau 1 efter jordforureningsloven.|
-|...                               |...                                                   |
-
-Or the detail table will look like the one below if the location is not having any other parcels:
-
-|Lokalitetsnummer                  |333-0025                                 |
-|:---------------------------------|:----------------------------------------|
-|Lokalitetsnavn                    |Wolfking, Brdr. Westrup, Sorø Hegn, fyldp|
-|Ingen yderligere matrikler på lokalitet                                     |
 
 ## Section: Forureningskomponenter
 Shows when the pollution status code is STD00159_V1V2 (13) or STD00159_V2 (8).
