@@ -64,6 +64,7 @@ This section's first sentence looks at data in the database to find out what the
 > IF Parcel.PollutionNuanceStatus=01 {NX}=” med nuanceringsstatus F0”
 > IF Parcel.PollutionNuanceStatus=02 {NX}=” med nuanceringsstatus F1”
 > IF Parcel.PollutionNuanceStatus=03 {NX}=” med nuanceringsstatus F2”
+> IF Parcel.PollutionNuanceStatus=NULL {NX}=”” (empty string)
 
 The above mentioned status codes refer to Standat codes which can be found via this site: https://dce.au.dk/overvaagning/standat/standatbiblioteket/
 
