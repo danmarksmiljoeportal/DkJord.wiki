@@ -53,13 +53,13 @@ Next to the map image is inserted a hardcoded "Legend" image that will explain t
 This section's first sentence looks at data in the database to find out what the pollution status of the Parcel is :
 * If the pollution status code of the parcel is not found in the database it will show the text "Matriklen er ikke kortlagt.".
 * If the pollution status code of the parcel is STD00159_V0 (15), it will show the text "Lokaliseret (uafklaret).".
-* If the pollution status code of the parcel is STD00159_V1 (7), it will show the text "Kortlagt på vidensniveau 1 efter Jordforureningsloven"+[NX}+"."
-* If the pollution status code of the parcel is STD00159_V2 (8), it will show the text "Kortlagt på vidensniveau 2 efter Jordforureningsloven"+[NX}+"."
-* If the pollution status code of the parcel is STD00159_V1V2 (13), it will show the text "Kortlagt på vidensniveau 1 og vidensniveau 2 efter Jordforureningsloven."+[NX}+"."
+* If the pollution status code of the parcel is STD00159_V1 (7), it will show the text "Kortlagt på vidensniveau 1 efter Jordforureningsloven"+{NX}+"."
+* If the pollution status code of the parcel is STD00159_V2 (8), it will show the text "Kortlagt på vidensniveau 2 efter Jordforureningsloven"+{NX}+"."
+* If the pollution status code of the parcel is STD00159_V1V2 (13), it will show the text "Kortlagt på vidensniveau 1 og vidensniveau 2 efter Jordforureningsloven."+{NX}+"."
 * If the pollution status code of the parcel is STD00159_UFK (16), it will show the text "Udgået før kortlægning.".
 * If the pollution status code of the parcel is STD00159_UEK (17), it will show the text "Udgået efter kortlægning.".
 
-> **"+[NX}+"."**
+> **"+{NX}+"."**
 > IF Parcel.PollutionNuanceStatus=00 {NX}=” uden oplyst nuanceringsstatus”
 > IF Parcel.PollutionNuanceStatus=01 {NX}=” med nuanceringsstatus F0”
 > IF Parcel.PollutionNuanceStatus=02 {NX}=” med nuanceringsstatus F1”
@@ -91,10 +91,8 @@ Locations are shown by:
 It will also show all Parcels that have references (via [dbo].[ParcelXStatusDeclaration]) to any of the Status Declarations of the context Location, which basically means, that it will show all Parcels that were also analyzed with the context Parcel within the location.
 
 The Parcel table will display two columns:
-Column 1: Will show the Parcel information by format: {CadastralDistrictName}  ", "  {LandParcelIdentifier} (Ejerlav+Matrikelnummer)
-Column 2: Will show each Parcel's pollution status in the same way as context parcel's status in Section: Forureningsstatus INCLUDING the {BX] logic!
-
-- Other parcels belong to the location and their pollution status if having any.
+- Column 1: Will show the Parcel information by format: {CadastralDistrictName}  ", "  {LandParcelIdentifier} (Ejerlav+Matrikelnummer)
+- Column 2: Will show each Parcel's pollution status in the same way as context parcel's status in Section: Forureningsstatus INCLUDING the {NX} logic!
 
 ## Section: Forureningskomponenter
 This section is shown when the pollution status code of the Parcel is STD00159_V1V2 (13) or STD00159_V2 (8). It will then again find all related Locations of the Parcel and look into the information of these Locations regarding their Pollutant Components (found in the DKJord table:[dbo].[PollutantComponent]).
