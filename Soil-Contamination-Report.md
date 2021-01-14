@@ -118,7 +118,7 @@ The table will look like the one below if the parcel location is having classifi
 
 ## Section: Igangværende påbud – længerevarende vilkår
 
-This section looks at the OMR_PAABUD returned earlier in this report.
+This section looks at the OMR_PAABUD object returned earlier in this report.
  
 Shows ongoing injunctions and long-term terms from DAI response if having any.
 
