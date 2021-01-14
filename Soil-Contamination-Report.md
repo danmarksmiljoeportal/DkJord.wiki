@@ -213,11 +213,9 @@ Else there will be a default text as ”Der er ikke oplyst et journalnummer” l
 |:---------------------------------|:----------------------------------|
 
 ### Sub-section: Dato for påbud
-Shows the start date of the injunctions from the node &lt;dmp:Dato_start&gt;
+Shows {start date} of the injunctions as "dd/MM/yyyy" from the node &lt;dmp:Dato_start&gt;.
 
-For example:
-
-|Dato for påbud                    |1/1/1984         |
+|Dato for påbud                    |{start date}     |
 |:---------------------------------|:----------------|
 
 ### Sub-section: Overgået til længerevarende vilkår
