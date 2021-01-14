@@ -220,8 +220,7 @@ Shows {start date} of the injunctions as "dd/MM/yyyy" from the node &lt;dmp:Dato
 
 ### Sub-section: Overgået til længerevarende vilkår
 
-Shows the date of being partially over from the node &lt;dmp:Dato_delvis_slut&gt; if the status is "Overgået til længerevarende vilkår"
-For example: 
+Shows the date of being partially over from the node &lt;dmp:Dato_delvis_slut&gt; if the status is "Overgået til længerevarende vilkår". For example: 
 
 |Overgået til længerevarende vilkår|1/1/1984         |
 |:---------------------------------|:----------------|
