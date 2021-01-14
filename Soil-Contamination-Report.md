@@ -177,21 +177,21 @@ The detail table will have many sub sections:
 
 ### Sub-section: Hjemmel.
 
-Shows legal basis as {Hjemmel Value} from the note <dmp:Hjemmel> from the OMR_PAABUD xml string above. 
+Shows legal basis as {Hjemmel Value} from the note &lt;dmp:Hjemmel&gt; from the OMR_PAABUD xml string above. 
 
 |Hjemmel                           |Påbud er meddelt af kommunen med hjemmel i jordforureningslovens {Hjemmel Value} |
 |:---------------------------------|:--------------------------------------------------------------------------------|
 
 ### Sub-section: Indhold af længerevarende vilkår
 
-Shows content of the long-term terms based on DAI status declaration status from the node <dmp:Type>.
+Shows content of the long-term terms based on DAI status declaration status from the node &lt;dmp:Type&gt;.
 
 If the status is "Aktivt påbud":
 
 |Indhold af længerevarende vilkår  |Påbuddet er aktivt, der er endnu ikke fastsat længerevarende vilkår              |
 |:---------------------------------|:--------------------------------------------------------------------------------|
 
-Else if the status "Kun længerevarende krav". The detail content will include statements from the indoor climate (<dmp:Indeklima>), the contact (<dmp:Kontakt>), the groundwater(<dmp:Grundvand>) and other requirements(<dmp:Andre_krav>).
+Else if the status "Kun længerevarende krav". The detail content will include statements from the indoor climate (&lt;dmp:Indeklima&gt;), the contact (&lt;dmp:Kontakt&gt;), the groundwater(&lt;dmp:Grundvand&gt;) and other requirements(&lt;dmp:Andre_krav&gt;).
 
 For example:
 
@@ -200,20 +200,20 @@ For example:
 
 ### Sub-section: Kommunens journalnr. for sagen
 
-If the "Journalnr" attribute from the DAI response has a value, it will show its value in the detail table.
+Shows {journal number} from the node &lt;dmp:Journalnr&gt;.
 
-For example:
+If the journal number is found:
 
-|Kommunens journalnr. for sagen    |{Journalnr value}|
+|Kommunens journalnr. for sagen    |{journal number}|
 |:---------------------------------|:----------------|
 
-Else there will be a default text as ”Der er ikke oplyst et journalnummer” like the one below.
+Else there will be a default text as ”Der er ikke oplyst et journalnummer” like the one below:
 
 |Kommunens journalnr. for sagen    |Der er ikke oplyst et journalnummer|
 |:---------------------------------|:----------------------------------|
 
 ### Sub-section: Dato for påbud
-Shows the start date of the injunctions
+Shows the start date of the injunctions from the node &lt;dmp:Dato_start&gt;
 
 For example:
 
@@ -222,10 +222,7 @@ For example:
 
 ### Sub-section: Overgået til længerevarende vilkår
 
-Shows the date of being partially over.
-
-If there are a date, it will show its value in the detail table.
-
+Shows the date of being partially over from the node &lt;dmp:Dato_delvis_slut&gt; if the status is "Overgået til længerevarende vilkår"
 For example: 
 
 |Overgået til længerevarende vilkår|1/1/1984         |
