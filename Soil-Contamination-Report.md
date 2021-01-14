@@ -169,7 +169,7 @@ For example:
 	&lt;/wfs:member&gt;
 &lt;/wfs:FeatureCollection&gt;</code></pre>
  
-From the above xml string, we will a corresponding table as the below one:
+From the above xml string, we will have a corresponding table as the below one:
 
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/ongoing%20injunctions.PNG)
 
