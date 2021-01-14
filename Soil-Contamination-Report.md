@@ -108,14 +108,6 @@ The hardcoded text above a detail table will be "Der er registreret nuværende o
 
 The detailed table will in column headers show series of "Industry activity" (following Danish Industry Code from https://erst.virk.dk/branchekode/) and the from and to date of when this activity took place on the Location(s). 
 
-## Section: Baggrund for status
-This section is shown when the pollution status code of the Parcel is STD00159_UFK (16) or STD00159_UEK (17). 
-
-The text above the table will be "Matriklen blev vurderet til ikke at være omfattet af kortlægningen da:" if the pollution status code is STD00159_UFK (16) else will be "Matriklen blev vurderet til ikke længere at være omfattet af kortlægningen da:".
-
-The table will look like the one below if the parcel location is having classifications:
-
-
 ## Section: Igangværende påbud – længerevarende vilkår
 
 This section looks at the OMR_PAABUD object returned earlier in this report.
