@@ -109,30 +109,89 @@ The hardcoded text above a detail table will be "Der er registreret nuværende o
 The detailed table will in column headers show series of "Industry activity" (following Danish Industry Code from https://erst.virk.dk/branchekode/) and the from and to date of when this activity took place on the Location(s). 
 
 ## Section: Igangværende påbud – længerevarende vilkår
-
-This section looks at the OMR_PAABUD object returned earlier in this report.
- 
 Shows ongoing injunctions and long-term terms from DAI response if having any.
+
+This section looks at the OMR_PAABUD object returned earlier in this report. The OMR_PAABUD object is an xml string that keeps attributes representing information of ongoing injunctions.
+
+For example:
+
+<pre><code>&lt;?xml version=\"1.0\" encoding=\"utf-8\" ?&gt;
+&lt;wfs:FeatureCollection
+	xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"
+	xmlns:wfs=\"http://www.opengis.net/wfs/2.0\"
+	xmlns:gml=\"http://www.opengis.net/gml/3.2\"
+	xmlns:dmp=\"https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer\"
+	xmlns:xlink=\"http://www.w3.org/1999/xlink\"
+	xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" timeStamp=\"2021-01-14T06:29:51Z\" numberMatched=\"unknown\"       numberReturned=\"1\"              xsi:schemaLocation=\"http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer?service=wfs%26version=2.0.0%26request=DescribeFeatureType\"&gt;  
+	&lt;wfs:member&gt;    
+		&lt;dmp:PAABUD_JFL gml:id=\"PAABUD_JFL.39\"&gt;      
+			&lt;dmp:OBJECTID&gt;39&lt;/dmp:OBJECTID&gt;      
+			&lt;dmp:Temakode&gt;2097&lt;/dmp:Temakode&gt;      
+			&lt;dmp:Temanavn&gt;Igangværende påbud JFL&lt;/dmp:Temanavn&gt;      
+			&lt;dmp:Objekt_id&gt;{796E48DE-8729-41DA-B32C-5ACAC7FB61DB}&lt;/dmp:Objekt_id&gt;      
+			&lt;dmp:Version_id&gt;{ADFA7826-CEF4-48B1-8222-DB940F0EE1BF}&lt;/dmp:Version_id&gt;      
+			&lt;dmp:Systid_fra&gt;2015-12-11T09:54:00&lt;/dmp:Systid_fra&gt;      
+			&lt;dmp:Oprettet&gt;2015-12-11T09:51:14&lt;/dmp:Oprettet&gt;      
+			&lt;dmp:Oprindkode&gt;0&lt;/dmp:Oprindkode&gt;      
+			&lt;dmp:Oprindelse&gt;Ikke udfyldt&lt;/dmp:Oprindelse&gt;      
+			&lt;dmp:Statuskode&gt;0&lt;/dmp:Statuskode&gt;      
+			&lt;dmp:Status&gt;Ukendt&lt;/dmp:Status&gt;      
+			&lt;dmp:Off_kode&gt;1&lt;/dmp:Off_kode&gt;      
+			&lt;dmp:Offentlig&gt;Synlig for alle&lt;/dmp:Offentlig&gt;      
+			&lt;dmp:CVR_kode&gt;29189668&lt;/dmp:CVR_kode&gt;      
+			&lt;dmp:CVR_navn&gt;Randers Kommune&lt;/dmp:CVR_navn&gt;      
+			&lt;dmp:Bruger_id&gt;c5a9914a-b3f4-4924-bb6a-a68061eeb13f&lt;/dmp:Bruger_id&gt;      
+			&lt;dmp:DraftStatus&gt;0&lt;/dmp:DraftStatus&gt;      
+			&lt;dmp:Dato_start&gt;2015-11-06T22:00:00&lt;/dmp:Dato_start&gt;      
+			&lt;dmp:Hjemmel_kode&gt;5&lt;/dmp:Hjemmel_kode&gt;      
+			&lt;dmp:Hjemmel&gt;§ 48 - Undersøgelsespåbud&lt;/dmp:Hjemmel&gt;      
+			&lt;dmp:Type_kode&gt;0&lt;/dmp:Type_kode&gt;      
+			&lt;dmp:Type&gt;Aktivt påbud&lt;/dmp:Type&gt;      
+			&lt;dmp:Indeklima&gt;&lt;/dmp:Indeklima&gt;      
+			&lt;dmp:Kontakt&gt;&lt;/dmp:Kontakt&gt;      
+			&lt;dmp:Grundvand&gt;&lt;/dmp:Grundvand&gt;      
+			&lt;dmp:Andre_krav&gt;&lt;/dmp:Andre_krav&gt;      
+			&lt;dmp:Journalnr&gt;09.08.03-K08-467-15&lt;/dmp:Journalnr&gt;      
+			&lt;dmp:Shape&gt;
+				&lt;gml:MultiSurface gml:id=\"PAABUD_JFL.39.pl\" srsName=\"urn:ogc:def:crs:EPSG::25832\"&gt;
+					&lt;gml:surfaceMember&gt;
+						&lt;gml:Polygon gml:id=\"PAABUD_JFL.39.pl.0\" srsName=\"urn:ogc:def:crs:EPSG::25832\"&gt;
+							&lt;gml:exterior&gt;
+								&lt;gml:LinearRing&gt;
+									&lt;gml:posList&gt;570688.5679000001 6268483.479 570687.2450000001 6268424.7415 570618.4533000002 6268427.3873 570614.2199999997 6268428.181 570613.6908 6268429.7685 570618.1887999997 6268481.362299999 570666.6074999999 6268484.272700001 570688.5679000001 6268483.479&lt;/gml:posList&gt;
+								&lt;/gml:LinearRing&gt;
+							&lt;/gml:exterior&gt;
+						&lt;/gml:Polygon&gt;
+					&lt;/gml:surfaceMember&gt;
+				&lt;/gml:MultiSurface&gt;
+			&lt;/dmp:Shape&gt;    
+		&lt;/dmp:PAABUD_JFL&gt;  
+	&lt;/wfs:member&gt;
+&lt;/wfs:FeatureCollection&gt;</code></pre>
+ 
+From the above xml string, we will a corresponding table as the below one:
+
+![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/ongoing%20injunctions.PNG)
 
 The detail table will have many sub sections:
 
 ### Sub-section: Hjemmel.
 
-Shows legal basis if having any:
+Shows legal basis as {Hjemmel Value} from the note <dmp:Hjemmel> from the OMR_PAABUD xml string above. 
 
 |Hjemmel                           |Påbud er meddelt af kommunen med hjemmel i jordforureningslovens {Hjemmel Value} |
 |:---------------------------------|:--------------------------------------------------------------------------------|
 
 ### Sub-section: Indhold af længerevarende vilkår
-Earlier we made overlay analysis against the themes 
 
-If ongoing injunctions and long-term terms is having status "Aktivt påbud".
-We will query the DAI WFS service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" from the theme OMR_PAABUD.
+Shows content of the long-term terms based on DAI status declaration status from the node <dmp:Type>.
+
+If the status is "Aktivt påbud":
 
 |Indhold af længerevarende vilkår  |Påbuddet er aktivt, der er endnu ikke fastsat længerevarende vilkår              |
 |:---------------------------------|:--------------------------------------------------------------------------------|
 
-If ongoing injunctions and long-term terms is having status "Kun længerevarende krav". The detail content will include statements from the indoor climate, the content, the groundwater and other requirements.
+Else if the status "Kun længerevarende krav". The detail content will include statements from the indoor climate (<dmp:Indeklima>), the contact (<dmp:Kontakt>), the groundwater(<dmp:Grundvand>) and other requirements(<dmp:Andre_krav>).
 
 For example:
 
