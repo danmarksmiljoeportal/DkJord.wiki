@@ -2,7 +2,7 @@
 Currently, we're using Azure Datafactory to synchronize geometries based on their themes as NUANCERING(7), V1(2), V2(3) from DKJord(source) to DAI(destination).
 We have 2 pipelines with different configurations:
 
-## 1. Weekly one: 
+## 1. Weekly pipeline: 
 Synchronizes all geometries once a week with 24 hours of timeout, 3 times of retry.
 
 ### Source(DKJord):
@@ -179,12 +179,12 @@ From [StatusDeclarationXGeometry]:
 DAI's database will have a number of tables corresponding to 3 provided themes (NUANCERING, V1, V2) having the same structure as the outputs' of the source from DKJord. After the data of the source is ready, they will be sunk into DAI's database.
 
 
-## 2. 15 minutes scheduled one: 
+## 2. 15 minutes scheduled pipeline: 
 Synchronizes every 15 minutes with 10 hours of timeout, 3 times of retry.
 
 ### Source(DKJord):
 
-Has the same outputs' structure as the weekly one.
+Has the same outputs' structure as the weekly pipeline.
 
 Query details:
 
@@ -332,4 +332,4 @@ From [StatusDeclarationXGeometry]:
 
 ### Destination (DAI):
 
-Has the same as the weekly one.
+Has the same as the weekly pipeline.
