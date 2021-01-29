@@ -186,7 +186,7 @@ Synchronizes every 15 minutes with 10 hours of timeout, 3 times of retry.
 
 Has the same outputs' structure as the weekly pipeline.
 
-Query details:
+### Query details:
 
 Queries now will be limited by `beginDate - 30 minutes` and `endDate` of ModifiedDate. For example, when the pipeline is triggered at `beginDate` as "29/01/2021 10:15 AM", and `endDate` as "29/01/2021 10:30 AM", the actual query will be built for getting all records having ModifiedDate from "29/01/2021 09:45 AM" to "29/01/2021 10:30 AM".
 
