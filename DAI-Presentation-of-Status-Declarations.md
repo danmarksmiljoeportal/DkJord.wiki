@@ -6,7 +6,7 @@ We have 2 pipelines with different configurations:
 Synchronizes all geometries once a week with 24 hours of timeout, 3 times of retry.
 
 ### Source(DKJord):
-Get all geometries from [ProjectPhaseXGeometry], [StatusDeclarationXGeometry], [LocationXGeometryHistory] and transform them to the output having structure as below:
+Get all geometries from database tables such as [ProjectPhaseXGeometry], [StatusDeclarationXGeometry], [LocationXGeometryHistory] and transform them to the output having structure as below:
 
 	[Temakode] [smallint],
 	[Temanavn] [nvarchar](128),
