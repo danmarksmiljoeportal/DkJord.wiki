@@ -1,9 +1,12 @@
 # How DKJord transfers data to DAI:
-Currently, we're using Azure Datafactory to synchronize geometries based on their themes as NUANCERING(7), V1(2), V2(3) from DKJord(source) to DAI(destination).
-We have 2 pipelines with different configurations:
+DAI (Danmarks Arealinformation) presents status declaration geometries from DKJord which are tagged with nuancering, V1 or V2 soil pollution codes.
+
+Currently, we're using Azure Datafactory to synchronize geometries with these codes; NUANCERING(7), V1(2), V2(3) from DKJord(source) to DAI(destination).
+
+We have 2 pipelines with different configurations. The first one makes sure that everything is cleaned up once a week. The second one synchronises changes closer to real time.
 
 ## 1. Weekly pipeline: 
-Synchronizes all geometries once a week with 24 hours of timeout, 3 times of retry.
+Synchronizes all geometries once a week with 24 hours of timeout and 3 times of retry.
 
 ### Source(DKJord):
 Get all geometries from database tables such as [ProjectPhaseXGeometry], [StatusDeclarationXGeometry], [LocationXGeometryHistory] and transform them to the output having structure as below:
@@ -178,9 +181,8 @@ From [StatusDeclarationXGeometry]:
 
 DAI's database will have a number of tables corresponding to 3 provided themes (NUANCERING, V1, V2) having the same structure as the outputs' of the source from DKJord. After the data of the source is ready, they will be sunk into DAI's database.
 
-
-## 2. 15 minutes scheduled pipeline: 
-Synchronizes every 15 minutes with 10 hours of timeout, 3 times of retry.
+## 2. 15-minute scheduled pipeline: 
+Synchronizes every 15 minutes with 10 hours of timeout and 3 times of retry.
 
 ### Source(DKJord):
 
@@ -332,4 +334,4 @@ From [StatusDeclarationXGeometry]:
 
 ### Destination (DAI):
 
-Has the same as the weekly pipeline.
+Same as the weekly pipeline.
