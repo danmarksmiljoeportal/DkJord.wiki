@@ -24,7 +24,7 @@ Hardcoded information with description of what data the report shows and how it 
 
 ## Section: Der er søgt på følgende matrikel
 Shows the parcel's information found with the provided elav and matrnr values of URL: 
-- Ejerlavsnavn (Cadastral district name).
+- Ejerlavsnavn (Cadastral district name): To get the cadastral district name, we will call "https://dawa.aws.dk/ejerlav?kode={elav}" with elav being the cadastral district identifier.
 - Matrikelnumme (Land parcel identifier).
 - Region (Region name).
 - Kommune (Municipality name).
