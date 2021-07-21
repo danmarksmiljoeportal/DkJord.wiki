@@ -9,3 +9,37 @@ For now, though, the only method used to update code lists is manual. The proces
 Even if a code list is updated manually, it does not mean that the code list cannot or will not exist in the Stancode repository. Many of the code lists that are used are also officially maintained in Stancode, but DKJord does not use them automatically and there is thus no guarantee, that the Stancode exactly represent the lists that are used in DKJord.
 
 Below, we will give an overview of all the code lists that are used in DKJord as well as the web service methods in which they are used.
+
+|CodeType|Description|#Options|
+|-|-|
+|||
+CodeType	Description
+1	Status for forurenede arealer [00159]
+2	Arealets anvendelse [00115]
+3	Baggrund for status for forurende arealer [00116]
+4	Risikogruppe [00114] *
+5	Aktivitetstype [Intern-1]
+6	Forureningskomponent [00019]
+7	Forurenet medie [00158]
+8	Årti forureningen er fundet sted [00181] *
+9	Indsatsområde [00208]
+10	Lovgrundlag [00113]
+11	Projektfaser [00149]
+12	Pumpning [00150]
+13	Deponering-Rensning [00152]
+14	Rensemetode [00153]
+15	Immobilisering [00154]
+16	Foranstaltninger mod afdampning til indeklima [00155]
+17	Foranstaltninger mod lossepladsgas [00156]
+18	Monitering [00157]
+19	Betaler [00148]
+20	Nuancering [00339]
+21	Analysekrav for områdeklassificerede arealer [00340]
+22	Planlagt indsats [00341]
+23	Kommunetabel (før kommunalreform)  [00001]
+24	Kommunetabel (efter kommunalreform)  [00337]
+25	Branchekode [Intern-2]
+26	Aktivitetstype  [00342]
+27	Stofgruppe [Intern-3]
+28	Attest [Intern-4]
+29	Indberetningsklar, fejltekster [Intern-5]
