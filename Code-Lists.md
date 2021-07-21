@@ -10,7 +10,7 @@ Even if a code list is updated manually, it does not mean that the code list can
 
 Below, we will give an overview of all the code lists that are used in DKJord as well as the web service methods in which they are used.
 
-| CodeType | Description | No. of options | Option example | Used in methods | Standcode List | Sync Method |
+| CodeType | Description | No. of options | Option example | Used in methods | Stancode List | Sync Method |
 | ----------- | ---------------- | ---- | -------------------------- | --- | --- | --- |
 | 1 |Status for forurenede arealer [00159]| 19 | 07: V1 kortlagt<br>08: V2 kortlagt<br>12: Lokaliseret (uafklaret). Oprydning iværksat||| Manual |
 | 2 | Arealets anvendelse [00115] | 26 | 10: Sommerhuse<br>17: Fyld- og losseplads<br>04: Kontor- og erhverv ||| Manual |
