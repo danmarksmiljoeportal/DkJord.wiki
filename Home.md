@@ -6,7 +6,7 @@ The REST API has predictable resource-oriented URLs, accepts form-encoded reques
 
 You can learn more about using the REST service via Swagger or OpenAPI. You can find links to these below.
 
-## Endpoints
+### Endpoints
 | Environment | Url |Swagger | API Document|
 | ----------- | ---------------- |----|---|
 | UDV       |  https://dkjord-api.udv.miljoeportal.dk/ | https://dkjord-api.udv.miljoeportal.dk/swagger/ |https://dkjord-api.udv.miljoeportal.dk/openapi |
