@@ -1,0 +1,3 @@
+DKJord uses a number of code list when exchanging data via the REST service. When using code lists to describe data objects, it is important that these are in sync between DKJord and the external systems supplying data to DKJord. If code lists get out of sync, then validation will fail, when one system tries to explain data with a code value to the other system.
+
+There are two ways in which DKJord and the Regions are or are planning to ensure that code lists are in sync. The first method is manual, meaning that both parts will agree on changes to code lists and ensure updates for them in all systems at the same time. The second method is by integrating all systems to get their official code lists from the online repository called   
