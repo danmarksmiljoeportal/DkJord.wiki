@@ -10,36 +10,35 @@ Even if a code list is updated manually, it does not mean that the code list can
 
 Below, we will give an overview of all the code lists that are used in DKJord as well as the web service methods in which they are used.
 
-|CodeType|Description|#Options|
-|-|-|
-|||
-CodeType	Description
-1	Status for forurenede arealer [00159]
-2	Arealets anvendelse [00115]
-3	Baggrund for status for forurende arealer [00116]
-4	Risikogruppe [00114] *
-5	Aktivitetstype [Intern-1]
-6	Forureningskomponent [00019]
-7	Forurenet medie [00158]
-8	Årti forureningen er fundet sted [00181] *
-9	Indsatsområde [00208]
-10	Lovgrundlag [00113]
-11	Projektfaser [00149]
-12	Pumpning [00150]
-13	Deponering-Rensning [00152]
-14	Rensemetode [00153]
-15	Immobilisering [00154]
-16	Foranstaltninger mod afdampning til indeklima [00155]
-17	Foranstaltninger mod lossepladsgas [00156]
-18	Monitering [00157]
-19	Betaler [00148]
-20	Nuancering [00339]
-21	Analysekrav for områdeklassificerede arealer [00340]
-22	Planlagt indsats [00341]
-23	Kommunetabel (før kommunalreform)  [00001]
-24	Kommunetabel (efter kommunalreform)  [00337]
-25	Branchekode [Intern-2]
-26	Aktivitetstype  [00342]
-27	Stofgruppe [Intern-3]
-28	Attest [Intern-4]
-29	Indberetningsklar, fejltekster [Intern-5]
+| CodeType | Description | No. of options | Option example | Used in methods | Standcode List | Sync Method |
+| ----------- | ---------------- | ---- | -------------------------- | --- | --- | --- |
+| 1 |Status for forurenede arealer [00159]| 19 | 07: V1 kortlagt<br>08: V2 kortlagt<br>12: Lokaliseret (uafklaret). Oprydning iværksat||| Manual |
+| 2 | Arealets anvendelse [00115] | 26 | 10: Sommerhuse<br>17: Fyld- og losseplads<br>04: Kontor- og erhverv ||| Manual |
+| 3 | Baggrund for status for forurende arealer [00116] | 11 | 00: Ikke oplyst<br>01: Undersøgelse<br>02: Afværgeforanstaltninger ||| Manual |
+| 4 | Risikogruppe [00114] | 13 | 00: Ikke oplyst<br>03: Recipient påvirkning<br>04: Gaseksplosion ||| Manual |
+| 5 | Aktivitetstype [Intern-1] | 1298 | 00.01.50: Ubebygget<br>29.22.20: Fremstilling af kraner samt talje- og hejseværker<br>21.25.00: Fremstilling af andre papir- og papvarer i.a.n. ||| Manual |
+| 6 | Forureningskomponent [00019] | 2023 | 9917: PID<br>0006: Støv<br>9186: E.coli ||| Manual |
+| 7 | Forurenet medie [00158] | 8 | 00: Ikke oplyst<br>01: Jord<br>02: Grundvand ||| Manual |
+| 8 | Årti forureningen er fundet sted [00181] | 13 | 00: Ikke oplyst<br>01: 1950'erne<br>02: 1960'erne ||| Manual |
+| 9 | Indsatsområde [00208] | 14 | 01: Bolig<br>02: Børneinstitution<br>03: Offentlig legeplads ||| Manual |
+| 10 | Lovgrundlag [00113] | 23 | 01: Depotlovens paragraf 7<br>03: Frivillig oprydning efter affaldsdepotloven.<br>99: Andet ||| Manual |
+| 11 | Projektfaser [00149] | 31 | 08: Afv. etabl., jord<br>07: Afv. etabl., pumpning<br>28: Historisk redegørelse ||| Manual |
+| 12 | Pumpning [00150] | 5 | 00: Ikke oplyst<br>01: 0-5 år<br>02: 5-10 år ||| Manual |
+| 13 | Deponering-Rensning [00152] | 25 | 14: Bortkørt jord uden rensning<br>06: Jord renset, ikke opgravet<br>21: Slutdeponeret på ejendom (§19) ||| Manual |
+| 14 | Rensemetode [00153] | 15 | 00: Ikke oplyst<br>01: Ex site - biologisk<br>02: Ex site - termisk ||| Manual |
+| 15 | Immobilisering [00154] | 5 | 00: Ikke oplyst<br>01: Befæstning med asfalt eller lign.<br>02: Membran ||| Manual |
+| 16 | Foranstaltninger mod afdampning til indeklima [00155] | 8 | 00: Ikke oplyst<br>01: Aktiv ventilering<br>02: Passiv ventilering ||| Manual |
+| 17 | Foranstaltninger mod lossepladsgas [00156] | 9 | 00: Ikke oplyst<br>01: Bygningsmæssige foranstaltninger<br>02: Aktiv ventilering ||| Manual |
+| 18 | Monitering [00157] | 9 | 00: Ikke oplyst<br>01: Grundvandsforurening<br>02: Recipient ||| Manual |
+| 19 | Betaler [00148] | 9 | 00: Ikke oplyst<br>01: Amt<br>02: Stat ||| Manual |
+| 20 | Nuancering [00339] | 4 | 00: Ikke oplyst<br>01: F0 Nuanceret<br>02: F1 Nuanceret ||| Manual |
+| 21 | Analysekrav for områdeklassificerede arealer [00340] | 3 | 01: Krav om analyser<br>02: Kategori 1<br>03: Kategori 2 ||| Manual |
+| 22 | Planlagt indsats [00341] | 37 | 06: Tilsyn, kommune<br>19: Monitering, naturlig nedbrydning<br>02: Historisk redegørelse ||| Manual |
+| 23 | Kommunetabel (før kommunalreform)  [00001] | 335 | 679: Ulfborg-Vemb<br>663: Ikast<br>701: Ebeltoft ||| Manual |
+| 24 | Kommunetabel (efter kommunalreform)  [00337] | 132 | 0849: Jammerbugt<br>0787: Thisted<br>0846: Mariagerfjord ||| Manual |
+| 25 | Branchekode [Intern-2] | 123 | 95.00.00: Private husholdninger med ansat medhjælp<br>34.00.00: Fremstilling af biler mv.<br>52.00.00: Detailhandel undtagen med biler mv.; reparationsvirksomhed ||| Manual |
+| 26 | Aktivitetstype  [00342] | 102 | 085: Diffus forurening, trafik<br>058: Metal, anden anvendelse af<br>095: Uheld ||| Manual |
+| 27 | Stofgruppe [Intern-3] | 1 | 99: No idea ||| Manual |
+| 28 | Attest [Intern-4] | 99 | 231: Kommunens journalnr. for sagen<br>68: Begrundelse(r):<br>219: Poreluft ||| Manual |
+| 29 | Indberetningsklar, fejltekster [Intern-5] | 63 | 154: V1 Betaler<br>008: V2 Forureningskomponent på lokalitet<br>151: V1 Lovgrundlag ||| Manual |
+	
