@@ -28,7 +28,7 @@ Every event will have the following fields as customDimensions:
 + Epic: DevOps Epic.
 + Feature: DevOps Feature.
 + Function: DevOps Function.
-* IsSuccess: Indication of the given call-sequence were a success or not.
++ IsSuccess: Indication of the given call-sequence were a success or not.
 + FailureReason: Given a failure in the call-sequence, an error message is given.
 + System: Always set to 'DKJord'.
 
