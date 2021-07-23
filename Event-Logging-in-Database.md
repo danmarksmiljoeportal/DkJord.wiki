@@ -1,1 +1,0 @@
-The database contains tables that log events and historical records. 
