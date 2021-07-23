@@ -1,4 +1,3 @@
- **1. Overview** 
 All events logs are sent to the Danmarks Miljøportals brugervendte hændelseslogningskomponent following the architecture:
 
 
@@ -18,9 +17,9 @@ There are 10 types of logging events in the systems:
 |CreateOrUpdateParcel| User tries to create/update a parcel|
 |DeleteParcel| User tries to delete a parcel|
 
-# 2. Event's custom dimensions 
-## Base structure: 
-Every event will have those field in customDimensions:
+Custom Event Dimensions 
+
+Every event will have the following fields as customDimensions:
 + Timestamp: Time and date of event.
 + Name: Name of event (see list above).
 + DKJord_ServiceType: The type of service.
@@ -31,7 +30,7 @@ Every event will have those field in customDimensions:
 + FailureReason: Given a failure in the call-sequence, an error message is given.
 + System: Always set to 'DKJord'.
 
-Then each event will have their own fields which will be list below:
+Some events also have their own fields:
 
 | Event Name | Custom dimensions fields |
 |--|--|
