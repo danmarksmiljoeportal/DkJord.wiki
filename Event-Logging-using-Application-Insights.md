@@ -1,4 +1,4 @@
-All events logs are sent to the Danmarks Miljøportals brugervendte hændelseslogningskomponent following the architecture:
+All events logs are sent to the ["Danmarks Miljøportals Brugervendte Hændelseslogning BI Rapport"](https://app.powerbi.com/view?r=eyJrIjoiZDdkNDE4NjYtYjlkZC00ZTYzLTg3OWMtYTFiMWFhYmJhZTA5IiwidCI6IjJhY2RlMmQ0LThkN2UtNDRjYy1hOTlmLTk2ZTAxYjc0MGFjMyIsImMiOjh9&pageName=ReportSection&pageName=ReportSectiondfb337ef2d339eb1e5c4) following the architecture:
 
 ![Application Insights Architecture](https://github.com/danmarksmiljoeportal/DkJord/blob/master/ai.png)
 
