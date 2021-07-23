@@ -2,7 +2,7 @@ All events logs are sent to the Danmarks Miljøportals brugervendte hændelseslo
 
 ![Application Insights Architecture](https://github.com/danmarksmiljoeportal/DkJord/blob/master/ai.png)
 
-There are 10 types of logging events in the systems:
+There are 10 types of logging events in the system:
 
 | Name  | Meaning
 |--|--|
