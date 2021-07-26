@@ -21,31 +21,31 @@ _**No longer in use.** Stores information of tables that over time have been add
 |[IsPublic]|Whether the info of the table can be shown on public logs|
 
 ### TABLE: [dbo].[SYS_ErrorLog]
-_Stores ...._
+_Stores all errors thrown by the system as a consequence of user requests._
 | Column | Description |
 |--|--|
-|[ErrorLogID]||
-|[FK_TransactionLogID]||
-|[ErrorCode]||
-|[Severity]||
-|[Category]||
-|[ErrorText]||
-|[TimeStamp]||
+|[ErrorLogID]|Unique identifier of the error|
+|[FK_TransactionLogID]|Reference to the transaction in the transaction log that caused the error|
+|[ErrorCode]|A distinct number of the type of error encountered|
+|[Severity]|Values from 0 (low) to 3 (high)|
+|[Category]|0=System Error; 5=User Error|
+|[ErrorText]|The text shown to the user|
+|[TimeStamp]|The date and time that the error occurred|
 
 ### TABLE: [dbo].[SYS_ExportJobs]
-_Stores ...._
+_**No longer in use.** Stores information of export jobs run by users._
 | Column | Description |
 |--|--|
-|[JobID]||
-|[Username]||
-|[JobDescription]||
-|[JobStatus]||
-|[JobStatusTime]||
-|[JobStatusText]||
-|[JobCreateTime]||
-|[ExportFilePath]||
-|[ExportFileURL]||
-|[TimeStamp]||
+|[JobID]|Unique identifier of the export job|
+|[Username]|Username of the user requesting the export job|
+|[JobDescription]|The filters used to select data for the export job|
+|[JobStatus]|Information of ongoing, success, failure of export job|
+|[JobStatusTime]|Datetime of when the status was last extracted from the job|
+|[JobStatusText]|Error text if job failed|
+|[JobCreateTime]|The date and time that the export job was requested by the user|
+|[ExportFilePath]|The location that the export file was placed after completion|
+|[ExportFileURL]|The URL where user can retrieve the export file after completion|
+|[TimeStamp]|The date and time that the export job started running|
 
 ### TABLE: [dbo].[SYS_FieldHistory]
 _Stores ...._
