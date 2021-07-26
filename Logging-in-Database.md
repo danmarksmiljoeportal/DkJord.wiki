@@ -1,105 +1,130 @@
 The database contains tables that log events and historical records. We will go through each of these tables below and explain how they work and what type of data they store. There is no user interface that allows reporting or analyzing these tables, so if you need to extract information you must contact Danmarks Miljøportal, who can then execute queries on the relevant tables.
 
+
 TABLE: [dbo].[SYS_DKJordField]
-[DKJordFieldID]
-[FK_DKJordTableID]
-[FieldName]
-[IsPublic]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[DKJordFieldID]||
+|[FK_DKJordTableID]||
+|[FieldName]||
+|[IsPublic]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_DKJordTable]
-[DKJordTableID]
-[TableName]
-[TimeStamp]
-[IsPublic]
+| Column | Description |
+|--|--|
+|[DKJordTableID]||
+|[TableName]||
+|[TimeStamp]||
+|[IsPublic]||
 
 TABLE: [dbo].[SYS_ErrorLog]
-[ErrorLogID]
-[FK_TransactionLogID]
-[ErrorCode]
-[Severity]
-[Category]
-[ErrorText]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[ErrorLogID]||
+|[FK_TransactionLogID]||
+|[ErrorCode]||
+|[Severity]||
+|[Category]||
+|[ErrorText]||
+|[TimeStamp]||
 
-TABLE: [dbo].[SYS_ExportJobs] 
-[JobID]
-[Username]
-[JobDescription]
-[JobStatus]
-[JobStatusTime]
-[JobStatusText]
-[JobCreateTime]
-[ExportFilePath]
-[ExportFileURL]
-[TimeStamp]
+TABLE: [dbo].[SYS_ExportJobs]
+| Column | Description |
+|--|--|
+|[JobID]||
+|[Username]||
+|[JobDescription]||
+|[JobStatus]||
+|[JobStatusTime]||
+|[JobStatusText]||
+|[JobCreateTime]||
+|[ExportFilePath]||
+|[ExportFileURL]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_FieldHistory]
-[FieldHistoryID]
-[FK_TransactionLogID]
-[LocationReference]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[FieldHistoryID]||
+|[FK_TransactionLogID]||
+|[LocationReference]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_FieldHistoryItem]
-[FieldHistoryItemID]
-[FK_FieldHistoryID]
-[FK_DKJordFieldID]
-[Operation]
-[SequenceNo]
-[KeyValue]
-[ValueFrom]
-[ValueTo]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[FieldHistoryItemID]||
+|[FK_FieldHistoryID]||
+|[FK_DKJordFieldID]||
+|[Operation]||
+|[SequenceNo]||
+|[KeyValue]||
+|[ValueFrom]||
+|[ValueTo]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_HistoryLog]
-[HistoryLogID]
-[LocationReference]
-[Data]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[HistoryLogID]||
+|[LocationReference]||
+|[Data]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_PerformanceLog]
-[PerformanceLogID]
-[Data]
-[TotalTime]
-[DKJordTime]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[PerformanceLogID]||
+|[Data]||
+|[TotalTime]||
+|[DKJordTime]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_PollutionReport]
-[PollutionReportID]
-[FK_TransactionLogID]
-[PdfContent]
-[CreatedDate]
-[PdfUrl]
+| Column | Description |
+|--|--|
+|[PollutionReportID]||
+|[FK_TransactionLogID]||
+|[PdfContent]||
+|[CreatedDate]||
+|[PdfUrl]||
 
 TABLE: [dbo].[SYS_ResponseLog]
-[ResponseLogID]
-[LocationReference]
-[Operation]
-[Data]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[ResponseLogID]||
+|[LocationReference]||
+|[Operation]||
+|[Data]||
+|[TimeStamp]||
 
 TABLE: [dbo].[SYS_SecurityLog]
-[SecurityLogID]
-[UserName]
-[Type]
-[Category]
-[IPAddress]
-[Description]
-[TimeStamp]
+| Column | Description |
+|--|--|
+|[SecurityLogID]||
+|[UserName]||
+|[Type]||
+|[Category]||
+|[IPAddress]||
+|[Description]||
+|[TimeStamp]||
  
-TABLE: [dbo].[SYS_TransactionLog] 
-[TransactionLogID]
-[FK_WebServiceID]
-[FK_HistoryLogID]
-[FK_PerformanceLogID]
-[FK_FieldHistoryID]
-[UserName]
-[UniqueAccountKey]
-[Application]
-[Type]
-[Operation]
-[SearchCriteria]
-[IPAddress]
-[RegionCode]
-[LocationReference]
-[TimeStamp]
+TABLE: [dbo].[SYS_TransactionLog]
+| Column | Description |
+|--|--|
+|[TransactionLogID]||
+|[FK_WebServiceID]||
+|[FK_HistoryLogID]||
+|[FK_PerformanceLogID]||
+|[FK_FieldHistoryID]||
+|[UserName]||
+|[UniqueAccountKey]||
+|[Application]||
+|[Type]||
+|[Operation]||
+|[SearchCriteria]||
+|[IPAddress]||
+|[RegionCode]||
+|[LocationReference]||
+|[TimeStamp]||
