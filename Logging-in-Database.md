@@ -2,23 +2,23 @@ The database contains tables that log events and historical records. We will go 
 
 
 ### TABLE: [dbo].[SYS_DKJordField]
-_Stores ...._
+_**No longer in use.** Stores information of columns that over time have been added to the database._
 | Column | Description |
 |--|--|
-|[DKJordFieldID]||
-|[FK_DKJordTableID]||
-|[FieldName]||
-|[IsPublic]||
-|[TimeStamp]||
+|[DKJordFieldID]|Unique identifier of the column|
+|[FK_DKJordTableID]|Reference to the table on which the column was added|
+|[FieldName]|Name of the column|
+|[IsPublic]|Whether the info of the column can be shown on public logs|
+|[TimeStamp]|Date and time that the column was added to the database|
 
 ### TABLE: [dbo].[SYS_DKJordTable]
-_Stores ...._
+_**No longer in use.** Stores information of tables that over time have been added to the database._
 | Column | Description |
 |--|--|
-|[DKJordTableID]||
-|[TableName]||
-|[TimeStamp]||
-|[IsPublic]||
+|[DKJordTableID]|Unique identifier of the table|
+|[TableName]|If the info of the table can be shown on public logs|
+|[TimeStamp]|Date and time that the table was added to the database|
+|[IsPublic]|Whether the info of the table can be shown on public logs|
 
 ### TABLE: [dbo].[SYS_ErrorLog]
 _Stores ...._
