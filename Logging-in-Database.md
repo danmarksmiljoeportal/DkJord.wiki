@@ -1,7 +1,8 @@
 The database contains tables that log events and historical records. We will go through each of these tables below and explain how they work and what type of data they store. There is no user interface that allows reporting or analyzing these tables, so if you need to extract information you must contact Danmarks Miljøportal, who can then execute queries on the relevant tables.
 
 
-TABLE: [dbo].[SYS_DKJordField]
+### TABLE: [dbo].[SYS_DKJordField]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[DKJordFieldID]||
@@ -10,7 +11,8 @@ TABLE: [dbo].[SYS_DKJordField]
 |[IsPublic]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_DKJordTable]
+### TABLE: [dbo].[SYS_DKJordTable]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[DKJordTableID]||
@@ -18,7 +20,8 @@ TABLE: [dbo].[SYS_DKJordTable]
 |[TimeStamp]||
 |[IsPublic]||
 
-TABLE: [dbo].[SYS_ErrorLog]
+### TABLE: [dbo].[SYS_ErrorLog]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[ErrorLogID]||
@@ -29,7 +32,8 @@ TABLE: [dbo].[SYS_ErrorLog]
 |[ErrorText]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_ExportJobs]
+### TABLE: [dbo].[SYS_ExportJobs]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[JobID]||
@@ -43,7 +47,8 @@ TABLE: [dbo].[SYS_ExportJobs]
 |[ExportFileURL]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_FieldHistory]
+### TABLE: [dbo].[SYS_FieldHistory]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[FieldHistoryID]||
@@ -51,7 +56,8 @@ TABLE: [dbo].[SYS_FieldHistory]
 |[LocationReference]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_FieldHistoryItem]
+### TABLE: [dbo].[SYS_FieldHistoryItem]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[FieldHistoryItemID]||
@@ -64,7 +70,8 @@ TABLE: [dbo].[SYS_FieldHistoryItem]
 |[ValueTo]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_HistoryLog]
+### TABLE: [dbo].[SYS_HistoryLog]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[HistoryLogID]||
@@ -72,7 +79,8 @@ TABLE: [dbo].[SYS_HistoryLog]
 |[Data]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_PerformanceLog]
+### TABLE: [dbo].[SYS_PerformanceLog]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[PerformanceLogID]||
@@ -81,7 +89,8 @@ TABLE: [dbo].[SYS_PerformanceLog]
 |[DKJordTime]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_PollutionReport]
+### TABLE: [dbo].[SYS_PollutionReport]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[PollutionReportID]||
@@ -90,7 +99,8 @@ TABLE: [dbo].[SYS_PollutionReport]
 |[CreatedDate]||
 |[PdfUrl]||
 
-TABLE: [dbo].[SYS_ResponseLog]
+### TABLE: [dbo].[SYS_ResponseLog]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[ResponseLogID]||
@@ -99,7 +109,8 @@ TABLE: [dbo].[SYS_ResponseLog]
 |[Data]||
 |[TimeStamp]||
 
-TABLE: [dbo].[SYS_SecurityLog]
+### TABLE: [dbo].[SYS_SecurityLog]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[SecurityLogID]||
@@ -110,7 +121,8 @@ TABLE: [dbo].[SYS_SecurityLog]
 |[Description]||
 |[TimeStamp]||
  
-TABLE: [dbo].[SYS_TransactionLog]
+### TABLE: [dbo].[SYS_TransactionLog]
+_Stores ...._
 | Column | Description |
 |--|--|
 |[TransactionLogID]||
