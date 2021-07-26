@@ -48,36 +48,36 @@ _**No longer in use.** Stores information of export jobs run by users._
 |[TimeStamp]|The date and time that the export job started running|
 
 ### TABLE: [dbo].[SYS_FieldHistory]
-_Stores ...._
+_Stores history of the Location requests that have been run against the web service_
 | Column | Description |
 |--|--|
-|[FieldHistoryID]||
-|[FK_TransactionLogID]||
-|[LocationReference]||
-|[TimeStamp]||
+|[FieldHistoryID]|Distinct identifier of the record|
+|[FK_TransactionLogID]|A reference to the related transaction log item|
+|[LocationReference]|A reference the the location object that was updated|
+|[TimeStamp]|Date and time of when the request took place|
 
 ### TABLE: [dbo].[SYS_FieldHistoryItem]
-_Stores ...._
+_Stores changes that occurred for individual table columns of affected records for the referenced requests/transactions_
 | Column | Description |
 |--|--|
-|[FieldHistoryItemID]||
-|[FK_FieldHistoryID]||
-|[FK_DKJordFieldID]||
-|[Operation]||
-|[SequenceNo]||
-|[KeyValue]||
-|[ValueFrom]||
-|[ValueTo]||
-|[TimeStamp]||
+|[FieldHistoryItemID]|Unique identifier of the record|
+|[FK_FieldHistoryID]|A reference to the request in which this change occurred|
+|[FK_DKJordFieldID]|A reference to the database column where a change was made|
+|[Operation]|A reference to whether the operation was Create, Read, Update or Delete|
+|[SequenceNo]|The sequence of this operation within the transaction|
+|[KeyValue]|A reference to the actual database key value|
+|[ValueFrom]|The value of the record before request was executed|
+|[ValueTo]|The value of the record after request was executed|
+|[TimeStamp]|The date and time that the request was executed on the database|
 
 ### TABLE: [dbo].[SYS_HistoryLog]
-_Stores ...._
+_Stores history of request for soil contamination reports or locations_
 | Column | Description |
 |--|--|
-|[HistoryLogID]||
-|[LocationReference]||
-|[Data]||
-|[TimeStamp]||
+|[HistoryLogID]|Unique identifier of the record|
+|[LocationReference]|When a location is requested, it stores the location's identifier|
+|[Data]|Properties of the request|
+|[TimeStamp]|The date and time that the request was made|
 
 ### TABLE: [dbo].[SYS_PerformanceLog]
 _Stores ...._
