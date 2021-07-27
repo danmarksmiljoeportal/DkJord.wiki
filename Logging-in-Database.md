@@ -2,7 +2,7 @@ The database contains tables that log events and historical records. We will go 
 
 
 ### TABLE: [dbo].[SYS_DKJordField]
-_**No longer in use.** Stores information of columns that over time have been added to the database._
+_Stores information of columns that over time have been added to the database._
 | Column | Description |
 |--|--|
 |[DKJordFieldID]|Unique identifier of the record|
@@ -12,7 +12,7 @@ _**No longer in use.** Stores information of columns that over time have been ad
 |[TimeStamp]|Date and time that the column was added to the database|
 
 ### TABLE: [dbo].[SYS_DKJordTable]
-_**No longer in use.** Stores information of tables that over time have been added to the database._
+_Stores information of tables that over time have been added to the database._
 | Column | Description |
 |--|--|
 |[DKJordTableID]|Unique identifier of the record|
