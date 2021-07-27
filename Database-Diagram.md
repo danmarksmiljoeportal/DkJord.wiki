@@ -206,7 +206,7 @@ Description: Viser hvilke planlagte indsatser (standat 341) der på en lokalitet
 |[PlannedActionEndDateTime]|datetime|Yes|||Date on which the planned actions is expected to complete|
 |[CreatedDate]|datetime|No|||Date that this record was created|
 |[CreatedUser]|varchar(300)|No|||Username of the user who created this record|
-|[CreatedUAK]|varchar(300)|No||Unique account key (typically email) of the user who created this record|
+|[CreatedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who created this record|
 |[ModifiedDate]|datetime|No|||Date that this record was last modified|
 |[ModifiedUser]|varchar(300)|No|||Username of the user who last modified this record|
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
