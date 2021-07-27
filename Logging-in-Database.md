@@ -100,43 +100,52 @@ _Stores information of the exported soil contamination reports_
 |[PdfUrl]| Direct download link for the generated PDF |
 
 ### TABLE: [dbo].[SYS_ResponseLog]
-_Stores ...._
+_Stores response from request made to the web service_
 | Column | Description |
 |--|--|
 |[ResponseLogID]|Unique identifier of the record|
-|[LocationReference]||
-|[Operation]||
-|[Data]||
-|[TimeStamp]||
+|[LocationReference]| The location to which the request response belongs|
+|[Operation]| The type of request that caused the response |
+|[Data]|The response of the request as xml |
+|[TimeStamp]|The date and time of the response |
 
 ### TABLE: [dbo].[SYS_SecurityLog]
-_Stores ...._
+_Stores security issues that were issued for users trying to log in_
 | Column | Description |
 |--|--|
 |[SecurityLogID]|Unique identifier of the record|
-|[UserName]||
-|[Type]||
-|[Category]||
-|[IPAddress]||
-|[Description]||
-|[TimeStamp]||
+|[UserName]|Username of the user trying to log in|
+|[Type]|Not in use|
+|[Category]|Not in use|
+|[IPAddress]|The IP address of the user trying to log in|
+|[Description]|The security issue that was reported|
+|[TimeStamp]|The date and time of the security issue|
  
 ### TABLE: [dbo].[SYS_TransactionLog]
-_Stores ...._
+_Stores information of transactions made against the database from applications_
 | Column | Description |
 |--|--|
 |[TransactionLogID]|Unique identifier of the record|
-|[FK_WebServiceID]||
-|[FK_HistoryLogID]||
-|[FK_PerformanceLogID]||
-|[FK_FieldHistoryID]||
-|[UserName]||
-|[UniqueAccountKey]||
-|[Application]||
-|[Type]||
-|[Operation]||
-|[SearchCriteria]||
-|[IPAddress]||
-|[RegionCode]||
-|[LocationReference]||
-|[TimeStamp]||
+|[FK_WebServiceID]|A reference to the method that caused the transaction|
+|[FK_HistoryLogID]|A reference to a backup record of the transaction record|
+|[FK_PerformanceLogID]| For some requests performance is also tracked and this is a reference for such information |
+|[FK_FieldHistoryID]|A reference to the record changes related to the transaction|
+|[UserName]|Reference to the username of the user making the request|
+|[UniqueAccountKey]|Reference to the unique account key (UAK) of the user who sent the request|
+|[Application]|The application via which the transaction was made. Options include DKJordWS, Security, DKJordParcel, and DKJordScreening|
+|[Type]|Not in use|
+|[Operation]|A reference to the type of operation|
+|[SearchCriteria]|Not in use|
+|[IPAddress]|Reference to the IP address from where the request was made|
+|[RegionCode]|Reference to the region that sent the request|
+|[LocationReference]|The location to which the request response belongs|
+|[TimeStamp]|The date and time that the request was sent|
+
+### TABLE: [dbo].[SYS_Webservices]
+_Stores list of methods used in the web service_
+| Column | Description |
+|--|--|
+|[WebserviceID]|Unique identifier of the record|
+|[Name]|The method name|
+|[Description]|Description of what the method does|
+|[TimeStamp]|The date and time the method was added|
