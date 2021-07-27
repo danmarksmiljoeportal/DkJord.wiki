@@ -5,7 +5,7 @@ The database contains tables that log events and historical records. We will go 
 _**No longer in use.** Stores information of columns that over time have been added to the database._
 | Column | Description |
 |--|--|
-|[DKJordFieldID]|Unique identifier of the column|
+|[DKJordFieldID]|Unique identifier of the record|
 |[FK_DKJordTableID]|Reference to the table on which the column was added|
 |[FieldName]|Name of the column|
 |[IsPublic]|Whether the info of the column can be shown on public logs|
@@ -15,7 +15,7 @@ _**No longer in use.** Stores information of columns that over time have been ad
 _**No longer in use.** Stores information of tables that over time have been added to the database._
 | Column | Description |
 |--|--|
-|[DKJordTableID]|Unique identifier of the table|
+|[DKJordTableID]|Unique identifier of the record|
 |[TableName]|If the info of the table can be shown on public logs|
 |[TimeStamp]|Date and time that the table was added to the database|
 |[IsPublic]|Whether the info of the table can be shown on public logs|
@@ -24,7 +24,7 @@ _**No longer in use.** Stores information of tables that over time have been add
 _Stores all errors thrown by the system as a consequence of user requests._
 | Column | Description |
 |--|--|
-|[ErrorLogID]|Unique identifier of the error|
+|[ErrorLogID]|Unique identifier of the record|
 |[FK_TransactionLogID]|Reference to the transaction in the transaction log that caused the error|
 |[ErrorCode]|A distinct number of the type of error encountered|
 |[Severity]|Values from 0 (low) to 3 (high)|
@@ -36,7 +36,7 @@ _Stores all errors thrown by the system as a consequence of user requests._
 _**No longer in use.** Stores information of export jobs run by users._
 | Column | Description |
 |--|--|
-|[JobID]|Unique identifier of the export job|
+|[JobID]|Unique identifier of the record|
 |[Username]|Username of the user requesting the export job|
 |[JobDescription]|The filters used to select data for the export job|
 |[JobStatus]|Information of ongoing, success, failure of export job|
@@ -51,7 +51,7 @@ _**No longer in use.** Stores information of export jobs run by users._
 _Stores history of the Location requests that have been run against the web service_
 | Column | Description |
 |--|--|
-|[FieldHistoryID]|Distinct identifier of the record|
+|[FieldHistoryID]|Unique identifier of the record|
 |[FK_TransactionLogID]|A reference to the related transaction log item|
 |[LocationReference]|A reference the the location object that was updated|
 |[TimeStamp]|Date and time of when the request took place|
@@ -80,30 +80,30 @@ _Stores history of request for soil contamination reports or locations_
 |[TimeStamp]|The date and time that the request was made|
 
 ### TABLE: [dbo].[SYS_PerformanceLog]
-_Stores ...._
+_Stores statistics for the performance of extracting data for different requests including that of soil contamination report._
 | Column | Description |
 |--|--|
-|[PerformanceLogID]||
-|[Data]||
-|[TotalTime]||
-|[DKJordTime]||
-|[TimeStamp]||
+|[PerformanceLogID]|Unique identifier of the record|
+|[Data]|Details information of how long each step in a request took|
+|[TotalTime]|The total time from the user made the request until he received the results|
+|[DKJordTime]|The time that server side processing took within DKJord|
+|[TimeStamp]|The date and time that the request was made|
 
 ### TABLE: [dbo].[SYS_PollutionReport]
-_Stores ...._
+_Stores information of the exported soil contamination reports_
 | Column | Description |
 |--|--|
-|[PollutionReportID]||
-|[FK_TransactionLogID]||
-|[PdfContent]||
-|[CreatedDate]||
-|[PdfUrl]||
+|[PollutionReportID]|Unique identifier of the record|
+|[FK_TransactionLogID]|A reference to the related transaction log item|
+|[PdfContent]| The actual PDF of the soil contamination report|
+|[CreatedDate]| The date and time that the report was generated |
+|[PdfUrl]| Direct download link for the generated PDF |
 
 ### TABLE: [dbo].[SYS_ResponseLog]
 _Stores ...._
 | Column | Description |
 |--|--|
-|[ResponseLogID]||
+|[ResponseLogID]|Unique identifier of the record|
 |[LocationReference]||
 |[Operation]||
 |[Data]||
@@ -113,7 +113,7 @@ _Stores ...._
 _Stores ...._
 | Column | Description |
 |--|--|
-|[SecurityLogID]||
+|[SecurityLogID]|Unique identifier of the record|
 |[UserName]||
 |[Type]||
 |[Category]||
@@ -125,7 +125,7 @@ _Stores ...._
 _Stores ...._
 | Column | Description |
 |--|--|
-|[TransactionLogID]||
+|[TransactionLogID]|Unique identifier of the record|
 |[FK_WebServiceID]||
 |[FK_HistoryLogID]||
 |[FK_PerformanceLogID]||
