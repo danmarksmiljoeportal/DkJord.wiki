@@ -320,9 +320,7 @@ Purpose: Contains list of all Danish Regions.
 |[CVR]|varchar(10)|No|||The unique CVR (Danish company registration number) of the Region office|
 
 ### Table: [dbo].[Section8Authorization]
-Purpose: §8 tilladelser <br>
-Primary Key(s): Section8Authorization,Location<br>
-Description: Viser §8 tilladelser samt deres arealet anvendelse (standat 115) og baggrund for status for forurenet arealer (standat 116)<br>
+Purpose: Stores "§8 tilladelser" (approvals for building or digging on polluted land), the use of the land, and the background for its status as polluted. It uses CodeTypes/CodeValues arrays to describe data that originates from Standat 115 and 116 lists.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[Section8AuthorizationID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -341,9 +339,7 @@ Description: Viser §8 tilladelser samt deres arealet anvendelse (standat 115) o
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[StatusDeclaration]
-Purpose: Statusangivelser<br>
-Primary Key(s): Statusdeclarition, location<br>
-Description: Viser statusangivelser samt nuancering ved V2<br>
+Purpose: Shows information of the pollution status that has been declared on a Location.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[StatusDeclarationID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -360,9 +356,7 @@ Description: Viser statusangivelser samt nuancering ved V2<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[StatusDeclarationCode]
-Purpose: Viser statusangivelser ud fra standat koder<br>
-Primary Key(s): Codetype, CodeValue<br>
-Description: Viser statusangivelser udfra status for forurenet område (standat 159), Baggrund for status for forurenet arealer (standat 116), Betaler (standat 148)<br>
+Purpose: Shows the detailed pollution codes set on a StatusDeclaration object. It uses CodeTypes/CodeValues arrays to describe data that originates from Standat 159 and 148 lists.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[StatusDeclarationID_SYS]|uniqueidentifier|No|x|x|Unique identifier of this record|
@@ -376,9 +370,7 @@ Description: Viser statusangivelser udfra status for forurenet område (standat 
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[StatusDeclarationXGeometry]
-Purpose: Statusangivelser objecter på DAI<br>
-Primary Key(s): Geometri, Daitheme,Statusdeclarition,daifeatureid<br>
-Description: Gemmer obejctID (Ikke polygoner) fra dais thema dkjord_v1, dkjord_v2, dkjord_efk, dkjord_ufk<br>
+Purpose: The actual area (geometry/shape) of a StatusDeclaration object.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[GeometryID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -395,10 +387,7 @@ Description: Gemmer obejctID (Ikke polygoner) fra dais thema dkjord_v1, dkjord_v
 |[Shape]|geometry|Yes|||The geometry (geospatial area) - typically a polygon|
 
 ### Table: [dbo].[Treatment]
-Purpose: Viser behandlinger i projektfaser<br>
-Primary Key(s): treatment, projektfase<br>
-Description: Viser Deponering-Rensning (standat 152), Rensemetode (standat 153) og Monitering (standat 157) i en given projekfase<br>
-| Column  | Type | Nullable | IsPK | IsFK | Description |
+Purpose: Shows detailed omformation about the type of treatment carried out on a Phase of a Project. It uses CodeTypes/CodeValues arrays to describe data that originates from Standat 150, 152, 153, 154, 155, 156 and 157 lists.
 |--|--|--|--|--|--|
 |[TreatmentID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
 |[ProjectPhaseID_SYS]|uniqueidentifier|No||x|A reference to the Project Phase that this Treatment record belongs to|
@@ -416,9 +405,7 @@ Description: Viser Deponering-Rensning (standat 152), Rensemetode (standat 153) 
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[UseCode]
-Purpose: Arealets anvendelse [00115]<br>
-Primary Key(s): Location, codevalue<br>
-Description: Viser Arealets anvendelse (standat 115) for lokaliteter<br>
+Purpose: Shows information of what a Location is being used for. It uses CodeType/CodeValues array to describe data that originates from Standat 115 lists.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[LocationID_SYS]|uniqueidentifier|No|x|x|Reference to the location that this record belongs to|
