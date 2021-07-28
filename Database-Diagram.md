@@ -388,6 +388,7 @@ Purpose: The actual area (geometry/shape) of a StatusDeclaration object.
 
 ### Table: [dbo].[Treatment]
 Purpose: Shows detailed omformation about the type of treatment carried out on a Phase of a Project. It uses CodeTypes/CodeValues arrays to describe data that originates from Standat 150, 152, 153, 154, 155, 156 and 157 lists.
+| Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[TreatmentID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
 |[ProjectPhaseID_SYS]|uniqueidentifier|No||x|A reference to the Project Phase that this Treatment record belongs to|
