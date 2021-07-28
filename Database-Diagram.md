@@ -2,9 +2,7 @@ This page explains all data tables and columns in the DKJord database.
 ![Database Diagram](https://github.com/danmarksmiljoeportal/DkJord/blob/master/dbdiagram.png)
 
 ### Table: [dbo].[BranchGroupCode]
-Purpose: Branchekode på lokaliteter<br>
-Primary Key(s): PolluctionCause, Location<br>
-Description: Kodeværdi 25 - branchekode intern2<br>
+Purpose: Specifies the type of industry that is occurring on the location.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[PollutionCauseID_SYS]|uniqueidentifier|No|x|x|Reference to the PollutionCause that the BranchGroupCode is set for|
@@ -19,9 +17,7 @@ Description: Kodeværdi 25 - branchekode intern2<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[CodeTypes]
-Purpose: Kodetyper<br>
-Primary Key(s): CodeType<br>
-Description: Kodetyper til hhv. Standat og interne kodetyper<br>
+Purpose: List of different code (metadata) arrays used to define data in various other tables in the database. Many of these code arrays can also be found as Stancode/Standat lists.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[CodeType]|int|No|x||The unique identifier that is used by various objects to add a metadata value list to their records|
@@ -29,9 +25,7 @@ Description: Kodetyper til hhv. Standat og interne kodetyper<br>
 |[ValidationPattern]|varchar(255)|Yes|||Regex expression that can be used for a quick validation of input parameter|
 
 ### Table: [dbo].[CodeValues]
-Purpose: Kodeværdier<br>
-Primary Key(s): Codetype, CodeValue<br>
-Description: Kodeværdier for kodetyper i CodeTypes tabel<br>
+Purpose: List of code (options) for each of the code arrays in the CodeTypes table.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[CodeID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -47,9 +41,7 @@ Description: Kodeværdier for kodetyper i CodeTypes tabel<br>
 |[ChangedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[CurrentTargetArea]
-Purpose: Indsatsområder (standat 208)<br>
-Primary Key(s): Location<br>
-Description: Sammenhæng mellem lokalitet og indsatsområder (Standat 208)<br>
+Purpose: The types of areas that are being focused on for the location. It uses a CodeTypes/CodeValues array to describe data that originates from Standat 208 list.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[LocationID_SYS]|uniqueidentifier|No|x|x|Reference to the location that this record belongs to|
@@ -63,9 +55,7 @@ Description: Sammenhæng mellem lokalitet og indsatsområder (Standat 208)<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[Location]
-Purpose: Lokaliteter<br>
-Primary Key(s): Location<br>
-Description: Forureningsstatus og stamdata på lokaliteten<br>
+Purpose: Holds the main entity of DKJord, which is Locations. Locations are basically geometric areas on which soil contamination analysis is undertaken, qualified, and evaluated.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[LocationID_SYS]|uniqueidentifier|No|x||Unique key of the location|
@@ -90,9 +80,7 @@ Description: Forureningsstatus og stamdata på lokaliteten<br>
 |[NotReadyForReportingMessages]|varchar(max)|Yes|||Not in use|
 
 ### Table: [dbo].[LocationTheme]
-Purpose: Lokalitetstema<br>
-Primary Key(s): ThemeCode<br>
-Description: Forureningsstatus stamdatatabel<br>
+Purpose: Groups geometries into "themes", which are basically different soil contamination qualifications. Table is used by the two tables StatusDeclarationXGeometry and ProjectPhaseXGeometry.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[ID]|int|No|x||Unique identifier of this record|
@@ -101,9 +89,7 @@ Description: Forureningsstatus stamdatatabel<br>
 |[Description]|nvarchar(128)|No|||A description of the context theme|
 
 ### Table: [dbo].[LocationXGeometryHistory]
-Purpose: Lokalitets polygoner<br>
-Primary Key(s): Location<br>
-Description: Lokalitetens nuværende og historiske geometri<br>
+Purpose: Array of current and historical areas (shapes/polygons) that Locations consist of.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[GeometryHistoryID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -125,18 +111,14 @@ Description: Lokalitetens nuværende og historiske geometri<br>
 |[Shape]|geometry|Yes|||The geometry (geospatial area) - typically a polygon|
 
 ### Table: [dbo].[LocationXPollutantComponent]
-Purpose: Lokationers aktive stoffer<br>
-Primary Key(s): Location, Pollutant<br>
-Description: Laver relationen imellem lokalitet og indmeldte stoffer på denne<br>
+Purpose: Holds information of the pollutant components that are found on a location.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[LocationID_SYS]|uniqueidentifier|No|x|x|PK/FK in the many to many relationship between Location and Pollutant Component|
 |[PollutantComponentID_SYS]|uniqueidentifier|No|x|x|PK/FK in the many to many relationship between Location and Pollutant Component|
 
 ### Table: [dbo].[Parcel]
-Purpose: Matrikler<br>
-Primary Key(s): CadastralDistrictIdentifier,LandParcelIdentifier<br>
-Description: Viser forureningstatus på matrikler ud fra ejerlav og matrikkel nummer<br>
+Purpose: Contains information of soil contamination on Parcels. Parcels are identified by Cadastral District Identifier and Land Parcel Identifier.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[ParcelID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -158,9 +140,7 @@ Description: Viser forureningstatus på matrikler ud fra ejerlav og matrikkel nu
 |[MunicipalityCode]|int|Yes|||A reference the the Danish Municipality to which the context record belongs. Validated against the [SYS_MunicipalityRegion] table.|
 
 ### Table: [dbo].[ParcelHistory]
-Purpose: Matrikelhistorik<br>
-Primary Key(s): Parcel<br>
-Description: Indeholder matriklens historik; ny tabel så derfor begrænset indhold<br>
+Purpose: Contains historical data originally added to the Parcel table. Once information of a Parcel changes, its earlier state is saved as a new record to the ParcelHistory table.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[Id]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -184,19 +164,15 @@ Description: Indeholder matriklens historik; ny tabel så derfor begrænset indh
 |[MunicipalityCode]|int|Yes|||A reference the the Danish Municipality to which the context record belongs. Validated against the [SYS_MunicipalityRegion] table.|
 
 ### Table: [dbo].[ParcelXStatusDeclaration]
-Purpose: Matriklers statusdeklarationer<br>
-Primary Key(s): Parcel, StatusDeclaration<br>
-Description: Viser relationen til de forureningsflader der har bestemt matriklens forureningsstatus<br>
+Purpose: Shows the relation between contaminated areas of locations and parcels and thus the reason why the Parcel has been qualified with a specific polution code. Notice that StatusDeclarationID_SYS is not in the database an actual Foreign Key, as it is allowed to hold "non-existing" references to the StatusDeclaration table. The reason for this is to accomodate situations where Parcels are committed to DKJord before their related Locations. The "inconsistency"of this reference is only ever assumed to last a few seconds at most.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[ParcelXStatusDeclarationID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
 |[ParcelID_SYS]|uniqueidentifier|No||x|Reference to the Parcel that we are connecting with a Status Declaration geometry|
-|[StatusDeclarationID_SYS]|uniqueidentifier|No||x|Reference for the Status|
+|[StatusDeclarationID_SYS]|uniqueidentifier|No|||Reference to the location shape that was used to evaluate the pollution status of the Parcel|
 
 ### Table: [dbo].[PlannedAction]
-Purpose: Planlagt indsats (Standat 341)<br>
-Primary Key(s): Location, plannedaction<br>
-Description: Viser hvilke planlagte indsatser (standat 341) der på en lokalitet<br>
+Purpose: Shows what planned actions exist for a location. Planned actions can be anything from monitoring to cleanup. It uses a CodeTypes/CodeValues array to describe data that originates from Standat 341 list.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[PlannedActionID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -212,9 +188,7 @@ Description: Viser hvilke planlagte indsatser (standat 341) der på en lokalitet
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[PollutantComponent]
-Purpose: Forureningskomponent (standat 19)<br>
-Primary Key(s): Pollutant, contaminatedmedia<br>
-Description: Viser registrerede forurerningskomponenter (Standat 19) og deres medier (Standat 158)<br>
+Purpose: Contains types and amounts of pollution as well as the mediums affected. It uses CodeTypes/CodeValues arrays to describe data that originates from Standat 19 and 158 lists. Records can be related directly to Locations or to Project Phases.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[PollutantComponentID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -232,9 +206,7 @@ Description: Viser registrerede forurerningskomponenter (Standat 19) og deres me
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[PollutionActivityCode]
-Purpose: Aktivitetstyper (standat 342)<br>
-Primary Key(s): PollutionCause, location<br>
-Description: Viser registrerede aktiviteter på en lokalitet ud fra branche<br>
+Purpose: Information on the types of activities that occurred on a location. It uses a CodeTypes/CodeValues array to describe data that originates from Standat 342 list.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[PollutionCauseID_SYS]|uniqueidentifier|No|x||The pollution cause on which this pollution activity is registered|
@@ -249,9 +221,7 @@ Description: Viser registrerede aktiviteter på en lokalitet ud fra branche<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[PollutionCause]
-Purpose: Brancher (Aktivitetstyper intern 1)<br>
-Primary Key(s): PollutionCause, location<br>
-Description: Viser registrerede brancher på en lokaltitet<br>
+Purpose: Lists the types of industry/business that occurred on a location and which has caused pollution. It also delimits the time period of the pollution.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[PollutionCauseID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -268,9 +238,7 @@ Description: Viser registrerede brancher på en lokaltitet<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[Project]
-Purpose: Projekter<br>
-Primary Key(s): Project,Location<br>
-Description: Viser projekter på en lokalitet<br>
+Purpose: The projects (typically clean up or research) carried out on the location.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[ProjectID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -287,12 +255,12 @@ Description: Viser projekter på en lokalitet<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[ProjectCode]
-Purpose: Projektkoder<br>
-Primary Key(s): Project<br>
-Description: Viser Indsatsområder (standat 208), Lovgrundlag (Standat 113) og Betaler (Standat 148) for et projekt<br>
+Purpose: Adds metadata to Projects and Projects Phases that elaborate on details of the Project, like the type of area where the Project is carried out, the legal basis for the Project, and who will pay for the Project. It uses CodeTypes/CodeValues arrays to describe data that originates from Standat 208, 113 and 148 lists.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
-|[ProjectID_SYS]|uniqueidentifier|No||x|Reference to the project that this record belongs to|
+|[ProjectCodeID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
+|[ProjectID_SYS]|uniqueidentifier|No||x|Reference to the Project that this record belongs to|
+|[ProjectPhaseID_SYS]|uniqueidentifier|Yes||x|The Project Phase to which the Project Code was assigned|
 |[CodeType]|int|No||x|Set by code to either "9", "10" or "19", which refers to "Indsatsområde [00208]", "Lovgrundlag [00113]" and "Betaler [00148]"|
 |[CodeValue]|char(10)|No||x|Options to set for the stated CodeType; for "9" it could e.g. be "03 - Offentlig legeplads", "05 - Indvindingsopland til almen vandforsyning", "11 - Overfladevand", for "10" it could e.g. be "01 - Depotlovens paragraf 7","04 - Miljøbeskyttelsesloven (MBL)","14 - Olietankbekendtgørelsen"; for "19" it could e.g. be "01 - Amt","02 - Stat","04 - Grundejer"|
 |[CreatedDate]|datetime|No|||Date that this record was created|
@@ -301,13 +269,9 @@ Description: Viser Indsatsområder (standat 208), Lovgrundlag (Standat 113) og B
 |[ModifiedDate]|datetime|No|||Date that this record was last modified|
 |[ModifiedUser]|varchar(300)|No|||Username of the user who last modified this record|
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
-|[ProjectPhaseID_SYS]|uniqueidentifier|Yes||x|The Project Phase to which the context Project Code was assigned|
-|[ProjectCodeID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
 
 ### Table: [dbo].[ProjectPhase]
-Purpose: Projektfaser (standat 149)<br>
-Primary Key(s): Projectphase, Project<br>
-Description: Viser projektfaser på et projekt<br>
+Purpose: Splits Projects up into Phases with Type of Phase and start and end dates.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[ProjectPhaseID_SYS]|uniqueidentifier|No|x||Unique identifier of this record|
@@ -324,9 +288,7 @@ Description: Viser projektfaser på et projekt<br>
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
 
 ### Table: [dbo].[ProjectPhaseXGeometry]
-Purpose: Projektfaser objekter på DAI<br>
-Primary Key(s): Geometri, Daitheme, projectfase,daifeatureid<br>
-Description: Gemmer objectID (Ikke polygoner) fra dais thema dkjord_projektfaser i dkjord<br>
+Purpose: Describes the area (geometry/shape) that an individual Project Phase has focused on.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[GeometryID_SYS]|uniqueidentifier|No|x||The unique identifier of this record|
@@ -343,18 +305,14 @@ Description: Gemmer objectID (Ikke polygoner) fra dais thema dkjord_projektfaser
 |[Shape]|geometry|Yes|||The geometry (geospatial area) - typically a polygon|
 
 ### Table: [dbo].[ProjectPhaseXPollutantComponent]
-Purpose: Sammenhæng mellem projektfase og forurerningskomponent<br>
-Primary Key(s): Projectphase, Pollutantcomponent<br>
-Description: Sammenhæng mellem projektfaser og forureningskomponenter<br>
+Purpose: Links a Project Phase with the types and amounts of pollution observed as well as the mediums affected.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[ProjectPhaseID_SYS]|uniqueidentifier|No|x|x|PK/FK in the many to many relationship between Project Phase and Pollutant Component|
 |[PollutantComponentID_SYS]|uniqueidentifier|No|x|x|PK/FK in the many to many relationship between Project Phase and Pollutant Component|
 
 ### Table: [dbo].[Regions]
-Purpose: Regioner<br>
-Primary Key(s): Region<br>
-Description: Liste over danske Regioner<br>
+Purpose: Contains list of all Danish Regions.
 | Column  | Type | Nullable | IsPK | IsFK | Description |
 |--|--|--|--|--|--|
 |[RegionCode]|int|No|x||A unique number given to each Danish region|
