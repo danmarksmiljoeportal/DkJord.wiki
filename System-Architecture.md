@@ -38,14 +38,36 @@ mainly Azure resources and external integrations
 #### 7. Databases
 - Jord database
 
-### Unit Tests
+## Unit Tests
 Write the tests for `Application Layer`, `Domain Layer`
 
-### Integration Tests
+## Integration Tests
 
 We can write tests using `Microsoft.AspNetCore.Mvc.Testing` that look and execute quickly like unit tests but execute almost all layers of our code without the need for any network.
 
 ## Security
+In order to communicate with the endpoint /screenings/preliminary the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
+
+Claims used and rules on DMP users:
+1. Role
+
+For kommune and Region you need to have the role: `miljoe_jordforurening_attest_kontaktinfo`
+
+For regions we will add this role to miljoe_jordforurening_reg super role
+
+For kommune it need to be pushed to the kommuner
+
+2. DMP claims mapping:
+
+Following claims for the connection to api:
+- dk:gov:saml:attribute:CvrNumberldentifier 
+- dk:gov:saml:attribute:OrganizationNumberldentifier 
+- http://www.miljoeportal.dk/givenName
+- http://www.miljoeportal.dk/organizationNumber 
+- http://www.miljoeportal.dk/roles 
+- http://www.miljoeportal.dk/userPrincipalName 
+- Name 
+- urn:oid:2.5.4.4 
 
 ## Application Settings
 This is example for appsettings.json for udv
