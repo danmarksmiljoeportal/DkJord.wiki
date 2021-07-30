@@ -24,18 +24,14 @@ Implement DDD with basic terms: AggregateRoot, Entity, Identity, ValueObject, re
 -  AggregateRoot: is unit data and document entity is stored to DocumentDb
 - Each AggregateRoot, DomainService will implement own unit business logic and has real behavior/actions...
 
-
-#### 4. DataLayer
-Implement domain repository contracts with Cosmos database
-
-#### 5. Infrastructure
-The infrastructure is the layer containing technology and specific implementations, 
+#### 4. Infrastructure Layer
+The infrastructure is the layer containing data layer, technology and specific implementations, 
 mainly Azure resources and external integrations
 
-#### 6. Function
+#### 5. Function
 - Soil report function
 
-#### 7. Databases
+#### 6. Databases
 - Jord database
 
 ## Unit Tests
