@@ -3,7 +3,7 @@ This document will describe the system architecture for Jord. The target of this
 ## Overview
 The high-level architecture
 
-![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Swagger/Jord_SolutionArchitecture.png)
+![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/Jord_SolutionArchitecture.png)
 
 ## Layers
 
