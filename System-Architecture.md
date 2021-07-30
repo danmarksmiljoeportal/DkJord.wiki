@@ -1,8 +1,10 @@
--- Coming Soon --
+This document will describe the system architecture for Jord. The target of this architecture is the ability to be salable and extensive for deployment and usages, and easier to integrate with any external systems 
 
-Will contain:
-- System architecture diagram
-- Security
-- Certificates
-- Important config settings
-- Technical info that will help developers manage the code of DKJord
+## Overview
+The high-level architecture
+
+## Layers
+
+## Security
+
+### 
