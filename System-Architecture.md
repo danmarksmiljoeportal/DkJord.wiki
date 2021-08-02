@@ -1,4 +1,4 @@
-This document will describe the system architecture for Jord. The target of this architecture is the ability to be salable and extensive for deployment and usages, and easier to integrate with any external systems 
+This document will describe the system architecture for Jord. The aim of the architecture is to be extensible and easy to integrate with external systems.
 
 ## Overview
 The high-level architecture
