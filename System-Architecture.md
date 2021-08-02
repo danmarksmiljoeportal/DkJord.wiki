@@ -7,26 +7,25 @@ The high-level architecture
 
 ## Application Layers
 
-the architecture consists of the following main layers:
+The system architecture consists of the following main layers:
 
 #### 1. API
 Implement Controllers of Asp.net Core api. In each controller action, MessageDispatcher (using Mediator pattern) will dispatch the command/query messages
 
-* Each controller action corresponds to each command/query to make to reduce DI components as application/business services, each command/query class is as single responsibility
+* Each controller action corresponds to each command/query to reduce DI components as application/business services so each command/query class is a single responsibility.
 
 #### 2. Application
-This is business core of Jord and implement CommandHandlers and QueryHandler which handle the messages are dispatched from API layer.
+This is business core of Jord and implement CommandHandlers and QueryHandler which handles the messages are dispatched from API layer.
 
-This layer will expose commands/queries/view contracts with enough information (fields or properties) to client. Currently, api expose all fields in query model
+This layer will expose commands/queries/view contracts with enough information (fields or properties) to client. Currently, api exposes all fields in query model.
 
 #### 3. Domain
 Implement DDD with basic terms: AggregateRoot, Entity, Identity, ValueObject, repository contracts (interfaces), DomainService (which will do un-natural business of domains)
--  AggregateRoot: is unit data and document entity is stored to DocumentDb
-- Each AggregateRoot, DomainService will implement own unit business logic and has real behavior/actions...
+- AggregateRoot: is unit data and document entity stored to DocumentDb
+- Each AggregateRoot, DomainService will implement own unit business logic and has real behavior/actions
 
 #### 4. Infrastructure Layer
-The infrastructure is the layer containing data layer, technology and specific implementations, 
-mainly Azure resources and external integrations
+The infrastructure is the layer containing data layer, technology and specific implementations, mainly Azure resources and external integrations
 
 #### 5. Function
 - Soil report function
@@ -35,13 +34,14 @@ mainly Azure resources and external integrations
 - Jord database
 
 ## Unit Tests
-Write the tests for `Application Layer`, `Domain Layer`
+Unit tests for `Application Layer` and `Domain Layer`
 
 ## Integration Tests
 
 We can write tests using `Microsoft.AspNetCore.Mvc.Testing` that look and execute quickly like unit tests but execute almost all layers of our code without the need for any network.
 
 ## Security
+
 In order to communicate with the endpoint /screenings/preliminary the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
 
 Claims used and rules on DMP users:
