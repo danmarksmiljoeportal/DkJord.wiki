@@ -12,9 +12,9 @@ Below, we will give an overview of all the code lists that are used in DKJord as
 
 | CodeType | Description | No. of options | Option example | Method/Object | Stancode List | Sync Method |
 | ----------- | ---------------- | ---- | -------------------------- | --- | --- | --- |
-| 1 |Status for forurenede arealer [00159]| 19 | 07: V1 kortlagt<br>08: V2 kortlagt<br>12: Lokaliseret (uafklaret). Oprydning iværksat| Location/[Location]<br>Parcel/[Parcel]<br>location/[StatusDeclarationCode] || Manual |
-| 2 | Arealets anvendelse [00115] | 26 | 10: Sommerhuse<br>17: Fyld- og losseplads<br>04: Kontor- og erhverv | location/[Section8Authorization] || Manual |
-| 3 | Baggrund for status for forurende arealer [00116] | 11 | 00: Ikke oplyst<br>01: Undersøgelse<br>02: Afværgeforanstaltninger |location/[Section8Authorization]<br>location/[StatusDeclarationCode] || Manual |
+| 1 |Status for forurenede arealer [00159]| 19 | 07: V1 kortlagt<br>08: V2 kortlagt<br>12: Lokaliseret (uafklaret). Oprydning iværksat| Location/[Location]<br>Parcel/[Parcel]<br>Location/[StatusDeclarationCode] || Manual |
+| 2 | Arealets anvendelse [00115] | 26 | 10: Sommerhuse<br>17: Fyld- og losseplads<br>04: Kontor- og erhverv | Location/[Section8Authorization] || Manual |
+| 3 | Baggrund for status for forurende arealer [00116] | 11 | 00: Ikke oplyst<br>01: Undersøgelse<br>02: Afværgeforanstaltninger |Location/[Section8Authorization]<br>Location/[StatusDeclarationCode] || Manual |
 | 4 | Risikogruppe [00114] | 13 | 00: Ikke oplyst<br>03: Recipient påvirkning<br>04: Gaseksplosion ||| Manual |
 | 5 | Aktivitetstype [Intern-1] | 1298 | 00.01.50: Ubebygget<br>29.22.20: Fremstilling af kraner samt talje- og hejseværker<br>21.25.00: Fremstilling af andre papir- og papvarer i.a.n. | Location/[PollutionCause] || Manual |
 | 6 | Forureningskomponent [00019] | 2023 | 9917: PID<br>0006: Støv<br>9186: E.coli | Location/[PollutantComponent] || Manual |
