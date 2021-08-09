@@ -23,13 +23,13 @@ Below, we will give an overview of all the code lists that are used in DKJord as
 | 9 | Indsatsområde [00208] | 14 | 01: Bolig<br>02: Børneinstitution<br>03: Offentlig legeplads | Location/[CurrentTargetArea]<br>Location/[ProjectCode] || Manual |
 | 10 | Lovgrundlag [00113] | 23 | 01: Depotlovens paragraf 7<br>03: Frivillig oprydning efter affaldsdepotloven.<br>99: Andet | Location/[ProjectCode] || Manual |
 | 11 | Projektfaser [00149] | 31 | 08: Afv. etabl., jord<br>07: Afv. etabl., pumpning<br>28: Historisk redegørelse | Location/[ProjectPhase] || Manual |
-| 12 | Pumpning [00150] | 5 | 00: Ikke oplyst<br>01: 0-5 år<br>02: 5-10 år ||| Manual |
-| 13 | Deponering-Rensning [00152] | 25 | 14: Bortkørt jord uden rensning<br>06: Jord renset, ikke opgravet<br>21: Slutdeponeret på ejendom (§19) ||| Manual |
-| 14 | Rensemetode [00153] | 15 | 00: Ikke oplyst<br>01: Ex site - biologisk<br>02: Ex site - termisk ||| Manual |
-| 15 | Immobilisering [00154] | 5 | 00: Ikke oplyst<br>01: Befæstning med asfalt eller lign.<br>02: Membran ||| Manual |
-| 16 | Foranstaltninger mod afdampning til indeklima [00155] | 8 | 00: Ikke oplyst<br>01: Aktiv ventilering<br>02: Passiv ventilering ||| Manual |
-| 17 | Foranstaltninger mod lossepladsgas [00156] | 9 | 00: Ikke oplyst<br>01: Bygningsmæssige foranstaltninger<br>02: Aktiv ventilering ||| Manual |
-| 18 | Monitering [00157] | 9 | 00: Ikke oplyst<br>01: Grundvandsforurening<br>02: Recipient ||| Manual |
+| 12 | Pumpning [00150] | 5 | 00: Ikke oplyst<br>01: 0-5 år<br>02: 5-10 år | Location/[Treatment] || Manual |
+| 13 | Deponering-Rensning [00152] | 25 | 14: Bortkørt jord uden rensning<br>06: Jord renset, ikke opgravet<br>21: Slutdeponeret på ejendom (§19) | Location/[Treatment] || Manual |
+| 14 | Rensemetode [00153] | 15 | 00: Ikke oplyst<br>01: Ex site - biologisk<br>02: Ex site - termisk | Location/[Treatment] || Manual |
+| 15 | Immobilisering [00154] | 5 | 00: Ikke oplyst<br>01: Befæstning med asfalt eller lign.<br>02: Membran | Location/[Treatment] || Manual |
+| 16 | Foranstaltninger mod afdampning til indeklima [00155] | 8 | 00: Ikke oplyst<br>01: Aktiv ventilering<br>02: Passiv ventilering | Location/[Treatment] || Manual |
+| 17 | Foranstaltninger mod lossepladsgas [00156] | 9 | 00: Ikke oplyst<br>01: Bygningsmæssige foranstaltninger<br>02: Aktiv ventilering | Location/[Treatment] || Manual |
+| 18 | Monitering [00157] | 9 | 00: Ikke oplyst<br>01: Grundvandsforurening<br>02: Recipient | Location/[Treatment] || Manual |
 | 19 | Betaler [00148] | 9 | 00: Ikke oplyst<br>01: Amt<br>02: Stat | Location/[ProjectCode] || Manual |
 | 20 | Nuancering [00339] | 4 | 00: Ikke oplyst<br>01: F0 Nuanceret<br>02: F1 Nuanceret | Parcel/[Parcel]<br>location/[StatusDeclarationCode] || Manual |
 | 21 | Analysekrav for områdeklassificerede arealer [00340] | 3 | 01: Krav om analyser<br>02: Kategori 1<br>03: Kategori 2 ||| Manual |
