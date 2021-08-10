@@ -42,7 +42,7 @@ We can write tests using `Microsoft.AspNetCore.Mvc.Testing` that look and execut
 
 ## Security
 
-In order to communicate with the endpoint /screenings/preliminary the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
+In order to communicate with API, the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
 
 Claims used and rules on DMP users:
 1. Role
