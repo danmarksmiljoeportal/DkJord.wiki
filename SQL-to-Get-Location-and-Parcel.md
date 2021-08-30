@@ -1,7 +1,9 @@
 The following SQL views are not used in code but illustrate the object structure of the two main objects managed in the system, namely Location and Parcel.
 
 ## Location SQL View
-`CREATE OR ALTER VIEW [dbo].[V_Location_Rest]
+
+`
+CREATE OR ALTER VIEW [dbo].[V_Location_Rest]
 AS
 	select
 		l.LocationID_SYS as Id, l.LocationReference, l.LocationName, l.LocationDescriptionText,
