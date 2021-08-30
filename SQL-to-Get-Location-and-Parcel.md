@@ -1,11 +1,10 @@
 The following SQL views are not used in code but illustrate the object structure of the two main objects managed in the system, namely Location and Parcel.
 
 ## Location SQL View
-
-`
-		CREATE OR ALTER VIEW [dbo].[V_Location_Rest]
-		AS
-		select
+	
+	CREATE OR ALTER VIEW [dbo].[V_Location_Rest]
+	AS
+	select
 		l.LocationID_SYS as Id, l.LocationReference, l.LocationName, l.LocationDescriptionText,
 		l.RegionCode, l.ReadyForReportingIndicator, l.PollutionStatusCodeValue,
 
@@ -113,10 +112,8 @@ The following SQL views are not used in code but illustrate the object structure
 	inner join [dbo].[PollutantComponent] lptct on lxptct.PollutantComponentID_SYS = lptct.PollutantComponentID_SYS
 	left join [dbo].[ParcelXStatusDeclaration] paxsd on sd.StatusDeclarationID_SYS = paxsd.StatusDeclarationID_SYS
 	left join [dbo].[Parcel] prcl on paxsd.ParcelID_SYS = prcl.ParcelID_SYS
-`
 
 ## Parcel SQL View
-`
     CREATE OR ALTER VIEW [dbo].[V_Parcel_Rest]
     AS
     select 
@@ -136,4 +133,3 @@ The following SQL views are not used in code but illustrate the object structure
 		paxsd.StatusDeclarationID_SYS as [ParcelXStatusDeclarations.StatusDeclarationId]
 	from [dbo].[Parcel] pa
 	left join [dbo].[ParcelXStatusDeclaration] paxsd on pa.ParcelID_SYS = paxsd.ParcelID_SYS
-`
