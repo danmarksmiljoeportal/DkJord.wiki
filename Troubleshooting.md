@@ -1,7 +1,7 @@
 This section contains a list of potential issues and known solutions and/or workarounds.
 
 ## TLS Negotiation
-The DKJord API does not support TLS under 1.2. Therefore trying to create a connection to Stanlab with either TLS 1.0 or 1.1 will fail. If you are running on older frameworks, this means that you will have to implement usage of higher TLS version In .NET this can be accomplised by applying the following:
+The DKJord API does not support TLS under 1.2. Therefore trying to create a connection to Jord REST API with either TLS 1.0 or 1.1 will fail. If you are running on older frameworks, this means that you will have to implement usage of higher TLS version In .NET this can be accomplised by applying the following:
 
 ## .NET 4.6 or higher
 TLS 1.2 is supported by default
