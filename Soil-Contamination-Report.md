@@ -11,7 +11,7 @@ In order to generate a report, you need to insert parcel information into a fixe
 
 The report contacts several external services in order to create the final output. If any of the external services are down, the report will fail and show an error messages. The external services being contacted are:
 * https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms
-* https://api.dataforsyningen.dk/service
+* https://services.datafordeler.dk/Matrikel/MatrikelGaeldendeOgForeloebigWFS/
 * https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer
 
 The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a Parcel's pollution status. Status Declarations are extracted in two different ways in the report, depending on the context in which they are to be used:
@@ -38,7 +38,7 @@ The text above the map is hardcoded. The map itself is generated through contact
 - The two map shapes in UI called "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD in [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
 The map image is generated through several steps:
-1. The Parcel shape is collected from [Dataforsyningen](https://api.dataforsyningen.dk/service) using the elav and matrnr variables.
+1. The Parcel shape is collected from [Datafordeler](https://services.datafordeler.dk/Matrikel/MatrikelGaeldendeOgForeloebigWFS/) using the elav and matrnr variables.
 2. Using the Shape, the system calculates a Bounding Box that covers an area around the Parcel area, with a little buffering.
 3. The Bounding Box is sent to [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms) to generate a background image.
 4. The Parcel shape (border lines) is converted to an overlay image.
