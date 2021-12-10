@@ -28,10 +28,10 @@ For a general overview of what the different error messages mean you can click [
 | Environment | Type | Endpoint |
 | ----------- | ---------------- |----|
 | UDV | SOAP |  |
-| UDV | REST |  |
+| UDV | REST | https://dkjord-api.udv.miljoeportal.dk |
 | TEST | SOAP |  |
-| TEST | REST |  |
+| TEST | REST | https://dkjord-api.test.miljoeportal.dk |
 | DEMO | SOAP |  |
-| DEMO | REST |  |
+| DEMO | REST | https://dkjord-api.demo.miljoeportal.dk |
 | PROD | SOAP |  |
-| PROD | REST |  |
+| PROD | REST | https://dkjord-api.miljoeportal.dk |
