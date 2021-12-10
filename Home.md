@@ -27,11 +27,11 @@ For a general overview of what the different error messages mean you can click [
 ### Endpoints until version 22.x (until appx Q2 2022)
 | Environment | Type | Endpoint |
 | ----------- | ---------------- |----|
-| UDV | SOAP |  |
+| UDV | SOAP | https://dkjord.udv.miljoeportal.dk |
 | UDV | REST | https://dkjord-api.udv.miljoeportal.dk |
-| TEST | SOAP |  |
+| TEST | SOAP | http://ws-test.dk-jord.dk |
 | TEST | REST | https://dkjord-api.test.miljoeportal.dk |
-| DEMO | SOAP |  |
+| DEMO | SOAP | http://ws-demo.dk-jord.dk |
 | DEMO | REST | https://dkjord-api.demo.miljoeportal.dk |
-| PROD | SOAP |  |
+| PROD | SOAP | http://ws.dk-jord.dk |
 | PROD | REST | https://dkjord-api.miljoeportal.dk |
