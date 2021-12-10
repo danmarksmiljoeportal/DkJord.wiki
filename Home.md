@@ -11,8 +11,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | ----------- | ---------------- |----|---|
 | UDV       |  https://dkjord-api.udv.miljoeportal.dk/ | https://dkjord-api.udv.miljoeportal.dk/swagger/ |https://dkjord-api.udv.miljoeportal.dk/openapi |
 | TEST        |  https://dkjord-api.test.miljoeportal.dk/ | https://dkjord-api.test.miljoeportal.dk/swagger/ |https://dkjord-api.test.miljoeportal.dk/openapi |
-| DEMO        | https://dkjord-api.demo.miljoeportal.dk/ | https://dkjord-api.demo.miljoeportal.dk/swagger/ |https://dkjord-api.demo.miljoeportal.dk/swagger/openapi |
-| PROD        | https://dkjord-api.miljoeportal.dk/ | https://dkjord-api.miljoeportal.dk/swagger/ |https://dkjord-api.miljoeportal.dk/swagger/openapi |
+PS: These endpoints apply from version 22.x (appx from end of Q2 2022). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
 
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
 
@@ -23,3 +22,11 @@ If you need information on the necessary roles and rights in order to use method
 If you need help to get started using the REST API you can download the sample app from [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Sample-App).
 
 For a general overview of what the different error messages mean you can click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Errors).
+
+### Endpoints until version 22.x (until appx Q2 2022)
+| Environment | Type | Endpoint |
+| ----------- | ---------------- |----|---|
+| UDV |  |  |
+| TEST |  |  |
+| DEMO |  |  |
+| PROD |  |  |
