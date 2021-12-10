@@ -26,7 +26,7 @@ For a general overview of what the different error messages mean you can click [
 
 ### Endpoints until version 22.x (until appx Q2 2022)
 | Environment | Type | Endpoint |
-| ----------- | ---------------- |----|---|
+| ----------- | ---------------- |----|
 | UDV |  |  |
 | TEST |  |  |
 | DEMO |  |  |
