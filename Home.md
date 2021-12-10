@@ -11,6 +11,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | ----------- | ---------------- |----|---|
 | UDV       |  https://dkjord-api.udv.miljoeportal.dk/ | https://dkjord-api.udv.miljoeportal.dk/swagger/ |https://dkjord-api.udv.miljoeportal.dk/openapi |
 | TEST        |  https://dkjord-api.test.miljoeportal.dk/ | https://dkjord-api.test.miljoeportal.dk/swagger/ |https://dkjord-api.test.miljoeportal.dk/openapi |
+
 PS: These endpoints apply from version 22.x (appx from end of Q2 2022). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
 
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
