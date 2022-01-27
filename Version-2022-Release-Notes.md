@@ -23,7 +23,62 @@ In prior versions, there were a lot of weaknesses in the way that DKjord handled
 * Nuance value was not stamped onto the Parcel, so the responsibility of analyzing the correct value fell onto viewers analyzing maps with overlays showing soil pollution.
 * Extracts of parcels were offered to two parties (SDFE and ENET) using a very complex, performance-heavy and inefficient async process, that also delivered data in a format that was hard to analyze.
 * The analysis and conclusions for Parcel Pollution and Nuance status was not clearly done by the Regions, but fell indirectly unto DMP and its data consumers rather than placing governance and timestamping of this with the Regions.
+* DKjord was made responsible to figure out Region and Municipality of Parcels, even when Region systems already have this information.
 
 To manage these problems, the following extensive changes were done:
-* Parcel Update was excluded from Location methods
-** P
+* Parcel creation and update was excluded from Location methods
+* Parcels were made distinct objects
+* Parcel methods for update, create, and delete were added.
+* Parcel objects were extended with Nuance value, decision time stamp, parcel relation to pollution status declarations, region code and municipality code. Basically moving governance of Parcel status to the Regions and avoiding any inconsistencies to end users.
+* Extensive Parcel search methods were added that could completely replace the need for SDFE and ENET extracts, meaning that third parties can now get exactly the data they need without needing to analyze and interpret these data. 
+* Parcel Search method supports a number of query parameters making it easy to find and understand Parcels, like cadastralDistrictIdentifier, landParcelIdentifier, locationReference, regionCode, municipalityCode, pollutionStatus, pollutionNuanceStatus, includeGeometries, modifiedDateFrom, and recalculationDateFrom. This basically gives third parties a way to get the exact Parcels they need; even to keep data in sync without excessive data exchange.
+* Offer method for extracting historical Parcel values by date
+* Offer choice of include/exclude Parcels when searching for Locations.
+
+These changes required a considerable change in the data model and also pushed a lot of responsibility back on the Regions' systems, that mean they had to:
+* Make sure to trigger a sending of Parcel object when affecting Locations were also sent.
+* Making sure to stamp both Pollution status, Nuance Status, array of affecting Status Declaration (pollution areas) references and calculation Date on Parcels (as well as implement the decision process for adding these values).
+* Resend all data from their systems for both locations and parcels. Basically a complete redo of sending all data to DKjord.
+
+# Clean up of the database and location object for unused tables and objects
+As we were doing major changes anyway, it provided the opportunity to clean up the database and location methods the following places:
+* Remove table and object [AreaClassification] (not in use)
+* Remove table and object [JustificationClassification] (not in use)
+* Remove table [SectionAuthorizationXGeometry] (not in use)
+* Remove table [PollutionComponentXStuffGroup] (not in use)
+* Remove table [StuffGroup] (not in use)
+* Remove table and object [CostInCalendarYearAmount] (not in use)
+* Remove column and attribute [StatusDeclaration].[AreaMeasure] (requested by Regions to be retired)
+* Remove column and attribute [dbo.Parcel].[PollutionPartial] (requested by Regions to be retired)
+* Remove table [AreaClassificationRegulative] (not in use)
+* Remove table [DAIThemes] (not in use)
+* Remove table [Institution] (not in use)
+* Remove table [SYS_AdminLog] (not in use)
+* Remove table [SYS_CadastralDistricts] (not in use)
+* Remove table [SYS_DaiDeletions] (not in use)
+* Remove table [SYS_Events] (not in use)
+* Remove table [SYS_ExportJobs] (not in use)
+* Remove table [SYS_KmsAsyncResult] (not in use)
+* Remove table [SYS_KmsErrorLog] (not in use)
+* Remove table [SYS_KmsOutputQueue] (not in use)
+* Remove table [SYS_KmsOutputQueueItem] (not in use)
+* Remove table [SYS_KmsRegionResult] (not in use)
+* Remove table [SYS_KmsResponse] (not in use)
+* Remove table [SYS_KmsResponseItem] (not in use)
+* Remove table [SYS_Settings] (not in use)
+* Remove table [SYS_SimpleLog] (not in use)
+* Remove table [SYS_TransactionLogBackup] (not in use)
+
+A few of the above tables had some data, but as we will take a backup and archive the old database, we will not lose any audit data from removing these tables from the new database version.
+
+# Improvements for soil contamination reports
+The improvements made, especially for the Parcel object and process, has also meant that we have been able to make a lot of improvements for the soil contamination report:
+* Nuance status can now specifically be read on the report rather than assumed from the map overlay
+* Remove unused sections related to [AreaClassification] and [JustificationClassification]
+* Change map and parcel info provider from Kortforsyningen to Dawa and Datafordeler
+
+Finally, we improved usability through a number of improvements:
+* Extensive documentation on Github: https://github.com/danmarksmiljoeportal/DkJord
+* Implementation of Swagger for REST endpoint
+* Addition of OpenAPI for documentation of REST endpoint
+* Set up Application Insights logging for the system
