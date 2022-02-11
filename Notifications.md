@@ -1,4 +1,5 @@
 **Notifikationstype: Kommune informeres om afsluttet anmeldelse**
+
 MessageType=1
 Trigger: Når en privat rottebekæmper afslutter en rotteanmeldelse.
 Trigger algorithm: 
