@@ -22,7 +22,7 @@ Sendes til: Kommunen<br>
 **Notifikationstype: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 50 dage**<br>
 MessageType=4<br>
 Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 50 dage.<br>
-Trigger algorithm:<br>  
+Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
 
@@ -39,8 +39,8 @@ Trigger: Når der på en rotteanmeldelse tilhørende privat rottebekæmper eller
 Trigger algorithm:<br>
 > Rotteanmeldelse is created/updated WHERE
 > 1) It is created by a Bekæmpelsesfirma/privat bekæmper (BF) AND
-> 2) At least one related RotteanmeldelseGift object AND
-> 3) All the RotteanmeldelseGift object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
+> 2) At least one related RotteanmeldelseGiftAnvendelse object AND
+> 3) All the RotteanmeldelseGiftAnvendelse object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
 > 4) A messageType=6 notification does not exist already for the Rotteanmeldelse
 
 Besked: Bekæmper fra {firma} ikke startet med en svag gift<br>
