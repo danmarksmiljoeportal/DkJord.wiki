@@ -8,7 +8,7 @@ Sendes til: Kommunen<br>
 **Notifikationstype: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 35 dage**<br>
 MessageType=2<br>
 Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.<br>
-Trigger algorithm:<br>  
+Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
 
