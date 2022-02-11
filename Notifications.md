@@ -41,7 +41,8 @@ Trigger algorithm:<br>
 > 1) It is created by a Bekæmpelsesfirma/privat bekæmper (BF) AND
 > 2) At least one related RotteanmeldelseGift object AND
 > 3) All the RotteanmeldelseGift object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
-> 4) A messageType=6 notification does not exist already for the Rotteanmeldelse<br>
+> 4) A messageType=6 notification does not exist already for the Rotteanmeldelse
+
 Besked: Bekæmper fra {firma} ikke startet med en svag gift<br>
 Sendes til: Kommunen<br>
 
