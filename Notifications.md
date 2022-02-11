@@ -1,16 +1,16 @@
 **Notifikationstype: Kommune informeres om afsluttet anmeldelse**<br>
 MessageType=1<br>
-Trigger: Når en privat rottebekæmper afslutter en rotteanmeldelse.
-Trigger algorithm: 
-Besked: Bekæmper fra {firma} har afsluttet en rotteanmeldelse
-Sendes til: Kommunen
+Trigger: Når en privat rottebekæmper afslutter en rotteanmeldelse.<br>
+Trigger algorithm: <br>
+Besked: Bekæmper fra {firma} har afsluttet en rotteanmeldelse<br>
+Sendes til: Kommunen<br>
 
-Notifikationstype: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 35 dage
-MessageType=2
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.
-Trigger algorithm:  
-Besked:
-Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)
+**Notifikationstype: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 35 dage**<br>
+MessageType=2<br>
+Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.<br>
+Trigger algorithm:<br>  
+Besked:<br>
+Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
 
 Notifikationstype: Kommune informeres om anmeldelse der ikke er afsluttet indenfor 35 dage
 MessageType=3
