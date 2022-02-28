@@ -39,6 +39,6 @@ Below, we will give an overview of all the code lists that are used in DKJord as
 | 25 | Branchekode [Intern-2] | 123 | 95.00.00: Private husholdninger med ansat medhjælp<br>34.00.00: Fremstilling af biler mv.<br>52.00.00: Detailhandel undtagen med biler mv.; reparationsvirksomhed | Location/[BranchGroupCode] || Manual |
 | 26 | Aktivitetstype  [00342] | 102 | 085: Diffus forurening, trafik<br>058: Metal, anden anvendelse af<br>095: Uheld | Location/[PollutionActivityCode] || Manual |
 | 27 | Stofgruppe [Intern-3] | 1 | 99: No idea |`Unused`|| Manual |
-| 28 | Attest [Intern-4] | 99 | 231: Kommunens journalnr. for sagen<br>68: Begrundelse(r):<br>219: Poreluft ||| Manual |
-| 29 | Indberetningsklar, fejltekster [Intern-5] | 63 | 154: V1 Betaler<br>008: V2 Forureningskomponent på lokalitet<br>151: V1 Lovgrundlag ||| Manual |
+| 28 | Attest [Intern-4] | 99 | 231: Kommunens journalnr. for sagen<br>68: Begrundelse(r):<br>219: Poreluft |`Unused`|| Manual |
+| 29 | Indberetningsklar, fejltekster [Intern-5] | 63 | 154: V1 Betaler<br>008: V2 Forureningskomponent på lokalitet<br>151: V1 Lovgrundlag |`Unused`|| Manual |
 	
