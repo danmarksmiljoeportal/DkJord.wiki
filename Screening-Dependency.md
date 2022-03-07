@@ -5,7 +5,7 @@ On Dkjord system, there is an event hub publishing events once a location is cre
 1. We need to get configuration values of event hub namespace connection string, event hub name
 2. In Screening Api, the event hub is subscribed at start up
 3. After receiving the events, Screening Api will do the process following the action type:
-- `LocationDelete`: the api will delete screenings belongs to the location
+- `LocationDelete`: the api will delete the screenings belongs to the location
 - `LocationCreate` or `LocationCreate`: the api will calculate automatic screening
 ### Dkjord Api
 Beside the subscription to event hub, Screening also need to call Dkjord Api to fetch the location data
