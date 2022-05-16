@@ -7,10 +7,10 @@ The REST API has predictable resource-oriented URLs, accepts form-encoded reques
 You can learn more about using the REST service via Swagger or OpenAPI. You can find links to these below.
 
 ### Endpoints from 22.x
-| Environment | Url |Swagger | API Document|
-| ----------- | ---------------- |----|---|
-| UDV       |  https://dkjord-api.udv.miljoeportal.dk/ | https://dkjord-api.udv.miljoeportal.dk/swagger/ |https://dkjord-api.udv.miljoeportal.dk/openapi |
-| TEST        |  https://dkjord-api.test.miljoeportal.dk/ | https://dkjord-api.test.miljoeportal.dk/swagger/ |https://dkjord-api.test.miljoeportal.dk/openapi |
+| Environment | Url |Swagger | API Document| Report |
+| ----------- | ---------------- |----|---|---|
+| UDV       |  https://jord-api.udv.miljoeportal.dk/ | https://jord-api.udv.miljoeportal.dk/swagger/ |https://jord-api.udv.miljoeportal.dk/openapi | https://jord-report.test.miljoeportal.dk/ |
+| TEST        |  https://jord-api.test.miljoeportal.dk/ | https://jord-api.test.miljoeportal.dk/swagger/ |https://jord-api.test.miljoeportal.dk/openapi | https://jord-report.test.miljoeportal.dk/ |
 
 PS: These endpoints apply from version 22.x (appx from end of Q2 2022). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
 
