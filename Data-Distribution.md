@@ -16,12 +16,14 @@ Jord offers distribution tables that extract data from the main database and exp
 
 ## Distribution Table: [xxx]
 
-###Columns
+### Columns
+
 | Name | Type | Data source | 
 | --- | --- | --- |
 | ? | ? | ? |
 
-###Data Consumers
+### Data Consumers
+
 | System | View | Filter |
 | --- | --- | --- |
 | Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
