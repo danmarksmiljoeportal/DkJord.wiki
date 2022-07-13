@@ -19,7 +19,7 @@ Jord offers distribution tables that extract data from the main database and exp
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] -- STRING_AGG(cast((parcel.LandParcelIdentifier + ',' + codeValue.Description) as nvarchar(max)), ';') |
 | Lokalitetensbranche| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutionCause].[PollutionCauseCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
 | Lokalitetensaktivitet| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutionActivityCode].[ActivityCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
-| Lokalitetensstoffer| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[LocationXPollutantComponent].[PollutantComponentCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
+| Lokalitetensstoffer| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutantComponent].[PollutantComponentCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
 | Lokalitetsindsatsomrader| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[CurrentTargetArea].[CodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
 
 ### Data Consumers
