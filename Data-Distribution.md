@@ -172,13 +172,24 @@ select
     group by r.RegionName, loc.LocationReference, CAST(sdx.ModifiedDate as datetime2(7)), sdx.Shape.STAsText(),
     sd.PollutionIdentificationDate, p.CadastralDistrictIdentifier, loc.LocationDescriptionText, cv.Description
 ```
-## Distribution Table: [xxx]
+
+## Distribution Table: [V2Flader]
 
 ### Columns
 
 | Name | Type | Data source | 
 | --- | --- | --- |
-| ?| ? | ? |
+| Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] |
+| Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] |
+| SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Nuanceringsstatus| nvarchar(64)| harcoded as NULL |
+| Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] |
+| Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
+| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
+| Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
 
 ### Data Consumers
 
@@ -186,3 +197,235 @@ select
 | --- | --- | --- |
 | Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
 | Geoserver | ... | Items where Column 'xxx' contains 'xxx' |
+
+### Query Details
+```
+select
+    r.RegionName as RegionsNavn,
+    loc.LocationReference as Lokalitetsnr,  
+    CAST(sdx.ModifiedDate as datetime2(7)) as SenesteInddateringsdato, 
+    geometry::STGeomFromText(sdx.Shape.STAsText(),0) as Fladegeometri,
+    NULL as Nuanceringsstatus,
+    sd.PollutionIdentificationDate as Kortlaegningsdato,
+    p.CadastralDistrictIdentifier as Lokalitetsejerlavkode,
+    loc.LocationDescriptionText as Lokalitetsadresse,
+    STRING_AGG(p.LandParcelIdentifier, ';') as Lokalitetsmatrikler,
+    cv.Description as Lokalitetsforureningstatus
+    from [StatusDeclarationXGeometry] sdx WITH(READPAST)
+    inner join [StatusDeclarationCode] sdc WITH(READPAST) on sdc.StatusDeclarationID_SYS = sdx.StatusDeclarationID_SYS and sdc.CodeType = 1 and sdc.CodeValue = '08'
+    inner join [StatusDeclaration] sd WITH(READPAST) on sdx.StatusDeclarationID_SYS = sd.StatusDeclarationID_SYS
+    inner join [ParcelXStatusDeclaration] pxsd WITH(READPAST) on sdx.StatusDeclarationID_SYS = pxsd.StatusDeclarationID_SYS
+    inner join [Parcel] p on pxsd.ParcelID_SYS = p.ParcelID_SYS
+    inner join [Location] loc WITH(READPAST) on loc.LocationID_SYS = sd.LocationID_SYS
+    inner join [Regions] r on loc.RegionCode = r.RegionCode
+    inner join [CodeValues] cv on loc.PollutionStatusCodeValue = cv.CodeValue
+    where sdx.Shape is not null and cv.CodeType = 1
+    group by r.RegionName, loc.LocationReference, CAST(sdx.ModifiedDate as datetime2(7)), sdx.Shape.STAsText(),
+    sd.PollutionIdentificationDate, p.CadastralDistrictIdentifier, loc.LocationDescriptionText, cv.Description
+```
+
+## Distribution Table: [UIKFlader]
+
+### Columns
+
+| Name | Type | Data source | 
+| --- | --- | --- |
+| Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] |
+| Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] |
+| SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Nuanceringsstatus| nvarchar(64)| harcoded as NULL |
+| Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] |
+| Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
+| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
+| Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
+
+### Data Consumers
+
+| System | View | Filter |
+| --- | --- | --- |
+| Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
+| Geoserver | ... | Items where Column 'xxx' contains 'xxx' |
+
+### Query Details
+```
+select
+    r.RegionName as RegionsNavn,
+    loc.LocationReference as Lokalitetsnr,  
+    CAST(sdx.ModifiedDate as datetime2(7)) as SenesteInddateringsdato, 
+    geometry::STGeomFromText(sdx.Shape.STAsText(),0) as Fladegeometri,
+    NULL as Nuanceringsstatus,
+    sd.PollutionIdentificationDate as Kortlaegningsdato,
+    p.CadastralDistrictIdentifier as Lokalitetsejerlavkode,
+    loc.LocationDescriptionText as Lokalitetsadresse,
+    STRING_AGG(p.LandParcelIdentifier, ';') as Lokalitetsmatrikler,
+    cv.Description as Lokalitetsforureningstatus
+    from [StatusDeclarationXGeometry] sdx WITH(READPAST)
+    inner join [StatusDeclarationCode] sdc WITH(READPAST) on sdc.StatusDeclarationID_SYS = sdx.StatusDeclarationID_SYS and sdc.CodeType = 1 and sdc.CodeValue = '16'
+    inner join [StatusDeclaration] sd WITH(READPAST) on sdx.StatusDeclarationID_SYS = sd.StatusDeclarationID_SYS
+    inner join [ParcelXStatusDeclaration] pxsd WITH(READPAST) on sdx.StatusDeclarationID_SYS = pxsd.StatusDeclarationID_SYS
+    inner join [Parcel] p on pxsd.ParcelID_SYS = p.ParcelID_SYS
+    inner join [Location] loc WITH(READPAST) on loc.LocationID_SYS = sd.LocationID_SYS
+    inner join [Regions] r on loc.RegionCode = r.RegionCode
+    inner join [CodeValues] cv on loc.PollutionStatusCodeValue = cv.CodeValue
+    where sdx.Shape is not null and cv.CodeType = 1
+    group by r.RegionName, loc.LocationReference, CAST(sdx.ModifiedDate as datetime2(7)), sdx.Shape.STAsText(),
+    sd.PollutionIdentificationDate, p.CadastralDistrictIdentifier, loc.LocationDescriptionText, cv.Description
+```
+
+## Distribution Table: [UEKFlader]
+
+### Columns
+
+| Name | Type | Data source | 
+| --- | --- | --- |
+| Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] |
+| Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] |
+| SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Nuanceringsstatus| nvarchar(64)| harcoded as NULL |
+| Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] |
+| Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
+| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
+| Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
+
+### Data Consumers
+
+| System | View | Filter |
+| --- | --- | --- |
+| Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
+| Geoserver | ... | Items where Column 'xxx' contains 'xxx' |
+
+### Query Details
+```
+select
+    r.RegionName as RegionsNavn,
+    loc.LocationReference as Lokalitetsnr,  
+    CAST(sdx.ModifiedDate as datetime2(7)) as SenesteInddateringsdato, 
+    geometry::STGeomFromText(sdx.Shape.STAsText(),0) as Fladegeometri,
+    NULL as Nuanceringsstatus,
+    sd.PollutionIdentificationDate as Kortlaegningsdato,
+    p.CadastralDistrictIdentifier as Lokalitetsejerlavkode,
+    loc.LocationDescriptionText as Lokalitetsadresse,
+    STRING_AGG(p.LandParcelIdentifier, ';') as Lokalitetsmatrikler,
+    cv.Description as Lokalitetsforureningstatus
+    from [StatusDeclarationXGeometry] sdx WITH(READPAST)
+    inner join [StatusDeclarationCode] sdc WITH(READPAST) on sdc.StatusDeclarationID_SYS = sdx.StatusDeclarationID_SYS and sdc.CodeType = 1 and sdc.CodeValue = '17'
+    inner join [StatusDeclaration] sd WITH(READPAST) on sdx.StatusDeclarationID_SYS = sd.StatusDeclarationID_SYS
+    inner join [ParcelXStatusDeclaration] pxsd WITH(READPAST) on sdx.StatusDeclarationID_SYS = pxsd.StatusDeclarationID_SYS
+    inner join [Parcel] p on pxsd.ParcelID_SYS = p.ParcelID_SYS
+    inner join [Location] loc WITH(READPAST) on loc.LocationID_SYS = sd.LocationID_SYS
+    inner join [Regions] r on loc.RegionCode = r.RegionCode
+    inner join [CodeValues] cv on loc.PollutionStatusCodeValue = cv.CodeValue
+    where sdx.Shape is not null and cv.CodeType = 1
+    group by r.RegionName, loc.LocationReference, CAST(sdx.ModifiedDate as datetime2(7)), sdx.Shape.STAsText(),
+    sd.PollutionIdentificationDate, p.CadastralDistrictIdentifier, loc.LocationDescriptionText, cv.Description
+```
+
+## Distribution Table: [LokaliseretFlader]
+
+### Columns
+
+| Name | Type | Data source | 
+| --- | --- | --- |
+| Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] |
+| Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] |
+| SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Nuanceringsstatus| nvarchar(64)| harcoded as NULL |
+| Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] |
+| Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
+| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
+| Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
+
+### Data Consumers
+
+| System | View | Filter |
+| --- | --- | --- |
+| Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
+| Geoserver | ... | Items where Column 'xxx' contains 'xxx' |
+
+### Query Details
+```
+select
+    r.RegionName as RegionsNavn,
+    loc.LocationReference as Lokalitetsnr,  
+    CAST(sdx.ModifiedDate as datetime2(7)) as SenesteInddateringsdato, 
+    geometry::STGeomFromText(sdx.Shape.STAsText(),0) as Fladegeometri,
+    NULL as Nuanceringsstatus,
+    sd.PollutionIdentificationDate as Kortlaegningsdato,
+    p.CadastralDistrictIdentifier as Lokalitetsejerlavkode,
+    loc.LocationDescriptionText as Lokalitetsadresse,
+    STRING_AGG(p.LandParcelIdentifier, ';') as Lokalitetsmatrikler,
+    cv.Description as Lokalitetsforureningstatus
+    from [StatusDeclarationXGeometry] sdx WITH(READPAST)
+    inner join [StatusDeclarationCode] sdc WITH(READPAST) on sdc.StatusDeclarationID_SYS = sdx.StatusDeclarationID_SYS and sdc.CodeType = 1 and sdc.CodeValue in ('12', '15')
+    inner join [StatusDeclaration] sd WITH(READPAST) on sdx.StatusDeclarationID_SYS = sd.StatusDeclarationID_SYS
+    inner join [ParcelXStatusDeclaration] pxsd WITH(READPAST) on sdx.StatusDeclarationID_SYS = pxsd.StatusDeclarationID_SYS
+    inner join [Parcel] p on pxsd.ParcelID_SYS = p.ParcelID_SYS
+    inner join [Location] loc WITH(READPAST) on loc.LocationID_SYS = sd.LocationID_SYS
+    inner join [Regions] r on loc.RegionCode = r.RegionCode
+    inner join [CodeValues] cv on loc.PollutionStatusCodeValue = cv.CodeValue
+    where sdx.Shape is not null and cv.CodeType = 1
+    group by r.RegionName, loc.LocationReference, CAST(sdx.ModifiedDate as datetime2(7)), sdx.Shape.STAsText(),
+    sd.PollutionIdentificationDate, p.CadastralDistrictIdentifier, loc.LocationDescriptionText, cv.Description
+```
+
+## Distribution Table: [NuanceringsFlader]
+
+### Columns
+
+| Name | Type | Data source | 
+| --- | --- | --- |
+| Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] |
+| Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] |
+| SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Nuanceringsstatus| nvarchar(64)|[dbo].[CodeValues].[Description] based on [dbo].[StatusDeclarationCode].[CodeValue] with [CodeType] = 20 |
+| Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] |
+| Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] |
+| Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
+| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
+| Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
+
+### Data Consumers
+
+| System | View | Filter |
+| --- | --- | --- |
+| Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
+| Geoserver | ... | Items where Column 'xxx' contains 'xxx' |
+
+### Query Details
+```
+select
+    r.RegionName as RegionsNavn,
+    loc.LocationReference as Lokalitetsnr,  
+    CAST(sdx.ModifiedDate as datetime2(7)) as SenesteInddateringsdato, 
+    (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) as Fladegeometri,
+    cvsdc.Description as Nuanceringsstatus,
+    sd.PollutionIdentificationDate as Kortlaegningsdato,
+    p.CadastralDistrictIdentifier as Lokalitetsejerlavkode,
+    loc.LocationDescriptionText as Lokalitetsadresse,
+    STRING_AGG(p.LandParcelIdentifier, ';') as Lokalitetsmatrikler,
+    cv.Description as Lokalitetsforureningstatus
+--select count(*)
+    from [StatusDeclarationXGeometry] sdx WITH(READPAST)
+    inner join [StatusDeclarationCode] sdc WITH(READPAST) on sdc.StatusDeclarationID_SYS = sdx.StatusDeclarationID_SYS and sdc.CodeType = 20 and sdc.CodeValue <> '00'
+    inner join [StatusDeclaration] sd WITH(READPAST) on sdx.StatusDeclarationID_SYS = sd.StatusDeclarationID_SYS
+    inner join [ParcelXStatusDeclaration] pxsd WITH(READPAST) on sdx.StatusDeclarationID_SYS = pxsd.StatusDeclarationID_SYS
+    inner join [Parcel] p on pxsd.ParcelID_SYS = p.ParcelID_SYS
+    inner join [Location] loc WITH(READPAST) on loc.LocationID_SYS = sd.LocationID_SYS
+    inner join [Regions] r on loc.RegionCode = r.RegionCode
+    inner join [CodeValues] cv on loc.PollutionStatusCodeValue = cv.CodeValue and cv.CodeType = 1 
+    inner join [CodeValues] cvsdc on sdc.CodeValue = cvsdc.CodeValue and cvsdc.CodeType = 20
+    where sdx.Shape is not null
+    group by r.RegionName, loc.LocationReference, CAST(sdx.ModifiedDate as datetime2(7)), sdx.Shape.STAsText(),
+    sd.PollutionIdentificationDate, p.CadastralDistrictIdentifier, loc.LocationDescriptionText, cv.Description, sdc.CodeValue, cvsdc.Description
+```
