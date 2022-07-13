@@ -415,7 +415,6 @@ select
     loc.LocationDescriptionText as Lokalitetsadresse,
     STRING_AGG(p.LandParcelIdentifier, ';') as Lokalitetsmatrikler,
     cv.Description as Lokalitetsforureningstatus
---select count(*)
     from [StatusDeclarationXGeometry] sdx WITH(READPAST)
     inner join [StatusDeclarationCode] sdc WITH(READPAST) on sdc.StatusDeclarationID_SYS = sdx.StatusDeclarationID_SYS and sdc.CodeType = 20 and sdc.CodeValue <> '00'
     inner join [StatusDeclaration] sd WITH(READPAST) on sdx.StatusDeclarationID_SYS = sd.StatusDeclarationID_SYS
