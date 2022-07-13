@@ -26,7 +26,7 @@ Jord offers distribution tables that extract data from the main database and exp
 
 | System | View | Filter |
 | --- | --- | --- |
-| Geoserver | ... | ... |
+| Geoserver | ? | ? |
 
 ### Query Details:
 ```
