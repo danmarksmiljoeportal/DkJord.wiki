@@ -6,7 +6,7 @@ Jord offers distribution tables that extract data from the main database and exp
 
 | Name | Type | Data source | 
 | --- | --- | --- |
-| Id | [int]| hardcoded as 0 |
+| Id | int| hardcoded as 0 |
 | Lokalitetsnr| nvarchar(64)| [dbo].[Location].[LocationReference] |
 | Lokalitetsnavn| nvarchar(128)| [dbo].[Location].[LocationName] |
 | Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] |
