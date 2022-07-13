@@ -26,8 +26,7 @@ Jord offers distribution tables that extract data from the main database and exp
 
 | System | View | Filter |
 | --- | --- | --- |
-| Geoserver | Theme_V1 | Items where Column 'xxx' contains 'xxx' |
-| Geoserver | ... | Items where Column 'xxx' contains 'xxx' |
+| Geoserver | ... | ... |
 
 ## Distribution Table: [xxx]
 
