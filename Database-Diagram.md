@@ -105,9 +105,6 @@ Purpose: Array of current and historical areas (shapes/polygons) that Locations 
 |[ArchivedDate]|datetime|No|||Date that this record was archived|
 |[ArchivedUser]|varchar(300)|No|||Username of the user who archived this record|
 |[ArchivedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last archived this record|
-|[ObjectID]|uniqueidentifier|Yes|||A unique ID given to this geometry, which is used by Danmarks Arealinfo when presenting geometries|
-|[ThemeID]|int|Yes||x|A reference to the theme (layer) to which the context geometry belongs when presented on Danmarks Arealinfo.|
-|[VersionID]|uniqueidentifier|Yes|||A version ID given to this geometry, which is used by Danmarks Arealinfo when presenting geometries|
 |[Shape]|geometry|Yes|||The geometry (geospatial area) - typically a polygon|
 
 ### Table: [dbo].[LocationXPollutantComponent]
@@ -299,9 +296,6 @@ Purpose: Describes the area (geometry/shape) that an individual Project Phase ha
 |[ModifiedDate]|datetime|No|||Date that this record was last modified|
 |[ModifiedUser]|varchar(300)|No|||Username of the user who last modified this record|
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
-|[ObjectID]|uniqueidentifier|Yes|||A unique ID given to this geometry, which is used by Danmarks Arealinfo when presenting geometries|
-|[ThemeID]|int|Yes||x|A reference to the theme (layer) to which the context geometry belongs when presented on Danmarks Arealinfo.|
-|[VersionID]|uniqueidentifier|Yes|||A version ID given to this geometry, which is used by Danmarks Arealinfo when presenting geometries|
 |[Shape]|geometry|Yes|||The geometry (geospatial area) - typically a polygon|
 
 ### Table: [dbo].[ProjectPhaseXPollutantComponent]
@@ -381,9 +375,6 @@ Purpose: The actual area (geometry/shape) of a StatusDeclaration object.
 |[ModifiedDate]|datetime|No|||Date that this record was last modified|
 |[ModifiedUser]|varchar(300)|No|||Username of the user who last modified this record|
 |[ModifiedUAK]|varchar(300)|No|||Unique account key (typically email) of the user who last modified this record|
-|[ObjectID]|uniqueidentifier|Yes|||A unique ID given to this geometry, which is used by Danmarks Arealinfo when presenting geometries|
-|[ThemeID]|int|Yes||x|A reference to the theme (layer) to which the context geometry belongs when presented on Danmarks Arealinfo.|
-|[VersionID]|uniqueidentifier|Yes|||A version ID given to this geometry, which is used by Danmarks Arealinfo when presenting geometries|
 |[Shape]|geometry|Yes|||The geometry (geospatial area) - typically a polygon|
 
 ### Table: [dbo].[Treatment]
