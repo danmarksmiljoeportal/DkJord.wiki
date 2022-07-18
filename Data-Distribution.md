@@ -23,12 +23,6 @@ Extract locations from Jord to the distribution database in Arealdata
 | Lokalitetensstoffer| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutantComponent].[PollutantComponentCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
 | Lokalitetsindsatsomrader| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[CurrentTargetArea].[CodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') |
 
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_Lokaliteter  |  |
-
 ## Distribution Table: [V1Flader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 07 (STD00159_V1).
 
@@ -47,12 +41,6 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
-
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_V1Flader| ? |
 
 ## Distribution Table: [V2Flader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 08 (STD00159_V2).
@@ -73,12 +61,6 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
 
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_V2Flader| ? |
-
 ## Distribution Table: [UIKFlader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 16 (STD00159_UFK).
 
@@ -97,12 +79,6 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
-
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_UIKFlader | Items where Column 'xxx' contains 'xxx' |
 
 ## Distribution Table: [UEKFlader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 17 (STD00159_UEK).
@@ -123,13 +99,6 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
 
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_UEKFlader | ? |
-
-
 ## Distribution Table: [LokaliseretFlader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 12 (STD00159_V0OPR) or 15 (STD00159_V0).
 
@@ -149,12 +118,6 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
 
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_LokaliseretFlader| ? |
-
 ## Distribution Table: [NuanceringsFlader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionNuanceCode from StatusDeclaration is 01 (F0) or 02 (F1) or 03 (F2)
 
@@ -173,10 +136,4 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Lokalitetsadresse| nvarchar(2000)| [dbo].[Location].[LocationDescriptionText] |
 | Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] |
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]|
-
-### Data Consumers
-
-| System | View | Filter |
-| --- | --- | --- |
-| Geoserver | View_NuanceringsFlader| ? |
 
