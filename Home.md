@@ -13,8 +13,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Swagger | https://jord-api.udv.miljoeportal.dk/swagger/ |
 | UDV | API Document | https://jord-api.udv.miljoeportal.dk/openapi |
 | UDV | Report | https://jord-report.udv.miljoeportal.dk/ |
-| UDV | Geoserver | https://b0501-udv-geo-app.azurewebsites.net/geoserver
- |
+| UDV | Geoserver | https://b0501-udv-geo-app.azurewebsites.net/geoserver|
 | TEST | REST | https://jord-api.test.miljoeportal.dk/ |
 | TEST | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
 | TEST | API Document | https://jord-api.test.miljoeportal.dk/openapi  |
