@@ -34,7 +34,7 @@ For a general overview of what the different error messages mean you can click [
 
 ### Endpoints until version 22.x (until appx Q4 2022)
 | Environment | Type | Endpoint | 
-| ----------- | ---------------- |----| --- 
+| ----------- | ---------------- |----| 
 | UDV | SOAP | https://dkjord.udv.miljoeportal.dk |
 | UDV | REST | https://dkjord-api.udv.miljoeportal.dk |
 | UDV | Geoserver | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver |
