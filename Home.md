@@ -8,7 +8,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 
 ### Endpoints from 22.x
 | Environment | Type | Endpoint | 
-| ----------- | ---------------- |----| --- 
+| ----------- | ---------------- |----| 
 | UDV | REST | https://jord-api.udv.miljoeportal.dk/ |
 | UDV | Swagger | https://jord-api.udv.miljoeportal.dk/swagger/ |
 | UDV | API Document | https://jord-api.udv.miljoeportal.dk/openapi |
