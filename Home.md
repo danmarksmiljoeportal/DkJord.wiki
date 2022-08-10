@@ -13,12 +13,13 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Swagger | https://jord-api.udv.miljoeportal.dk/swagger/ |
 | UDV | API Document | https://jord-api.udv.miljoeportal.dk/openapi |
 | UDV | Report | https://jord-report.udv.miljoeportal.dk/ |
-| UDV | Geoserver | N/A |
+| UDV | Geoserver | https://b0501-udv-geo-app.azurewebsites.net/geoserver
+ |
 | TEST | REST | https://jord-api.test.miljoeportal.dk/ |
-| UDV | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
-| UDV | API Document | https://jord-api.test.miljoeportal.dk/openapi  |
-| UDV | Report | https://jord-report.test.miljoeportal.dk/ |
-| UDV | Geoserver | ??????? |
+| TEST | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
+| TEST | API Document | https://jord-api.test.miljoeportal.dk/openapi  |
+| TEST | Report | https://jord-report.test.miljoeportal.dk/ |
+| TEST | Geoserver | https://b0501-test-geo-app.azurewebsites.net/geoserver |
 
 PS: These endpoints apply from version 22.x (Q4 2022). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
 
