@@ -5,7 +5,7 @@ In order to generate a report, you need to insert parcel information into a fixe
 | Environment | Url format | Url example | 
 | ----------- | ---------------- |----|
 | UDV       |  https://jordrapport.udv.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jordrapport.udv.miljoeportal.dk/?elav=2001452&matrnr=69ck |
-| UDV 22x | https://jord-report.test.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jord-report.test.miljoeportal.dk/?elav=850551&matrnr=45ak |
+| UDV 22x | https://jord-report.udv.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jord-report.test.miljoeportal.dk/?elav=850551&matrnr=45ak |
 | TEST        |  https://jordrapport.test.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jordrapport.test.miljoeportal.dk/?elav=2001452&matrnr=69ck |
 | TEST 22x | https://jord-report.test.miljoeportal.dk/?elav={elav}&matrnr={matrnr}  | https://jord-report.test.miljoeportal.dk/?elav=850551&matrnr=45ak |
 | DEMO        | https://jordrapport.demo.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jordrapport.demo.miljoeportal.dk/?elav=2001452&matrnr=69ck |
