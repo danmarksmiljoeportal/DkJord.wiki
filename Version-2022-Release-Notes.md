@@ -41,7 +41,7 @@ These changes required a considerable change in the data model and also pushed a
 * Resend all data from their systems for both locations and parcels. Basically a complete redo of sending all data to DKjord.
 
 # Geoserver Endpoint Changes
- the layers exposed via the Geoserver will be updated. The following page describes each layer as well as its attributes.
+The layers exposed via Geoserver will be updated. The following page describes each layer as well as its attributes.
 
 WFS/WMS endpoints are:
 UDV: 
