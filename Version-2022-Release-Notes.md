@@ -10,6 +10,9 @@ The following methods were moved from WS-Soap to REST:
 * Is alive
 * Generate soil contamination report
 
+# Changed endpoints
+All endpoints will also change as the changes are so large, we saw it as simpler to have both the old and new systems running simultaneously.
+
 # Change DKJord to use OAuth
 With the move of write methods to REST it was also possible to update security in a number of ways:
 * Update the REST API to use Oauth.
