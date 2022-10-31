@@ -40,6 +40,131 @@ These changes required a considerable change in the data model and also pushed a
 * Making sure to stamp both Pollution status, Nuance Status, array of affecting Status Declaration (pollution areas) references and calculation Date on Parcels (as well as implement the decision process for adding these values).
 * Resend all data from their systems for both locations and parcels. Basically a complete redo of sending all data to DKjord.
 
+# Geoserver Endpoint Changes
+ the layers exposed via the Geoserver will be updated. The following page describes each layer as well as its attributes.
+
+WFS/WMS endpoints are:
+UDV: 
+- WFS: https://jrd-udv-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
+- WMS: https://jrd-udv-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+
+TEST: 
+- WFS: https://jrd-test-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
+- WMS: https://jrd-test-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+
+DEMO: 
+- WFS: https://jrd-demo-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
+- WMS: https://jrd-demo-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+
+PROD: 
+- WFS: https://jrd-prod-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
+- WMS: https://jrd-prod-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+
+## Layer: LokaliseretFlader
+Displays: All soil contamination instances with related polygon in the system given state "Lokaliseret (uafklaret)"
+Object: One per distinct combination of Lokalitetsnr, Fladegeometri and Lokalitetsejerlavkode
+Notice: This means that there for each polygon may be multiple records if polygon crosses over more Lokalitetsejerlavkode areas
+
+Attributes:
+- ID: Distinct identifier
+- SenesteInddateringsdato: Datetime the record was last added/updated
+- Lokalitetsnr: Location number
+- Lokalitetsforureningsstatus: The contamination level set for the entire location
+- Lokalitetsadresse: The address of the location
+- Regionsnavn: The region of the locality
+- Lokalitetsejerlavkode: The "elav" information of parcel
+- Lokalitetsmatrikler: Semicolon seperated list of "Matrikelnumre" information of parcel
+- Fladegeometri: The polygon that the soil contamination area covers
+- Kortlaegningsdato: The date and time that the soil contamination status of this area was decided
+
+## Layer: NuanceringsFlader
+Displays: All soil contamination instances with related polygon in the system given a nuance status, either "F0 Nuanceret", "F1 Nuanceret", or "F2 Nuanceret"
+Object: One per distinct combination of Lokalitetsnr, Fladegeometri and Lokalitetsejerlavkode
+Notice: This means that there for each polygon may be multiple records if polygon crosses over more Lokalitetsejerlavkode areas
+
+Attributes:
+- ID: Distinct identifier
+- SenesteInddateringsdato: Datetime the record was last added/updated
+- Lokalitetsnr: Location number
+- Lokalitetsforureningsstatus: The contamination level set for the entire location
+- Lokalitetsadresse: The address of the location
+- Regionsnavn: The region of the locality
+- Lokalitetsejerlavkode: The "elav" information of parcel
+- Lokalitetsmatrikler: Semicolon seperated list of "Matrikelnumre" information of parcel
+- Fladegeometri: The polygon that the soil contamination area covers
+- Kortlaegningsdato: The date and time that the soil contamination status of this area was decided
+- Nuanceringsstatus: The nuance statys given to this soil contamination area
+
+## Layer: UEKFlader
+Displays: All soil contamination instances with related polygon in the system given state "Udgået efter kortlægning"
+Object: One per distinct combination of Lokalitetsnr, Fladegeometri and Lokalitetsejerlavkode
+Notice: This means that there for each polygon may be multiple records if polygon crosses over more Lokalitetsejerlavkode areas
+
+Attributes:
+- ID: Distinct identifier
+- SenesteInddateringsdato: Datetime the record was last added/updated
+- Lokalitetsnr: Location number
+- Lokalitetsforureningsstatus: The contamination level set for the entire location
+- Lokalitetsadresse: The address of the location
+- Regionsnavn: The region of the locality
+- Lokalitetsejerlavkode: The "elav" information of parcel
+- Lokalitetsmatrikler: Semicolon seperated list of "Matrikelnumre" information of parcel
+- Fladegeometri: The polygon that the soil contamination area covers
+- Kortlaegningsdato: The date and time that the soil contamination status of this area was decided
+
+## Layer: UIKFlader
+Displays: All soil contamination instances with related polygon in the system given state "Udgået inden kortlægning"
+Object: One per distinct combination of Lokalitetsnr, Fladegeometri and Lokalitetsejerlavkode
+Notice: This means that there for each polygon may be multiple records if polygon crosses over more Lokalitetsejerlavkode areas
+
+Attributes:
+- ID: Distinct identifier
+- SenesteInddateringsdato: Datetime the record was last added/updated
+- Lokalitetsnr: Location number
+- Lokalitetsforureningsstatus: The contamination level set for the entire location
+- Lokalitetsadresse: The address of the location
+- Regionsnavn: The region of the locality
+- Lokalitetsejerlavkode: The "elav" information of parcel
+- Lokalitetsmatrikler: Semicolon seperated list of "Matrikelnumre" information of parcel
+- Fladegeometri: The polygon that the soil contamination area covers
+- Kortlaegningsdato: The date and time that the soil contamination status of this area was decided
+
+## Layer: V1Flader
+Displays: All soil contamination instances with related polygon in the system given state "Jordforurening V1"
+Object: One per distinct combination of Lokalitetsnr, Fladegeometri and Lokalitetsejerlavkode
+Notice: This means that there for each polygon may be multiple records if polygon crosses over more Lokalitetsejerlavkode areas
+
+Attributes:
+- ID: Distinct identifier
+- SenesteInddateringsdato: Datetime the record was last added/updated
+- Lokalitetsnr: Location number
+- Lokalitetsforureningsstatus: The contamination level set for the entire location
+- Lokalitetsadresse: The address of the location
+- Regionsnavn: The region of the locality
+- Lokalitetsejerlavkode: The "elav" information of parcel
+- Lokalitetsmatrikler: Semicolon seperated list of "Matrikelnumre" information of parcel
+- Fladegeometri: The polygon that the soil contamination area covers
+- Kortlaegningsdato: The date and time that the soil contamination status of this area was decided
+- Jordforureningsattester: A semicolon separated list of links for the soilcontamination reports of the parcels listed in "Lokalitetsmatrikler"
+
+## Layer: V2Flader
+Displays: All soil contamination instances with related polygon in the system given state "Jordforurening V2"
+Object: One per distinct combination of Lokalitetsnr, Fladegeometri and Lokalitetsejerlavkode
+Notice: This means that there for each polygon may be multiple records if polygon crosses over more Lokalitetsejerlavkode areas
+
+Attributes:
+- ID: Distinct identifier
+- SenesteInddateringsdato: Datetime the record was last added/updated
+- Lokalitetsnr: Location number
+- Lokalitetsforureningsstatus: The contamination level set for the entire location
+- Lokalitetsadresse: The address of the location
+- Regionsnavn: The region of the locality
+- Lokalitetsejerlavkode: The "elav" information of parcel
+- Lokalitetsmatrikler: Semicolon seperated list of "Matrikelnumre" information of parcel
+- Fladegeometri: The polygon that the soil contamination area covers
+- Kortlaegningsdato: The date and time that the soil contamination status of this area was decided
+- Jordforureningsattester: A semicolon separated list of links for the soilcontamination reports of the parcels listed in "Lokalitetsmatrikler"
+
 # Clean up of the database and location object for unused tables and objects
 As we were doing major changes anyway, it provided the opportunity to clean up the database and location methods the following places:
 * Remove table and object [AreaClassification] (not in use)
