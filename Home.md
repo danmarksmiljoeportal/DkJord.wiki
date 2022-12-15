@@ -6,7 +6,7 @@ The REST API has predictable resource-oriented URLs, accepts form-encoded reques
 
 You can learn more about using the REST service via Swagger or OpenAPI. You can find links to these below.
 
-### Endpoints from 22.x
+### Endpoints from 23.x
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | UDV | REST | https://jord-api.udv.miljoeportal.dk/ |
@@ -30,7 +30,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | PROD | Report | https://jord-report.miljoeportal.dk/ |
 | PROD | Geoserver | https://b0501-geo-app.azurewebsites.net/geoserver |
 
-PS: These endpoints apply from version 22.x (Q4 2022). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
+PS: These endpoints apply from version 23.x (Q1/Q2 2023). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
 
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
 
@@ -42,7 +42,7 @@ If you need help to get started using the REST API you can download the sample a
 
 For a general overview of what the different error messages mean you can click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Errors).
 
-### Endpoints until version 22.x (until appx Q4 2022)
+### Endpoints until version 23.x (until appx Q1/Q2 2023)
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | UDV | SOAP | https://dkjord.udv.miljoeportal.dk |
