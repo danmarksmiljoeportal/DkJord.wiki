@@ -13,22 +13,22 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Swagger | https://jord-api.udv.miljoeportal.dk/swagger/ |
 | UDV | API Document | https://jord-api.udv.miljoeportal.dk/openapi |
 | UDV | Report | https://jord-report.udv.miljoeportal.dk/ |
-| UDV | Geoserver | https://b0501-udv-geo-app.azurewebsites.net/geoserver|
+| UDV | Geoserver | https://jrd-udv-geo-app.azurewebsites.net/geoserver|
 | TEST | REST | https://jord-api.test.miljoeportal.dk/ |
 | TEST | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
 | TEST | API Document | https://jord-api.test.miljoeportal.dk/openapi  |
 | TEST | Report | https://jord-report.test.miljoeportal.dk/ |
-| TEST | Geoserver | https://b0501-test-geo-app.azurewebsites.net/geoserver |
+| TEST | Geoserver | https://jrd-test-geo-app.azurewebsites.net/geoserver |
 | DEMO | REST | https://jord-api.demo.miljoeportal.dk/ |
 | DEMO | Swagger | https://jord-api.demo.miljoeportal.dk/swagger/ |
 | DEMO | API Document | https://jord-api.demo.miljoeportal.dk/openapi  |
 | DEMO | Report | https://jord-report.demo.miljoeportal.dk/ |
-| DEMO | Geoserver | https://b0501-demo-geo-app.azurewebsites.net/geoserver |
+| DEMO | Geoserver | https://jrd-demo-geo-app.azurewebsites.net/geoserver |
 | PROD | REST | https://jord-api.miljoeportal.dk/ |
 | PROD | Swagger | https://jord-api.miljoeportal.dk/swagger/ |
 | PROD | API Document | https://jord-api.miljoeportal.dk/openapi  |
 | PROD | Report | https://jord-report.miljoeportal.dk/ |
-| PROD | Geoserver | https://b0501-geo-app.azurewebsites.net/geoserver |
+| PROD | Geoserver | https://jrd-prod-geo-app.azurewebsites.net/geoserver |
 
 PS: These endpoints apply from version 23.x (Q1/Q2 2023). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
 
