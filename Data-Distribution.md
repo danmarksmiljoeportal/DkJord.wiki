@@ -12,16 +12,16 @@ Extract one record per location having at least one StatusDeclarationXGeometry f
 | Lokalitetsnavn| nvarchar(128)| [dbo].[Location].[LocationName] | ALU Chrom |
 | Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] | Region Hovedstaden | 
 | Kommunenavn| nvarchar(128)| [dbo].[SYS_MunicipalityRegion].[MunicipalityName] | København Kommune |
-| LokalitetensSenesteInddateringsdato| datetime| [dbo].[Location].[ModifiedDate] | x |
-| Lokalitetetsadresse| nvarchar(max)| [dbo].[Location].[LocationDescriptionText] | x |
-| Lokalitetetsforureningsstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue] | x |
-| Lokalitetensforureningsflader| nvarchar(max)| [dbo].[StatusDeclarationXGeometry].[Shape] -- STAsText() as nvarchar(max) | x |
-| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] | x |
-| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] -- STRING_AGG(cast((parcel.LandParcelIdentifier + ',' + codeValue.Description) as nvarchar(max)), ';') | x |
-| Lokalitetensbranche| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutionCause].[PollutionCauseCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | x |
-| Lokalitetensaktivitet| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutionActivityCode].[ActivityCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | x |
-| Lokalitetensstoffer| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutantComponent].[PollutantComponentCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | x |
-| Lokalitetsindsatsomrader| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[CurrentTargetArea].[CodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | x |
+| LokalitetensSenesteInddateringsdato| datetime| [dbo].[Location].[ModifiedDate] | 2023-03-01 20:44:36.500 |
+| Lokalitetetsadresse| nvarchar(max)| [dbo].[Location].[LocationDescriptionText] | Gammel Køge Landevej 178, 2500 Valby |
+| Lokalitetetsforureningsstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue] | V2 kortlagt |
+| Lokalitetensforureningsflader| nvarchar(max)| [dbo].[StatusDeclarationXGeometry].[Shape] -- STAsText() as nvarchar(max) | POLYGON ((720447.386 6172189.559, 720434.259 6172156.855, 720412.523 6172102.196, 720387.926 6172092.468, 720380.851 6172089.619, 720379.737 6172092.408, 720354.604 6172155.896, 720360.772 6172158.165, 720376.975 6172164.034, 720380.323 6172165.304, 720398.15 6172171.762, 720418.081 6172178.991, 720439.165 6172186.619, 720447.386 6172189.559)) |
+| Lokalitetsejerlavkode| int| [dbo].[Parcel].[CadastralDistrictIdentifier] | 2000180 |
+| Lokalitetsmatrikler| nvarchar(max)| [dbo].[Parcel].[LandParcelIdentifier] -- STRING_AGG(cast((parcel.LandParcelIdentifier + ',' + codeValue.Description) as nvarchar(max)), ';') | 4521,V2 kortlagt;4335,V2 kortlagt;1513,V2 kortlagt;4498a,V2 kortlagt |
+| Lokalitetensbranche| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutionCause].[PollutionCauseCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | Overfladebehandling af metal |
+| Lokalitetensaktivitet| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutionActivityCode].[ActivityCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | Metal, affedtning og overfladebehandling af |
+| Lokalitetensstoffer| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[PollutantComponent].[PollutantComponentCodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | Tungmetaller;Chlorerede opl.midl. |
+| Lokalitetsindsatsomrader| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[CurrentTargetArea].[CodeValue] -- STRING_AGG(cast(cv.Description as nvarchar(max)), ';') | Ikke omfattet af offentlig indsats |
 
 ## Distribution Table: [V1Flader]
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 07 (STD00159_V1).
@@ -33,7 +33,7 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] | x |
 | Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] | x |
 | SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) | x |
-| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) | x |
 | Nuanceringsstatus| nvarchar(64)| harcoded as NULL | x |
 | Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] | x |
 | Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] | x |
@@ -52,7 +52,7 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] | x |
 | Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] | x |
 | SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) | x |
-| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) | x |
 | Nuanceringsstatus| nvarchar(64)| harcoded as NULL | x |
 | Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] | x |
 | Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] | x |
@@ -90,7 +90,7 @@ We extract one record for each StatusDeclarationXGeometry.Shape where the Pollut
 | Regionsnavn| nvarchar(128)| [dbo].[Regions].[RegionName] | x |
 | Lokalitetsnr| nvarchar(9)| [dbo].[Location].[LocationReference] | x |
 | SenesteInddateringsdato| datetime2(7)| [dbo].[StatusDeclarationXGeometry].[ModifiedDate] -- CAST(StatusDeclarationXGeometry.ModifiedDate as datetime2(7)) | x |
-| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) |
+| Fladegeometri| geometry| [dbo].[StatusDeclarationXGeometry].[Shape] -- (geometry::STGeomFromText(sdx.Shape.STAsText(),0)) | x |
 | Nuanceringsstatus| nvarchar(64)| harcoded as NULL | x |
 | Kortlaegningsdato| datetime| [dbo].[StatusDeclaration].[PollutionIdentificationDate] | x |
 | Lokalitetsejerlavkode| datetime| [dbo].[Parcel].[CadastralDistrictIdentifier] | x |
