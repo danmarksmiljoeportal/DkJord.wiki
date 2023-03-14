@@ -43,25 +43,25 @@ These changes required a considerable change in the data model and also pushed a
 * Making sure to stamp both Pollution status, Nuance Status, array of affecting Status Declaration (pollution areas) references and calculation Date on Parcels (as well as implement the decision process for adding these values).
 * Resend all data from their systems for both locations and parcels. Basically a complete redo of sending all data to DKjord.
 
-# Geoserver Endpoint Changes
-The layers exposed via Geoserver will be updated. The following page describes each layer as well as its attributes.
+# Geoserver Endpoints were NOT changed
+The following page describes each layer as well as its attributes.
 
 WFS/WMS endpoints are:
 UDV: 
-- WFS: https://jrd-udv-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
-- WMS: https://jrd-udv-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+- WFS: https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities
+- WMS: https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
 
 TEST: 
-- WFS: https://jrd-test-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
-- WMS: https://jrd-test-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+- WFS: https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities
+- WMS: https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
 
 DEMO: 
-- WFS: https://jrd-demo-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
-- WMS: https://jrd-demo-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+- WFS: https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities
+- WMS: https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
 
 PROD: 
-- WFS: https://jrd-prod-geo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities
-- WMS: https://jrd-prod-geo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
+- WFS: https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities
+- WMS: https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities
 
 ## Layer: LokaliseretFlader
 Displays: All soil contamination instances with related polygon in the system given state "Lokaliseret (uafklaret)"
