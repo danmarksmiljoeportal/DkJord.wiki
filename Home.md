@@ -6,7 +6,6 @@ The REST API has predictable resource-oriented URLs, accepts form-encoded reques
 
 You can learn more about using the REST service via Swagger or OpenAPI. You can find links to these below.
 
-### Endpoints from 23.x
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | UDV | REST | https://jord-api.udv.miljoeportal.dk/ |
@@ -34,8 +33,6 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | PROD | Geoserver WMS | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities  |
 | PROD | Geoserver WFS | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
 
-PS: These endpoints apply from version 23.1.1 (March 23, 2023). Until then the endpoints for the old SOAP and REST services can be found further down on this page.
-
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
 
 If you need information on how to get authorized for using the REST endpoint, please click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Authentication-and-Authorisation).
@@ -45,19 +42,3 @@ If you need information on the necessary roles and rights in order to use method
 If you need help to get started using the REST API you can download the sample app from [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Sample-App).
 
 For a general overview of what the different error messages mean you can click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Errors).
-
-### Endpoints until version 23.1.1 (March 23, 2023)
-| Environment | Type | Endpoint | 
-| ----------- | ---------------- |----| 
-| UDV | SOAP | https://dkjord.udv.miljoeportal.dk |
-| UDV | REST | https://dkjord-api.udv.miljoeportal.dk |
-| UDV | Geoserver | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver |
-| TEST | SOAP | http://ws-test.dk-jord.dk |
-| TEST | REST | https://dkjord-api.test.miljoeportal.dk |
-| TEST | Geoserver | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver |
-| DEMO | SOAP | http://ws-demo.dk-jord.dk |
-| DEMO | REST | https://dkjord-api.demo.miljoeportal.dk |
-| DEMO | Geoserver | https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver |
-| PROD | SOAP | http://ws.dk-jord.dk |
-| PROD | REST | https://dkjord-api.miljoeportal.dk |
-| PROD | Geoserver | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver |
