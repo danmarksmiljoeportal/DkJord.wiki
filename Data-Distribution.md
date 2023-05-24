@@ -118,7 +118,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 | Lokalitetsforureningstatus| nvarchar(max)| [dbo].[CodeValues].[Description] based on [dbo].[Location].[PollutionStatusCodeValue]| 
 
 ## Distribution Table: [LokaliseretFlader]
-We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 12 (STD00159_V0OPR) or 15 (STD00159_V0).
+We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 12 ("Lokaliseret (uafklaret). Oprydning iværksat") or 15 ("Lokaliseret (uafklaret)").
 
 ## WFS example of data
 https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_LokaliseretFlader&maxFeatures=5
