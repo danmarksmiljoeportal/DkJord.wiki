@@ -1,4 +1,14 @@
-# 1. Roles
+# 1. Claim 
+This section contains the claim types and values that access tokens may contain and which the system expects.
+
+| Claim Type | Value examples | Required | Purpose |
+|--|--|--|--|
+| http://www.miljoeportal.dk/roles | DKJordLaes, DKJordVedligehold, DKJordSlet | Yes ​| Defines access rights and at least one role is needed |
+| http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name | 350test ​| Yes | The user that is registered as data creator/editor |
+| http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn | michael@rangstrup.com ​| Yes | The user email that is registered as data creator/editor |
+| http://schemas.xmlsoap.org/claims/RegionsKode | 1081, 1082...| Yes ​| We must know context org always |
+
+# 2. Roles
 All roles we have in DkJord: DKJordLaes, DKJordVedligehold, DKJordSlet.
 
 They will be divided into 4 main roles being applied for the api authorization:
@@ -7,7 +17,7 @@ They will be divided into 4 main roles being applied for the api authorization:
 - Delete: `DKJordSlet`
 - All: `DKJordLaes`, `DKJordVedligehold`, `DKJordSlet`
 
-# 2. Authorization Rules
+# 3. Authorization Rules
 
 |Controller	        |Http Method and Path	                |Authentication Required	|Authorization/Roles Required	|Region Claims Required|
 |-----------------------|---------------------------------------|-------------------------------|-------------------------------|----------------------|
