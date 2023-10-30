@@ -1,12 +1,12 @@
-##Introduction
+## Introduction
 Get Parcel Information
 
 [Endpoint](https://github.com/danmarksmiljoeportal/DkJord/wiki#:~:text=PROD-,Public%20Parcel%20API,-%3F)
 Method: Get
 
-##Requirement
+## Requirement
 
-##Input Object
+## Input Object
 | Attribute | Type | Description |
 | -- | -- | -- | 
 | CadastralDistrictIdentifier| Int | a unique value for a cadastral district. Search value must be exactly the same as data value for object to be returned.  |
