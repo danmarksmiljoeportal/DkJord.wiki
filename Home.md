@@ -14,24 +14,28 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Report | https://jord-report.udv.miljoeportal.dk/ |
 | UDV | Geoserver WMS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | UDV | Geoserver WFS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities |
+| UDV | Public Parcel API | ? |
 | TEST | REST | https://jord-api.test.miljoeportal.dk/ |
 | TEST | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
 | TEST | API Document | https://jord-api.test.miljoeportal.dk/openapi  |
 | TEST | Report | https://jord-report.test.miljoeportal.dk/ |
 | TEST | Geoserver WMS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | TEST | Geoserver WFS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
+| TEST | Public Parcel API | ? |
 | DEMO | REST | https://jord-api.demo.miljoeportal.dk/ |
 | DEMO | Swagger | https://jord-api.demo.miljoeportal.dk/swagger/ |
 | DEMO | API Document | https://jord-api.demo.miljoeportal.dk/openapi  |
 | DEMO | Report | https://jord-report.demo.miljoeportal.dk/ |
 | DEMO | Geoserver WMS | https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities  |
 | DEMO | Geoserver WFS | https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
+| DEMO | Public Parcel API | ? |
 | PROD | REST | https://jord-api.miljoeportal.dk/ |
 | PROD | Swagger | https://jord-api.miljoeportal.dk/swagger/ |
 | PROD | API Document | https://jord-api.miljoeportal.dk/openapi  |
 | PROD | Report | https://jord-report.miljoeportal.dk/ |
 | PROD | Geoserver WMS | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities  |
 | PROD | Geoserver WFS | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
+| PROD | Public Parcel API | ? |
 
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
 
