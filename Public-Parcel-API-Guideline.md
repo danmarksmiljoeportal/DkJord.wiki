@@ -1,15 +1,19 @@
 ## Introduction
-Get Parcel Information
 
-[Endpoint](https://github.com/danmarksmiljoeportal/DkJord/wiki#:~:text=PROD-,Public%20Parcel%20API,-%3F)
-Method: Get
+Function:
+* Get Parcel Information
+
+Endpoints
+* https://jord-public-api.test.miljoeportal.dk/
+* https://jord-public-api.demo.miljoeportal.dk/
+* https://jord-public-api.miljoeportal.dk/
 
 Examples: 
 * https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
 * https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
 * https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
 
-## Requirement
+## Configuration
 
 ## Input Object
 | Attribute | Type | Description |
