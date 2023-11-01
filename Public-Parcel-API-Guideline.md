@@ -4,6 +4,11 @@ Get Parcel Information
 [Endpoint](https://github.com/danmarksmiljoeportal/DkJord/wiki#:~:text=PROD-,Public%20Parcel%20API,-%3F)
 Method: Get
 
+Examples: 
+https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
+https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
+https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
+
 ## Requirement
 
 ## Input Object
