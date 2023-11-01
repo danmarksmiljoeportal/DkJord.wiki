@@ -5,9 +5,9 @@ Get Parcel Information
 Method: Get
 
 Examples: 
-https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
-https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
-https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
 
 ## Requirement
 
