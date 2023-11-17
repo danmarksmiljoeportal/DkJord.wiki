@@ -6,6 +6,8 @@ Extract one record per location having at least one StatusDeclarationXGeometry f
 ## WFS example of data
 https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_Lokaliteter&maxFeatures=5
 
+https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_Lokaliteter&maxFeatures=5&CQL_Filter=Lokalitetsnr=%27101-00030%27
+
 ### Columns
 
 | Name | Type | Data source |  
