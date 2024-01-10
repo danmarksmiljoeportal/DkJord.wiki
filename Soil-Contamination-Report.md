@@ -177,7 +177,7 @@ The detail table will have many sub sections:
 
 ### Sub-section: Hjemmel.
 
-Shows legal basis as {Hjemmel Value} from the note &lt;dmp:Hjemmel&gt; from the OMR_PAABUD xml string above. 
+Shows legal basis as {Hjemmel Value} from the node &lt;dmp:Hjemmel&gt; from the OMR_PAABUD xml string above. 
 
 |Hjemmel                           |Påbud er meddelt af kommunen med hjemmel i jordforureningslovens {Hjemmel Value} |
 |:---------------------------------|:--------------------------------------------------------------------------------|
