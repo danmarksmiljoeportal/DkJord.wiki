@@ -38,7 +38,7 @@ The text above the map is hardcoded. The map itself is generated through contact
 - The two map shapes in UI called "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD in [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
 The map image is generated through several steps:
-1. The Parcel shape is collected from [Datafordeler](https://services.datafordeler.dk/Matrikel/MatrikelGaeldendeOgForeloebigWFS/) using the elav and matrnr variables.
+1. The Parcel shape is collected from [Datafordeler](https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/) using the elav and matrnr variables.
 2. Using the Shape, the system calculates a Bounding Box that covers an area around the Parcel area, with a little buffering.
 3. The Bounding Box is sent to [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms) to generate a background image.
 4. The Parcel shape (border lines) is converted to an overlay image.
