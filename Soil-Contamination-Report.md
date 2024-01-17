@@ -33,7 +33,7 @@ Shows the parcel's information found with the provided elav and matrnr values of
 ## Section: Kort
 The text above the map is hardcoded. The map itself is generated through contacting various services:
 - The background map is from [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms).
-- The parcel shape is extracted from [Dataforsyningen](https://api.dataforsyningen.dk/service) based on elav and matrnr values of URL
+- The parcel shape is extracted from [Datafordeler](https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/) based on elav and matrnr values of URL
 - The pollution areas shown on the map in the vicinity of the parcel are from _All Status Declarations_ (meaning they are **not only** the ones specifically relevant to the Parcel but also others close by) 
 - The two map shapes in UI called "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD in [DAI WFS](https://arealinformation.test.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
 
