@@ -1,5 +1,5 @@
 This page explains all data tables and columns in the DKJord database.
-![Database Diagram](https://github.com/danmarksmiljoeportal/DkJord/blob/master/dbdiagram.png)
+![Database Diagram](https://github.com/danmarksmiljoeportal/DkJord/blob/master/jorddb.png)
 
 ### Table: [dbo].[BranchGroupCode]
 Purpose: Specifies the type of industry that is occurring on the location.
