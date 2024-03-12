@@ -2,7 +2,7 @@
 
 Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 
-The sample app does a full authorization flow (OIDC/OAuth2) and then makes a request to [DKJord API (Test)](https://jord-api.test.miljoeportal.dk/). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials for the authorization.
+The sample app does a full authorization flow (OIDC/OAuth2) and then makes a request to [DKJord API (Test)](https://jord-api.test.miljoeportal.dk/). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials for the authorization as well as users to test logging in to the API.
 
 ## How to generate C# API Client from swagger via NSwagStudio
 With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
