@@ -69,12 +69,11 @@ Below is an example of an output object:
 Retrieve the complete Stancode 1008 list containing parameter values used to qualify pollution components.
 
 Examples: 
-* POST https://jord-public-api.test.miljoeportal.dk/api/GetSc1008
-* POST https://jord-public-api.demo.miljoeportal.dk/api/GetSc1008
-* POST https://jord-public-api.miljoeportal.dk/api/GetSc1008
+* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/GetSc1008
+* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/GetSc1008
+* PROD: POST https://jord-public-api.miljoeportal.dk/api/GetSc1008
 
-
-Connfiguration:
+Configuration:
 
 **Input Object**
 | Attribute | Type | Description |
@@ -117,3 +116,26 @@ Below is an example of an output object:
     "total": 2
 }
 ```
+## Function: Convert Standat to Stancode
+Makes it possible to send a Standat value and get its mapped Stancode value returned based on a mapping file existing in the Jord database between the two systems.
+
+Examples:
+* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/ConvertStandatToStancode/7
+* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/ConvertStandatToStancode/7
+* PROD: POST https://jord-public-api.miljoeportal.dk/apiConvertStandatToStancode/7
+
+Configuration:
+
+**Input Object**
+| Attribute | Type | Description |
+| -- | -- | -- |
+| Standat | string | Standat value to be converted to a Stancode value |
+
+Below is an example of an output object:
+
+```
+{
+    "stancode": 1
+}
+```
+Notice: If 'stancode: -1', it means there are no corresponding Stancode mappings for the provided input.
