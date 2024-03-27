@@ -1,19 +1,21 @@
 ## Introduction
 
-Function:
-* Get Parcel Information
+The Public API endpoint offers a number of public methods that do not require any form of authentication.
 
-Endpoints
-* https://jord-public-api.test.miljoeportal.dk/
-* https://jord-public-api.demo.miljoeportal.dk/
-* https://jord-public-api.miljoeportal.dk/
+Endpoint for different environments:
+* TEST: https://jord-public-api.test.miljoeportal.dk/
+* DEMO: https://jord-public-api.demo.miljoeportal.dk/
+* PROD: https://jord-public-api.miljoeportal.dk/
+
+## Function: Get Parcel Information
+Retrieve soil contamination information for specific parcels.
 
 Examples: 
 * https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
 * https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
 * https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
 
-## Configuration
+Connfiguration:
 
 **Input Object**
 | Attribute | Type | Description |
