@@ -139,3 +139,27 @@ Below is an example of an output object:
 }
 ```
 Notice: If 'stancode: -1', it means there are no corresponding Stancode mappings for the provided input.
+
+## Function: Convert Stancode to Standat
+Makes it possible to send a Stancode value and get its mapped Standat value returned based on a mapping file existing in the Jord database between the two systems.
+
+Examples: 
+* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/ConvertStancodeToStandat/8
+* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/ConvertStancodeToStandat/8
+* TEST: POST https://jord-public-api.miljoeportal.dk/api/ConvertStancodeToStandat/8
+
+Configuration:
+
+**Input Object**
+| Attribute | Type | Description |
+| -- | -- | -- |
+| Stancode | Int | Stancode value to be converted to a Standat value |
+
+Below is an example of an output object:
+
+```
+{
+    "standat": "8"
+}
+```
+Notice: If 'standat: -1', it means there are no corresponding Standat mappings for the provided input.
