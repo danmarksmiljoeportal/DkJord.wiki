@@ -11,9 +11,9 @@ Endpoint for different environments:
 Retrieve soil contamination information for specific parcels.
 
 Examples: 
-* https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
-* https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
-* https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* POST https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* POST https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* POST https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
 
 Connfiguration:
 
@@ -62,5 +62,58 @@ Below is an example of an output object:
     }
   ],
   "total": 1
+}
+```
+
+## Function: Get Stancode1008
+Retrieve the complete Stancode 1008 list containing parameter values used to qualify pollution components.
+
+Examples: 
+* POST https://jord-public-api.test.miljoeportal.dk/api/GetSc1008
+* POST https://jord-public-api.demo.miljoeportal.dk/api/GetSc1008
+* POST https://jord-public-api.miljoeportal.dk/api/GetSc1008
+
+
+Connfiguration:
+
+**Input Object**
+| Attribute | Type | Description |
+| -- | -- | -- | 
+| ScCodes | Array | Array of Stancode values from Sc1008 list that you wish to retrieve detailed information for.  |
+| Take | Int | Max records to return in result. |
+
+Below is an example of an output object:
+
+```
+{
+    "items": [
+        {
+            "scKode": 1,
+            "beskrivelse": "Aske",
+            "øvrigBeskrivelse": "",
+            "stancodeGuidKey": "4f7a2d88-08ed-49af-8ba3-701574dc42c0",
+            "kodehenvisning": 1,
+            "henvisningsTypeNavn": "Valid",
+            "caSnr": "",
+            "sidstÆndretDato": "2017-04-24T00:00:00+00:00",
+            "oprettelsesDato": "2011-06-03T00:00:00+00:00",
+            "forældelsesDato": null,
+            "ansøger": "Ej oplyst - ej oplyst"
+        },
+        {
+            "scKode": 2,
+            "beskrivelse": "Vand",
+            "øvrigBeskrivelse": " ",
+            "stancodeGuidKey": "c2150bdb-e7e4-4e44-9297-3c46d2c11e7f",
+            "kodehenvisning": 2,
+            "henvisningsTypeNavn": "Valid",
+            "caSnr": "7732-18-5",
+            "sidstÆndretDato": "2023-05-11T00:00:00+00:00",
+            "oprettelsesDato": "2011-06-03T00:00:00+00:00",
+            "forældelsesDato": null,
+            "ansøger": "Ej oplyst - ej oplyst"
+        }
+    ],
+    "total": 2
 }
 ```
