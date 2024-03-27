@@ -9,7 +9,7 @@ On Dkjord system, there is an event hub publishing events once a location is cre
 ### Fetching data from Dkjord via APIs
 Beside the subscription to event hub, grundrisk also need to call APIs to Dkjord to fetch data related to location, those are:
 - Get location data, by calling API: 
-  - GET https://dkjord-api.{environment}.miljoeportal.dk/api/Locations/{location number}?projectIndicator=true&currentTargetAreaIndicator=true&currentUseIndicator=false&parcelIndicator=false&plannedActionIndicator=false&pollutantIndicator=true&pollutionCauseIndicator=true&projectPhaseIndicator=true&section8AutorizationIndicator=false&statusDeclarationIndicator=true
+  - GET https://dkjord-api.{environment}.miljoeportal.dk/api/Locations/{locationNumber}?projectIndicator=true&currentTargetAreaIndicator=true&currentUseIndicator=false&parcelIndicator=false&plannedActionIndicator=false&pollutantIndicator=true&pollutionCauseIndicator=true&projectPhaseIndicator=true&section8AutorizationIndicator=false&statusDeclarationIndicator=true
 - Get the landfill activity codes via API: 
   - GET https://dkjord-api.{environment}.miljoeportal.dk/api/locations/landfills/activities
 - Get the landfill pollution cause codes via API:
