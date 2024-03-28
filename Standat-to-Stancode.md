@@ -13,4 +13,5 @@ Stage 3 will be that Grundrisk/Screening change from using Standat to using Stan
 Stage 4 will be that DKJord removes Standat from all methods.
 
 Stage 1 is currently planned to be released with DKJord version 24.2 (May 20, 2024). 
-`This may although be postponed if the development team before this date are not sent a complete mapping list between all currently used Standat values to distinct Stancode values. No 'one-to-many' conversions - either way - must exist in the mapping file. If Standat plans to merge parameters, this must happen in the source system and not as part of the mapping file definition. An alternative is to map duplicates to custom Stancode values and then have the cleanup process executed with a later version.`
+
+`This may although be postponed if the development team before this date are not sent a complete mapping list between all currently used Standat values to distinct Stancode values. No 'one-to-many' conversions - either way - can exist in the mapping file. If external data providers plan to merge parameters, this must happen in the source system and not as part of the mapping file definition. If such a situation arises, the data provider should map duplicates to custom Stancode values and then have the cleanup process executed during a later version within its own database.
