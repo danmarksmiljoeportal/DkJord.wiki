@@ -15,3 +15,9 @@ Stage 4 will be that DKJord removes Standat from all methods.
 Stage 1 is currently planned to be released with DKJord version 24.2 (May 20, 2024). 
 
 `This may although be postponed if the development team before this date are not sent a complete mapping list between all currently used Standat values to distinct Stancode values. No 'one-to-many' conversions - either way - can exist in the mapping file. If external data providers plan to merge parameters, this must happen in the source system and not as part of the mapping file definition. If such a situation arises, the data provider should map duplicates to custom Stancode values and then have the cleanup process executed during a later version within its own database.`
+
+## DKJord Stage 1 Changes
+
+DKJord has already prepared the endpoint changes even if it has yet to receive the mapping file. This should enable external system developers to prepare the code on their end in connection with Stage 2 and 3.
+
+The existing REST methods that have been updated in connection with these changes can be found on the TEST environment already. Please refer to the following page for the TEST endpoints: 
