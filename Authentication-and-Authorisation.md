@@ -1,13 +1,9 @@
 The DKJord API is user specific, i.e. the scope of commands and queries are determined by the user's organization specified in the attached access token.
 
 ## Security and Authorization 
-The DKJord REST API is secured using Danmarks Miljøportal's identity provider, that requires a set of client credentials. Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
+The DKJord REST API is secured using Code Flow against Danmarks Miljøportal's identity provider. This requires you to have a user registered. Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get a user for authorization. You will need a user for both the TEST and the PRODUCTION environments to ensure your integration works fully.
 
-In order to communicate with the api, the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production.
-
-You will need the role DKJordlaes, dkjordvedligehold, DKJordSlet in order to access the endpoint. To read more on each role and what specific rights they grant you, please review the [Roles WIKI page](https://github.com/danmarksmiljoeportal/DkJord/wiki/Roles).
-
-Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
+The users will need the roles DKJordlaes, DKjordvedligehold, and/or DKJordSlet in order to access the endpoint. To read more on each role and what specific rights they grant you, please review the [Roles WIKI page](https://github.com/danmarksmiljoeportal/DkJord/wiki/Roles).
 
 ## Authorization
 
