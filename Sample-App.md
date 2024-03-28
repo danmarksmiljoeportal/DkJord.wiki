@@ -1,10 +1,12 @@
 # 1. Setup and generate Jord Api Client code
 
-Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
+Sample app - Source code: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
 
-The sample app does a full authorization flow (OIDC/OAuth2) and then makes a request to [DKJord API (Test)](https://jord-api.test.miljoeportal.dk/). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials (Identify connection (Integration) with the information:  `authority`, `client id` and `client secret`, `redirectUri (https://127.0.0.1:7890)`) for the authorization as well as User Accounts with necessary roles for testing the full login process.
+The sample app is consuming full authorization flow (OIDC/OAuth2) on user authentication and DKJord Api client to make requests to DKJord API (Test) https://jord-api.test.miljoeportal.dk/. For setting DKJord Api client up, you should contact Danmarks Miljøportal's support at [support@miljoeportal.dk](mailto:support@miljoeportal.dk) to get client credential info. It comprises `authority`, `client id`, `client secret`, `redirectUri`. This info will be set up in detail as the guideline at section 2.
 
-## How to generate C# API Client from swagger via NSwagStudio
+In the sample app, developers can utilize third party tools to generate API clients with many endpoints, which take more time when you make it manually. We suggest NSwagStudio as utilization tool to do that. The following sub content is a guideline for generating C# API Client from Swagger via NSwagStudio.
+
+## Generate C# API Client from swagger via NSwagStudio
 With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
 - Download NSwagStudio and document at here: https://github.com/RicoSuter/NSwag/wiki/NSwagStudio
 - After installing, use the `config.nswag` file in `Dmp.Jord.Integration.Sample.Rest` folder to generate API Client. If the config.nswag file is not latest, you can go to the openapi document page (eg. https://dkjord-api.test.miljoeportal.dk/openapi) and download the latest config file.
