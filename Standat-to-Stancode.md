@@ -25,7 +25,7 @@ The existing REST methods that have been updated in connection with these change
 The methods and objects that have been changed are:
 | Method | Object | Change |
 | --- | --- | --- |
-| ? | ? | ? |
+| GET / api / locations | Pollutans | Now contains attribute {Stancode1008} |
 
 We have also prepared a number of public functions that external systems can call in order to map from Standat to Stancode or Stancode to Standat as well as return Stancode values. Please go this page to read more: https://github.com/danmarksmiljoeportal/DkJord/wiki/Public-API-Guideline
 The functions to look at are:
