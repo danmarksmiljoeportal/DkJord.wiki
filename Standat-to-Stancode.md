@@ -20,4 +20,17 @@ Stage 1 is currently planned to be released with DKJord version 24.2 (May 20, 20
 
 DKJord has already prepared the endpoint changes even if it has yet to receive the mapping file. This should enable external system developers to prepare the code on their end in connection with Stage 2 and 3.
 
-The existing REST methods that have been updated in connection with these changes can be found on the TEST environment already. Please refer to the following page for the TEST endpoints: 
+The existing REST methods that have been updated in connection with these changes can be found on the TEST environment already. Please refer to the following page for the TEST endpoints: https://github.com/danmarksmiljoeportal/DkJord/wiki
+
+The methods and objects that have been changed are:
+| Method | Object | Change |
+| --- | --- | --- |
+| ? | ? | ? |
+
+We have also prepared a number of public functions that external systems can call in order to map from Standat to Stancode or Stancode to Standat as well as return Stancode values. Please go this page to read more: https://github.com/danmarksmiljoeportal/DkJord/wiki/Public-API-Guideline
+The functions to look at are:
+- Get Stancode1008
+- Convert Standat to Stancode
+- Convert Stancode to Standat
+
+
