@@ -6,6 +6,5 @@ When logging in, it will test that the CVR in your token exists as an organizati
 - If it does not, you will be restricted access.
 - If you do, you will get access to a page where you can update the contact information for your authority.
 
-The required role for accessing this site is:
-- A
+
 
