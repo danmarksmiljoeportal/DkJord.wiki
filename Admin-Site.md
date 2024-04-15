@@ -2,14 +2,22 @@ The Admin site allows municipalities and regions to update their contact informa
 
 You can find the links for the admin site on the different environments on [this page](https://github.com/danmarksmiljoeportal/DkJord/wiki).
 
-When logging in, it will test that your organization code exists as a region code or municipality code in the database.
-- Claim type: http/www.miljoeportal.dk/organizationNumber
-- If it does not, you will be restricted access.
-- If you do, you will get access to a page where you can update the contact information for your authority.
+When logging in, it will test that you have the necessary access. If you do, you will get access to a page where you can update the contact information for your authority.
+
+The checks it will make are:
+
+Your organization code must exist as a region code or municipality code in the database.
+- Claim type: http://www.miljoeportal.dk/organizationNumber
+
+You will also need the role miljoe_jordforurening_attest_kontaktinfo before you can edit your organizations information:
+- Claim type: http://www.miljoeportal.dk/roles
+
+Finally, the following other claim types with values should exist in your token:
+- Claim type: http://www.miljoeportal.dk/givenName
+- Claim type: http://www.miljoeportal.dk/userPrincipalName
+- Claim type: urn:oid:2.5.4.4
 
 
-You will also need the following role before you can edit your organizations information:
-<img width="554" alt="image" src="https://github.com/danmarksmiljoeportal/DkJord/assets/33823923/499d2066-437c-4481-a34f-fbbf02ef6687">
 
-Finally, you will need a value for userPrincipalName fx.
+Other claim types that should also exist in yo
 <img width="897" alt="image" src="https://github.com/danmarksmiljoeportal/DkJord/assets/33823923/ea8d1db6-59d3-40c0-a6a5-c244917892db">
