@@ -2,10 +2,11 @@ The Admin site allows municipalities and regions to update their contact informa
 
 You can find the links for the admin site on the different environments on [this page](https://github.com/danmarksmiljoeportal/DkJord/wiki).
 
-When logging in, it will test that the CVR in your token exists as an organization in the database.
+When logging in, it will test that your organization code exists as a region code or municipality code in the database.
+- Claim type: http/www.miljoeportal.dk/organizationNumber
 - If it does not, you will be restricted access.
 - If you do, you will get access to a page where you can update the contact information for your authority.
-<img width="897" alt="image" src="https://github.com/danmarksmiljoeportal/DkJord/assets/33823923/671b64c3-f544-4285-b6fe-f13c39518ce5">
+
 
 You will also need the following role before you can edit your organizations information:
 <img width="554" alt="image" src="https://github.com/danmarksmiljoeportal/DkJord/assets/33823923/499d2066-437c-4481-a34f-fbbf02ef6687">
