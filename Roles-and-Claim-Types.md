@@ -7,6 +7,7 @@ This section contains the claim types and values that access tokens may contain 
 | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name | 350test ​| Yes | The user that is registered as data creator/editor |
 | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn | michael@rangstrup.com ​| Yes | The user email that is registered as data creator/editor |
 | http://schemas.xmlsoap.org/claims/RegionsKode | 1081, 1082...| Yes ​| We must know context org always |
+| http://schemas.xmlsoap.org/claims/KommuneNummer | 400, ... | No | We need this when user is from Bornholm |
 
 # 2. Roles
 All roles we have in DkJord: DKJordLaes, DKJordVedligehold, DKJordSlet.
