@@ -15,7 +15,7 @@ Examples:
 * POST https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
 * POST https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
 
-Connfiguration:
+Configuration:
 
 **Input Object**
 | Attribute | Type | Description |
