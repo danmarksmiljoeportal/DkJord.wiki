@@ -11,9 +11,9 @@ Endpoint for different environments:
 Retrieve soil contamination information for specific parcels.
 
 Examples: 
-* POST https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
-* POST https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
-* POST https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* PROD: POST https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
 
 Configuration:
 
