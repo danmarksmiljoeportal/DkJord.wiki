@@ -13,6 +13,7 @@ The report contacts several external services in order to create the final outpu
 * https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms
 * https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/1.0.0/
 * https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows
+* https://mapimageservice.miljoeportal.dk/api/MapImageFunc
 
 The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a Parcel's pollution status. Status Declarations are extracted in two different ways in the report, depending on the context in which they are to be used:
 * _All Status Declarations_ refer to the total array of Status Declarations (and geometries thereof) which are supplied to DKJord from the Regions as part of the Location objects.
@@ -45,7 +46,7 @@ The map image is generated through several steps:
 4. The Parcel shape (border lines) is converted to an overlay image.
 5. We will query the DKJord database to get shapes for all _All Status Declarations_ within the Bounding Box that are tagged to be one of the various relevant statuses ("Udgået Efter Kortlægning", "Udgået Før Kortlægning", "Jordforurening V2", "F0 Nuanceret", "F1 Nuanceret", "F2 Nuanceret", "Jordforurening V1", or "Lokaliseret (uafklaret)". These correspond to the mapping you can find in the next Section: Forureningsstatus. They are mapped to _All Status Declarations_ in DKJord database table [dbo].[StatusDeclarationCode] where [CodeType]=1.
 6. We will query the [DAI WFS](https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows) service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD.
-7. We will take the data from step 3, 4, 5, 6 and 7 and send to the Map Image Service to generate the map image insert. 
+7. We will take the data from step 3, 4, 5, 6 and 7 and send to the [Map Image Service](https://mapimageservice.miljoeportal.dk/api/MapImageFunc) to generate the map image insert. 
 
 Next to the map image is inserted a hardcoded "Legend" image that will explain the shapes shown on the map.
 
