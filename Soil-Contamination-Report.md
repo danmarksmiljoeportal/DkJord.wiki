@@ -12,7 +12,7 @@ In order to generate a report, you need to insert parcel information into a fixe
 The report contacts several external services in order to create the final output. If any of the external services are down, the report will fail and show an error messages. The external services being contacted are:
 * https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms
 * https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/1.0.0/
-* https://arealinformation.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer
+* https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows
 
 The report consists of several sections that draw upon information from the Parcel and the Locations and Status Declarations (pollution areas) that are the background data that decided a Parcel's pollution status. Status Declarations are extracted in two different ways in the report, depending on the context in which they are to be used:
 * _All Status Declarations_ refer to the total array of Status Declarations (and geometries thereof) which are supplied to DKJord from the Regions as part of the Location objects.
