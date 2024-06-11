@@ -35,7 +35,8 @@ The text above the map is hardcoded. The map itself is generated through contact
 - The background map is from [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms).
 - The parcel shape is extracted from [Datafordeler](https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/) based on elav and matrnr values of URL
 - The pollution areas shown on the map in the vicinity of the parcel are from _All Status Declarations_ (meaning they are **not only** the ones specifically relevant to the Parcel but also others close by) 
-- The two map shapes in UI called "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD in [DAI WFS](https://arealinformation.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer).
+- The two map shapes in UI called "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD in [DAI WFS](https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows).
+- The Map Image is generated via the Map Image Service: 
 
 The map image is generated through several steps:
 1. The Parcel shape is collected from [Datafordeler](https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/) using the elav and matrnr variables.
@@ -43,9 +44,8 @@ The map image is generated through several steps:
 3. The Bounding Box is sent to [Datafordeler](https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms) to generate a background image.
 4. The Parcel shape (border lines) is converted to an overlay image.
 5. We will query the DKJord database to get shapes for all _All Status Declarations_ within the Bounding Box that are tagged to be one of the various relevant statuses ("Udgået Efter Kortlægning", "Udgået Før Kortlægning", "Jordforurening V2", "F0 Nuanceret", "F1 Nuanceret", "F2 Nuanceret", "Jordforurening V1", or "Lokaliseret (uafklaret)". These correspond to the mapping you can find in the next Section: Forureningsstatus. They are mapped to _All Status Declarations_ in DKJord database table [dbo].[StatusDeclarationCode] where [CodeType]=1.
-6. We will query the [DAI WFS](https://arealinformation.miljoeportal.dk/gis/services/DAIdb/MapServer/WFSServer) service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD.
-7. We will convert the shapes from step 5 and 6 above into an image. 
-6. We then merge the images from step 3,4 and 7 into the final shown map.
+6. We will query the [DAI WFS](https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows) service to get shapes for "Påbud - Aktiv" and "Påbud - længerevarende vilkår" are from the theme OMR_PAABUD.
+7. We will take the data from step 3, 4, 5, 6 and 7 and send to the Map Image Service to generate the map image insert. 
 
 Next to the map image is inserted a hardcoded "Legend" image that will explain the shapes shown on the map.
 
