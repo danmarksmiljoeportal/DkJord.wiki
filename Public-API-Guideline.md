@@ -2,10 +2,8 @@
 
 The Public API endpoint offers a number of public methods that do not require any form of authentication.
 
-Endpoint for different environments:
-* TEST: https://jord-public-api.test.miljoeportal.dk/
-* DEMO: https://jord-public-api.demo.miljoeportal.dk/
-* PROD: https://jord-public-api.miljoeportal.dk/
+## Function: Generate PDF Report with Soil Contamination Reports for BFE Number or Array of Parcels
+Initiates the async generation of a PDF report containing soil contamination reports for multiple parcels.
 
 ## Function: Get Parcel Information
 Retrieve soil contamination information for specific parcels.
