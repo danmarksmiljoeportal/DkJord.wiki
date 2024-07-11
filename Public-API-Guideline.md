@@ -5,6 +5,18 @@ The Public API endpoint offers a number of public methods that do not require an
 ## Function: Generate PDF Report with Soil Contamination Reports for BFE Number or Array of Parcels
 Initiates the async generation of a PDF report containing soil contamination reports for multiple parcels.
 
+Examples:
+TEST: POST https://jrd-test-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+DEMO: POST https://jrd-demo-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+PROD: POST https://jrd-prod-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+
+It is also possible to send an array of Parcels instead of a BFE number.
+
+Example for TEST:
+`curl --location 'https://jrd-test-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE' \
+--header 'Content-Type: application/json' \
+--data '{"bfe": 9432804, "elavMat": [ {"elav": 380151, "matrnr": "10a"} ]}'`
+
 ## Function: Get Parcel Information
 Retrieve soil contamination information for specific parcels.
 
