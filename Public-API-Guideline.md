@@ -2,20 +2,45 @@
 
 The Public API endpoint offers a number of public methods that do not require any form of authentication.
 
-## Function: Generate PDF Report with Soil Contamination Reports for BFE Number or Array of Parcels
+## Function: Generate PDF Report with Soil Contamination Results for BFE Number or Array of Parcels
 Initiates the async generation of a PDF report containing soil contamination reports for multiple parcels.
 
 Examples:
-TEST: POST https://jrd-test-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
-DEMO: POST https://jrd-demo-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
-PROD: POST https://jrd-prod-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+* TEST: https://jrd-test-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+* DEMO: https://jrd-demo-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+* PROD: https://jrd-prod-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
 
-It is also possible to send an array of Parcels instead of a BFE number.
+It is also possible to send an array of Parcels instead or together with a BFE number using POST requests.
 
 Example for TEST:
 `curl --location 'https://jrd-test-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE' \
 --header 'Content-Type: application/json' \
---data '{"bfe": 9432804, "elavMat": [ {"elav": 380151, "matrnr": "10a"} ]}'`
+--data '{"bfe": 9432804, "elavMat": [ {"elav": 380151, "matrnr": "10a"}, {"elav": 2006552, "matrnr": "7000df"} ]}'`
+
+Example for DEMO:
+`curl --location 'https://jrd-demo-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE' \
+--header 'Content-Type: application/json' \
+--data '{"bfe": 9432804, "elavMat": [ {"elav": 380151, "matrnr": "10a"}, {"elav": 2006552, "matrnr": "7000df"} ]}'`
+
+Example for PROD:
+`curl --location 'https://jrd-prod-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE' \
+--header 'Content-Type: application/json' \
+--data '{"bfe": 9432804, "elavMat": [ {"elav": 380151, "matrnr": "10a"}, {"elav": 2006552, "matrnr": "7000df"} ]}'`
+
+Below is an example of an output object.
+`{
+  "requestId": "2852527e-4c97-47f9-8595-1927337cad8a"
+}`
+
+You must use the returned requestID to get the status of report generation and link to the report. The process of generating a report may take a few minutes, depending on size and how busy the service is, so it is best if you implement also an async-friendly UX in the relying system. This could fx be sending the report to requestor by email when it is ready.
+
+## Function: Get Status of PDF Report with Soil Contamination Results
+Use the requestId you got from the prior method to get the status of the report being generated. You will either be informed that the processing resulted in an error, is still processing, or has completed processing. When it has completed processing, the response will include a URL from which the report can be downloaded. Please notice that the report will be deleted within one week.
+
+Examples:
+* TEST: https://jrd-test-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
+* DEMO: https://jrd-demo-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
+* PROD: https://jrd-prod-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
 
 ## Function: Get Parcel Information
 Retrieve soil contamination information for specific parcels.
