@@ -36,12 +36,24 @@ Below is an example of an output object.
 You must use the returned requestID to get the status of report generation and link to the report. The process of generating a report may take a few minutes, depending on size and how busy the service is, so it is best if you implement also an async-friendly UX in the relying system. This could fx be sending the report to requestor by email when it is ready.
 
 ## Function: Get Status of PDF Report with Soil Contamination Results
-Use the requestId you got from the prior method to get the status of the report being generated. You will either be informed that the processing resulted in an error, is still processing, or has completed processing. When it has completed processing, the response will include a URL from which the report can be downloaded. Please notice that the report will be deleted within one week.
+Use the requestId you got from the prior method to get the status of the report being generated. You will either be informed that the processing failed, is ongoing, or has completed. When it has completed processing, the response will include a URL from which the report can be downloaded. Please notice that the report will be deleted within one week.
 
 Examples:
 * TEST: https://jrd-test-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
 * DEMO: https://jrd-demo-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
 * PROD: https://jrd-prod-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
+
+Below is an example of a **Completed Processing** output object.
+
+`{"requestId":"c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd","status":"Success","elavMat":[{"cadastralDistrictIdentifier":"360151","landParcelIdentifier":"28e"},{"cadastralDistrictIdentifier":"360151","landParcelIdentifier":"28r"},{"cadastralDistrictIdentifier":"360451","landParcelIdentifier":"2a"},{"cadastralDistrictIdentifier":"360451","landParcelIdentifier":"2n"},{"cadastralDistrictIdentifier":"360451","landParcelIdentifier":"2o"},{"cadastralDistrictIdentifier":"360451","landParcelIdentifier":"2r"},{"cadastralDistrictIdentifier":"360457","landParcelIdentifier":"1ae"},{"cadastralDistrictIdentifier":"360457","landParcelIdentifier":"1z"}],"link":"https://jrdtestmediasto.blob.core.windows.net/pdfreports/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd.pdf?sv=2019-02-02&sr=b&sig=rJp207lIOlwESRQvOjGIClZDebC%2F4Y9GTmlf9Bsy2RM%3D&se=2024-07-11T04%3A51%3A56Z&sp=r","error":null}`
+
+Below is an example of a **Failed** output object:
+
+`{"requestId":"4b4f9bd5-333e-42bb-bd33-c266d9b3f49b","status":"Failed","elavMat":[],"link":null,"error":"BFE must contain at least 1 elav+matrnr"}`
+
+Below is an example of an **Ongoing** output object:
+
+`{"requestId":"f412eb82-8b5b-4860-bba8-e7e8ed035f76","status":"InProgress","elavMat":[{"cadastralDistrictIdentifier":"1020251","landParcelIdentifier":"14cu"}],"link":null,"error":null}`
 
 ## Function: Get Parcel Information
 Retrieve soil contamination information for specific parcels.
