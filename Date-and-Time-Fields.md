@@ -1,4 +1,0 @@
-- this page contains overview of
--- what datetime fields exist
--- examples logic for handling date fields that are using datetime data type
--- how to handle timezone and how to use UTC
