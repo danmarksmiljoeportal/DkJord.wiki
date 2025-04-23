@@ -19,5 +19,5 @@ Finally, the following other claim types with values should exist in your token:
 
 
 
-Other claim types that should also exist in yo
+Other claim types that should also exist in your token.
 <img width="897" alt="image" src="https://github.com/danmarksmiljoeportal/DkJord/assets/33823923/ea8d1db6-59d3-40c0-a6a5-c244917892db">
