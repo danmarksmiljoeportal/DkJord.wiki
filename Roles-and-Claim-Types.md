@@ -1,5 +1,13 @@
-# 1. Claim 
-This section contains the claim types and values that access tokens may contain and which the system expects.
+# 1. System roles with Identity Provider (BS2)
+There are just two possible roles that can be set in the Identity Provider. These two "Identity Provider" (IdP) roles are transformed into two different "System" roles when token is sent to the DKJord API.
+
+| IdP Role | System Role |
+|--|--|
+| miljoe_jordforurening_laes | DKJordLaes |
+| miljoe_jordforurening_reg | DKJordVedligehold <br> DKJordSlet |
+
+# 2. Claims in token 
+This section contains the claim types and values that access tokens may contain and which the system expects. For roles before role transformation at Identity Provider, please see section 1 above.
 
 | Claim Type | Value examples | Required | Purpose |
 |--|--|--|--|
