@@ -11,11 +11,11 @@ This section contains the claim types and values that access tokens may contain 
 
 | Claim Type | Value examples | Required | Purpose |
 |--|--|--|--|
-| http://www.miljoeportal.dk/roles | DKJordLaes, DKJordVedligehold, DKJordSlet | Yes ​| (before 25.2) Defines access rights and at least one role is needed |
-| http://www.miljoeportal.dk/roles | miljoe_jordforurening_laes, miljoe_jordforurening_reg | Yes ​| (from 25.2) Defines access rights and at least one role is needed |
+| http://www.miljoeportal.dk/roles | `DKJordLaes`, `DKJordVedligehold`, `DKJordSlet` | Yes ​| (before 25.2) Defines access rights and at least one role is needed |
+| http://www.miljoeportal.dk/roles | `miljoe_jordforurening_laes`, `miljoe_jordforurening_reg` | Yes ​| (from 25.2) Defines access rights and at least one role is needed |
 | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name | 350test ​| Yes | The user that is registered as data creator/editor |
 | http://www.miljoeportal.dk/userPrincipalName | michael@rangstrup.com ​| Yes | The user reference (often email) that is registered as data creator/editor |
-| http://schemas.xmlsoap.org/claims/RegionsKode | 1081, 1082...| Yes ​| We must know context org always |
+| http://schemas.xmlsoap.org/claims/RegionsKode | 1081, 1082...| Yes ​| We must know context region always |
 | http://schemas.xmlsoap.org/claims/KommuneNummer | 400, ... | No | We need this when user is from Bornholm |
 
 # 2. Roles
