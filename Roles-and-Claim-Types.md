@@ -43,19 +43,19 @@ Roles in DKJord:
 |ClaimController	|GET api/claims	                        |Yes	                        | None                          |None                  |
 |	                |GET api/claims/userInfo	        |Yes	                        | None 	                        |None                  |
 |                       |                                       |                               |                               |                      |				
-|LocationController	|GET api/locations	                |Yes	                        | Read or miljoe_jordforurening_laes                   |None                  |
-|	                |GET api/locations/{locationReference}	|Yes	                        | Read or miljoe_jordforurening_laes	                        |None                  |
-|	                |GET api/locations/landfills		|Yes                            | Read or miljoe_jordforurening_laes                        |None                  |     
-|                   	|GET api/locations/landfills/activities	|Yes	                        | Read or miljoe_jordforurening_laes	                        |None                  |
-|	                |GET api/locations/landfills/pollutants	|Yes	                        | Read or miljoe_jordforurening_laes	                        |None                  |
-|                 	|GET api/locations/landfills/pollutioncauses	|Yes	                | Read or miljoe_jordforurening_laes	                        |None                  |
-|	                |POST api/locations	                |Yes	                        | Write	or miljoe_jordforurening_reg                        |Same RegionCode       |
-|                     	|PUT api/locations	                |Yes	                        | Write	or miljoe_jordforurening_reg 	                        |Same RegionCode       |
-|               	|DELETE api/locations	                |Yes	                        | Delete or miljoe_jordforurening_reg 	                |Same RegionCode       |
+|LocationController	|GET api/locations	                |Yes	                        | `DKJordLaes` or `miljoe_jordforurening_laes`                   |None                  |
+|	                |GET api/locations/{locationReference}	|Yes	                        | `DKJordLaes` or `miljoe_jordforurening_laes`	                        |None                  |
+|	                |GET api/locations/landfills		|Yes                            | `DKJordLaes` or `miljoe_jordforurening_laes`                        |None                  |     
+|                   	|GET api/locations/landfills/activities	|Yes	                        | `DKJordLaes` or `miljoe_jordforurening_laes`	                        |None                  |
+|	                |GET api/locations/landfills/pollutants	|Yes	                        | `DKJordLaes` or `miljoe_jordforurening_laes`	                        |None                  |
+|                 	|GET api/locations/landfills/pollutioncauses	|Yes	                | `DKJordLaes` or `miljoe_jordforurening_laes`	                        |None                  |
+|	                |POST api/locations	                |Yes	                        | `DKJordVedligehold` or `miljoe_jordforurening_reg`                        |Same RegionCode       |
+|                     	|PUT api/locations	                |Yes	                        | `DKJordVedligehold` or `miljoe_jordforurening_reg` 	                        |Same RegionCode       |
+|               	|DELETE api/locations	                |Yes	                        | `DKJordSlet` or `miljoe_jordforurening_reg` 	                |Same RegionCode       |
 |                       |                                       |                               |                               |                      |				
-|ParcelsLController	|GET api/parcels	                |Yes	                        | Read or miljoe_jordforurening_laes	                        |None                  |
-|                 	|GET api/parcels/histories	        |Yes	                        | Read or miljoe_jordforurening_laes	                        |None                  |
-|                     	|POST api/parcels	                |Yes	                        | Write or miljoe_jordforurening_reg 	                        |Same RegionCode       |
-|	                |DELETE api/parcels	                |Yes	                        | Delete or miljoe_jordforurening_reg 	                |Same RegionCode       |
+|ParcelsLController	|GET api/parcels	                |Yes	                        | `DKJordLaes` or `miljoe_jordforurening_laes`	                        |None                  |
+|                 	|GET api/parcels/histories	        |Yes	                        | `DKJordLaes` or `miljoe_jordforurening_laes`	                        |None                  |
+|                     	|POST api/parcels	                |Yes	                        | `DKJordVedligehold` or `miljoe_jordforurening_reg` 	                        |Same RegionCode       |
+|	                |DELETE api/parcels	                |Yes	                        | `DKJordSlet` or `miljoe_jordforurening_reg` 	                |Same RegionCode       |
 |                       |                                       |                               |                               |                      |								
 |SoilContaminationController	|POST api/soilContaminations	|No	                        | None	                        |None                  |
