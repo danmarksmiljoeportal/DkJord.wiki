@@ -14,7 +14,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Report | https://jord-report.udv.miljoeportal.dk/ |
 | UDV | Geoserver WMS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | UDV | Geoserver WFS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities |
-| UDV | Public Parcel API | https://jord-public-api.udv.miljoeportal.dk/ |
+| UDV | Public API | https://jord-public-api.udv.miljoeportal.dk/ |
 | UDV | Admin Site | https://admindkjord.udv.miljoeportal.dk/ |
 | TEST | REST | https://jord-api.test.miljoeportal.dk/ |
 | TEST | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
@@ -22,7 +22,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | TEST | Report | https://jord-report.test.miljoeportal.dk/ |
 | TEST | Geoserver WMS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | TEST | Geoserver WFS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
-| TEST | Public Parcel API | https://jord-public-api.test.miljoeportal.dk/ |
+| TEST | Public API | https://jord-public-api.test.miljoeportal.dk/ |
 | TEST | Admin Site | https://admindkjord.test.miljoeportal.dk/ |
 | DEMO | REST | https://jord-api.demo.miljoeportal.dk/ |
 | DEMO | Swagger | https://jord-api.demo.miljoeportal.dk/swagger/ |
@@ -30,7 +30,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | DEMO | Report | https://jord-report.demo.miljoeportal.dk/ |
 | DEMO | Geoserver WMS | https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities  |
 | DEMO | Geoserver WFS | https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
-| DEMO | Public Parcel API | https://jord-public-api.demo.miljoeportal.dk/ |
+| DEMO | Public API | https://jord-public-api.demo.miljoeportal.dk/ |
 | DEMO | Admin Site | https://admindkjord.demo.miljoeportal.dk/ |
 | PROD | REST | https://jord-api.miljoeportal.dk/ |
 | PROD | Swagger | https://jord-api.miljoeportal.dk/swagger/ |
@@ -38,7 +38,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | PROD | Report | https://jord-report.miljoeportal.dk/ |
 | PROD | Geoserver WMS | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities  |
 | PROD | Geoserver WFS | https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
-| PROD | Public Parcel API | https://jord-public-api.miljoeportal.dk/  |
+| PROD | Public API | https://jord-public-api.miljoeportal.dk/  |
 | PROD | Admin Site | https://admindkjord.miljoeportal.dk/ |
 
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
