@@ -14,7 +14,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Report | https://jord.udv.miljoeportal.dk/report |
 | UDV | Geoserver WMS | https://jord.udv.miljoeportal.dk/geo/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | UDV | Geoserver WFS | https://jord.udv.miljoeportal.dk/geo/ows?service=wfs&version=1.3.0&request=GetCapabilities |
-| UDV | Public API | https://jord-public-api.udv.miljoeportal.dk/ |
+| UDV | Public API | https://jord.udv.miljoeportal.dk/public/api/ |
 | UDV | Admin Site | https://admindkjord.udv.miljoeportal.dk/ |
 
 ## TEST
@@ -25,7 +25,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | TEST | Report | https://jord.test.miljoeportal.dk/report |
 | TEST | Geoserver WMS | https://jord.test.miljoeportal.dk/geo/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | TEST | Geoserver WFS | https://jord.test.miljoeportal.dk/geo/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
-| TEST | Public API | https://jord-public-api.test.miljoeportal.dk/ |
+| TEST | Public API | https://jord.test.miljoeportal.dk/public/api/ |
 | TEST | Admin Site | https://admindkjord.test.miljoeportal.dk/ |
 
 ## DEMO
