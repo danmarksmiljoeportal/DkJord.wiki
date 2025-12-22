@@ -9,15 +9,15 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | UDV | REST | http://jord.udv.miljoeportal.dk/api |
-| UDV | Swagger | https://jord-api.udv.miljoeportal.dk/swagger/ |
-| UDV | Report | https://jord-report.udv.miljoeportal.dk/ |
+| UDV | Swagger | http://jord.udv.miljoeportal.dk/api/swagger/ |
+| UDV | Report | https://jord.udv.miljoeportal.dk/report |
 | UDV | Geoserver WMS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | UDV | Geoserver WFS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities |
 | UDV | Public API | https://jord-public-api.udv.miljoeportal.dk/ |
 | UDV | Admin Site | https://admindkjord.udv.miljoeportal.dk/ |
 | TEST | REST | http://jord.test.miljoeportal.dk/api |
-| TEST | Swagger | https://jord-api.test.miljoeportal.dk/swagger/ |
-| TEST | Report | https://jord-report.test.miljoeportal.dk/ |
+| UDV | Swagger | http://jord.test.miljoeportal.dk/api/swagger/ |
+| UDV | Report | https://jord.test.miljoeportal.dk/report |
 | TEST | Geoserver WMS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | TEST | Geoserver WFS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
 | TEST | Public API | https://jord-public-api.test.miljoeportal.dk/ |
