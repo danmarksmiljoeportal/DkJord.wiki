@@ -6,6 +6,7 @@ The REST API has predictable resource-oriented URLs, accepts form-encoded reques
 
 You can learn more about using the REST service via Swagger or OpenAPI. You can find links to these below.
 
+## UDV
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | UDV | REST | https://jord.udv.miljoeportal.dk/api |
@@ -15,13 +16,21 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | UDV | Geoserver WFS | https://b0501-udv-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities |
 | UDV | Public API | https://jord-public-api.udv.miljoeportal.dk/ |
 | UDV | Admin Site | https://admindkjord.udv.miljoeportal.dk/ |
+
+## TEST
+| Environment | Type | Endpoint | 
+| ----------- | ---------------- |----| 
 | TEST | REST | https://jord.test.miljoeportal.dk/api |
-| UDV | Swagger | https://jord.test.miljoeportal.dk/api/swagger/ |
-| UDV | Report | https://jord.test.miljoeportal.dk/report |
+| TEST | Swagger | https://jord.test.miljoeportal.dk/api/swagger/ |
+| TEST | Report | https://jord.test.miljoeportal.dk/report |
 | TEST | Geoserver WMS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities |
 | TEST | Geoserver WFS | https://b0501-test-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
 | TEST | Public API | https://jord-public-api.test.miljoeportal.dk/ |
 | TEST | Admin Site | https://admindkjord.test.miljoeportal.dk/ |
+
+## DEMO
+| Environment | Type | Endpoint | 
+| ----------- | ---------------- |----| 
 | DEMO | REST | https://jord-api.demo.miljoeportal.dk/ |
 | DEMO | Swagger | https://jord-api.demo.miljoeportal.dk/swagger/ |
 | DEMO | API Document | https://jord-api.demo.miljoeportal.dk/openapi  |
@@ -30,6 +39,10 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | DEMO | Geoserver WFS | https://b0501-demo-arldgeo-app.azurewebsites.net/geoserver/ows?service=wfs&version=1.3.0&request=GetCapabilities  |
 | DEMO | Public API | https://jord-public-api.demo.miljoeportal.dk/ |
 | DEMO | Admin Site | https://admindkjord.demo.miljoeportal.dk/ |
+
+## PROD
+| Environment | Type | Endpoint | 
+| ----------- | ---------------- |----| 
 | PROD | REST | https://jord-api.miljoeportal.dk/ |
 | PROD | Swagger | https://jord-api.miljoeportal.dk/swagger/ |
 | PROD | API Document | https://jord-api.miljoeportal.dk/openapi  |
