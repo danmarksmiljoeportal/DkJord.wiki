@@ -4,9 +4,9 @@ In order to generate a report, you need to insert parcel information into a fixe
 
 | Environment | Url format | Url example | 
 | ----------- | ---------------- |----|
-| UDV  | https://jord-report.udv.miljoeportal.dk/?elav={elav}&matrnr={matrnr} | https://jord-report.udv.miljoeportal.dk/?elav=850551&matrnr=45ak |
-| TEST | https://jord-report.test.miljoeportal.dk/?elav={elav}&matrnr={matrnr}  | https://jord-report.test.miljoeportal.dk/?elav=850551&matrnr=45ak |
-| DEMO | https://jord-report.demo.miljoeportal.dk/?elav={elav}&matrnr={matrnr}  | https://jord-report.demo.miljoeportal.dk/?elav=850551&matrnr=45ak |
+| UDV  | https://jord.udv.miljoeportal.dk/report/?elav={elav}&matrnr={matrnr} | https://jord.udv.miljoeportal.dk/report/?elav=850551&matrnr=45ak |
+| TEST | https://jord.test.miljoeportal.dk/report/?elav={elav}&matrnr={matrnr}  | https://jord.test.miljoeportal.dk/report/?elav=850551&matrnr=45ak |
+| DEMO | https://jord.demo.miljoeportal.dk/report/?elav={elav}&matrnr={matrnr}  | https://jord.demo.miljoeportal.dk/report/?elav=850551&matrnr=45ak |
 | PROD | https://jord-report.miljoeportal.dk/?elav={elav}&matrnr={matrnr}  | https://jord-report.miljoeportal.dk/?elav=850551&matrnr=45ak |
 
 The report contacts several external services in order to create the final output. If any of the external services are down, the report will fail and show an error messages. The external services being contacted are:
