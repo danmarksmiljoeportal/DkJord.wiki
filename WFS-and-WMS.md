@@ -4,9 +4,9 @@ Jord offers distribution tables that extract data from the main database and exp
 Extract one record per location having at least one StatusDeclarationXGeometry from Jord to the distribution database in Arealdata
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_Lokaliteter&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_Lokaliteter&maxFeatures=5
 
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_Lokaliteter&maxFeatures=5&CQL_Filter=Lokalitetsnr=%27101-00030%27
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_Lokaliteter&maxFeatures=5&CQL_Filter=Lokalitetsnr=%27101-00030%27
 
 ### Columns
 
@@ -32,7 +32,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 07 (STD00159_V1).
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_V1Flader&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_V1Flader&maxFeatures=5
 
 ### Columns
 
@@ -54,7 +54,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 08 (STD00159_V2).
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_V2Flader&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_V2Flader&maxFeatures=5
 
 ### Columns
 
@@ -77,7 +77,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 16 (STD00159_UFK).
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_UIKFlader&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_UIKFlader&maxFeatures=5
 
 ### Columns
 
@@ -100,7 +100,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 17 (STD00159_UEK).
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_UEKFlader&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_UEKFlader&maxFeatures=5
 
 ### Columns
 
@@ -123,7 +123,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionStatusCode from StatusDeclaration is 12 ("Lokaliseret (uafklaret). Oprydning iværksat") or 15 ("Lokaliseret (uafklaret)").
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_LokaliseretFlader&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_LokaliseretFlader&maxFeatures=5
 
 ### Columns
 
@@ -146,7 +146,7 @@ https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeatur
 We extract one record for each StatusDeclarationXGeometry.Shape where the PollutionNuanceCode from StatusDeclaration is 01 (F0) or 02 (F1) or 03 (F2)
 
 ## WFS example of data
-https://b0501-prod-arldgeo-app.azurewebsites.net/geoserver/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_NuanceringsFlader&maxFeatures=5
+https://jord.miljoeportal.dk/geo/ows?request=GetFeature&service=WFS&version=1.0.0&Typename=DKJord:View_NuanceringsFlader&maxFeatures=5
 
 ### Columns
 
