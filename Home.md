@@ -32,7 +32,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | DEMO | REST | https://jord-api.demo.miljoeportal.dk/ |
-| DEMO | Swagger | https://jord-api.demo.miljoeportal.dk/swagger/ |
+| DEMO | Swagger | https://jord.demo.miljoeportal.dk/api/swagger/ |
 | DEMO | API Document | https://jord-api.demo.miljoeportal.dk/openapi  |
 | DEMO | Report | https://jord.demo.miljoeportal.dk/report |
 | DEMO | Geoserver WMS | https://jord.demo.miljoeportal.dk/geo/wms  |
@@ -44,7 +44,7 @@ You can learn more about using the REST service via Swagger or OpenAPI. You can 
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | PROD | REST | https://jord-api.miljoeportal.dk/ |
-| PROD | Swagger | https://jord-api.miljoeportal.dk/swagger/ |
+| PROD | Swagger | https://jord.miljoeportal.dk/api/swagger/ |
 | PROD | API Document | https://jord-api.miljoeportal.dk/openapi  |
 | PROD | Report | https://jord.miljoeportal.dk/report |
 | PROD | Geoserver WMS | https://jord.miljoeportal.dk/geo/wms |
