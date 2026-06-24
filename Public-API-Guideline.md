@@ -6,9 +6,9 @@ The Public API endpoint offers a number of public methods that do not require an
 Initiates the async generation of a PDF report containing soil contamination reports for multiple parcels.
 
 Examples:
-* TEST: https://jrd-test-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
-* DEMO: https://jrd-demo-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
-* PROD: https://jrd-prod-report-fnc.azurewebsites.net/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+* TEST: https://jord.test.miljoeportal.dk/report/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+* DEMO: https://jord.demo.miljoeportal.dk/report/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
+* PROD: https://jord.miljoeportal.dk/report/api/GetSoilPollutionReportPDFByBFE?bfe=9702738
 
 It is also possible to send an array of Parcels instead or together with a BFE number using POST requests. When supplying a BFE number the method will contact datafordeler using fx request: https://services.datafordeler.dk/Matriklen2/Matrikel/2.0.0/REST/BestemtFastEjendom?username=xxx&password=xxx&Format=JSON&BFEnr=8578780 and extract all parcels from this request where status="GÆLDENDE". It will use this array of parcels and parcels specifically added to the function to define what parcels the report will be made for.
 
