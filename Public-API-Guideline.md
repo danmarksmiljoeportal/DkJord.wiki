@@ -39,9 +39,9 @@ You must use the returned requestID to get the status of report generation and l
 Use the requestId you got from the prior method to get the status of the report being generated. You will either be informed that the processing failed, is ongoing, or has completed. When it has completed processing, the response will include a URL from which the report can be downloaded. Please notice that the report will be deleted within one week.
 
 Examples:
-* TEST: https://jrd-test-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
-* DEMO: https://jrd-demo-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
-* PROD: https://jrd-prod-report-fnc.azurewebsites.net/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
+* TEST: https://jord.test.miljoeportal.dk/report/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
+* DEMO: https://jord.demo.miljoeportal.dk/report/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
+* PROD: https://jord.miljoeportal.dk/report/api/GetReportPDFByBFEStatus/c6089b5f-c4a0-4c01-bc58-ad4aae96e5cd
 
 Below is an example of a **Completed Processing** output object.
 
@@ -59,9 +59,9 @@ Below is an example of an **Ongoing** output object:
 Retrieve soil contamination information for specific parcels.
 
 Examples: 
-* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/Parcel?locationReference=101-03658
-* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/Parcel?locationReference=101-03658
-* PROD: POST https://jord-public-api.miljoeportal.dk/api/Parcel?locationReference=101-03658
+* TEST: POST https://jord.test.miljoeportal.dk/report/api/Parcel?locationReference=101-03658
+* DEMO: POST https://jord.demo.miljoeportal.dk/report/api/Parcel?locationReference=101-03658
+* PROD: POST https://jord.miljoeportal.dk/report/api/Parcel?locationReference=101-03658
 
 Configuration:
 
@@ -117,9 +117,9 @@ Below is an example of an output object:
 Retrieve the complete Stancode 1008 list containing parameter values used to qualify pollution components.
 
 Examples: 
-* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/GetSc1008
-* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/GetSc1008
-* PROD: POST https://jord-public-api.miljoeportal.dk/api/GetSc1008
+* TEST: POST https://jord.test.miljoeportal.dk/report/api/GetSc1008
+* DEMO: POST https://jord.demo.miljoeportal.dk/report/api/GetSc1008
+* PROD: POST https://jord.miljoeportal.dk/report/api/GetSc1008
 
 Configuration:
 
@@ -168,9 +168,9 @@ Below is an example of an output object:
 Makes it possible to send a Standat value and get its mapped Stancode value returned based on a mapping file existing in the Jord database between the two systems.
 
 Examples:
-* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/ConvertStandatToStancode/7
-* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/ConvertStandatToStancode/7
-* PROD: POST https://jord-public-api.miljoeportal.dk/apiConvertStandatToStancode/7
+* TEST: POST https://jord.test.miljoeportal.dk/report/api/ConvertStandatToStancode/7
+* DEMO: POST https://jord.demo.miljoeportal.dk/report/api/ConvertStandatToStancode/7
+* PROD: POST https://jord.miljoeportal.dk/report/api/ConvertStandatToStancode/7
 
 Configuration:
 
