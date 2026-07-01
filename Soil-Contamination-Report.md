@@ -10,7 +10,7 @@ In order to generate a report, you need to insert parcel information into a fixe
 | PROD | https://jord.miljoeportal.dk/report/?elav={elav}&matrnr={matrnr}  | https://jord.miljoeportal.dk/report/?elav=850551&matrnr=45ak |
 
 The report contacts several external services in order to create the final output. If any of the external services are down, the report will fail and show an error messages. The external services being contacted are:
-* https://services.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms
+* https://wms.datafordeler.dk/Dkskaermkort/topo_skaermkort/1.0.0/wms?apikey=...
 * https://services.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/1.0.0/
 * https://arealeditering-dist-geo.miljoeportal.dk/geoserver/ows
 * https://mapimageservice.miljoeportal.dk/api/MapImageFunc
