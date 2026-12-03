@@ -117,16 +117,21 @@ Below is an example of an output object:
 Retrieve the complete Stancode 1008 list containing parameter values used to qualify pollution components.
 
 Examples: 
-* TEST: POST https://jord.test.miljoeportal.dk/report/api/GetSc1008
-* DEMO: POST https://jord.demo.miljoeportal.dk/report/api/GetSc1008
-* PROD: POST https://jord.miljoeportal.dk/report/api/GetSc1008
+* TEST: POST https://jord.test.miljoeportal.dk/public/api/GetSc1008
+* DEMO: POST https://jord.demo.miljoeportal.dk/public/api/GetSc1008
+* PROD: POST https://jord.miljoeportal.dk/public/api/GetSc1008
+
+Example request for TEST:
+`curl --location 'https://jord.test.miljoeportal.dk/public/api/GetSc1008' \
+--header 'Content-Type: application/json' \
+--data '{"ScKodes": [1, 2], "take": 2}'`
 
 Configuration:
 
 **Input Object**
 | Attribute | Type | Description |
 | -- | -- | -- | 
-| ScCodes | Array | Array of Stancode values from Sc1008 list that you wish to retrieve detailed information for.  |
+| ScKodes | Array of Int | Stancode values from the Sc1008 list that you wish to retrieve detailed information for. |
 | Take | Int | Max records to return in result. |
 
 Below is an example of an output object:
@@ -164,20 +169,21 @@ Below is an example of an output object:
     "total": 2
 }
 ```
+
 ## Function: Convert Standat to Stancode
 Makes it possible to send a Standat value and get its mapped Stancode value returned based on a mapping file existing in the Jord database between the two systems.
 
 Examples:
-* TEST: POST https://jord.test.miljoeportal.dk/report/api/ConvertStandatToStancode/7
-* DEMO: POST https://jord.demo.miljoeportal.dk/report/api/ConvertStandatToStancode/7
-* PROD: POST https://jord.miljoeportal.dk/report/api/ConvertStandatToStancode/7
+* TEST: GET https://jord.test.miljoeportal.dk/public/api/ConvertStandatToStancode/0007
+* DEMO: GET https://jord.demo.miljoeportal.dk/public/api/ConvertStandatToStancode/0007
+* PROD: GET https://jord.miljoeportal.dk/public/api/ConvertStandatToStancode/0007
 
 Configuration:
 
 **Input Object**
 | Attribute | Type | Description |
 | -- | -- | -- |
-| Standat | string | Standat value to be converted to a Stancode value |
+| Standat | string | Standat value to be converted to a Stancode value, as four digits with leading zeros (e.g. `0007`). Without the leading zeros (`7`) the call returns `-1`. |
 
 Below is an example of an output object:
 
@@ -192,9 +198,9 @@ Notice: If 'stancode: -1', it means there are no corresponding Stancode mappings
 Makes it possible to send a Stancode value and get its mapped Standat value returned based on a mapping file existing in the Jord database between the two systems.
 
 Examples: 
-* TEST: POST https://jord-public-api.test.miljoeportal.dk/api/ConvertStancodeToStandat/8
-* DEMO: POST https://jord-public-api.demo.miljoeportal.dk/api/ConvertStancodeToStandat/8
-* TEST: POST https://jord-public-api.miljoeportal.dk/api/ConvertStancodeToStandat/8
+* TEST: GET https://jord.test.miljoeportal.dk/public/api/ConvertStancodeToStandat/8
+* DEMO: GET https://jord.demo.miljoeportal.dk/public/api/ConvertStancodeToStandat/8
+* PROD: GET https://jord.miljoeportal.dk/public/api/ConvertStancodeToStandat/8
 
 Configuration:
 
@@ -207,7 +213,7 @@ Below is an example of an output object:
 
 ```
 {
-    "standat": "8"
+    "standat": "0022"
 }
 ```
-Notice: If 'standat: -1', it means there are no corresponding Standat mappings for the provided input.
+Notice: The Standat value is returned as a four-digit string with leading zeros. If 'standat: "-1"', it means there are no corresponding Standat mappings for the provided input.
